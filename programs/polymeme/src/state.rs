@@ -4,22 +4,34 @@ use anchor_lang::prelude::*;
 pub struct Vault {
     pub authority: Pubkey,
     pub fee_wallet: Pubkey,
-    pub swap_fee: u8,
-    pub creation_fee: u8,
+    pub creation_fee: u64,
+    pub swap_fee_percent: u16, // 0.01% = 1, 100% = 10000
+    pub bump: u8,
+}
+
+impl Vault {
+    pub const LEN: usize = std::mem::size_of::<Vault>();
 }
 
 #[account]
 pub struct Market {
-    pub authority: Pubkey,
+    pub creator: Pubkey,
     pub market_name: String,
     pub expires_at: u64,
-    pub query: String,
+    pub query_token_mint: Pubkey,
+    pub query: u8, // 0: MCAP >=, 1: MCAP <=, 2: PRICE >=, 3: PRICE <=
+    pub target: u128,
     pub yes_token_mint: Pubkey,
     pub no_token_mint: Pubkey,
     pub yes_token_supply: u64,
     pub no_token_supply: u64,
     pub sol_liquidity_pool: u64,
     pub curve_params: (u64, u64),
+    pub bump: u8,
+}
+
+impl Market {
+    pub const LEN: usize = std::mem::size_of::<Market>();
 }
 
 #[derive(AnchorSerialize, AnchorDeserialize)]
@@ -28,6 +40,14 @@ pub enum TokenType {
     No,
 }
 
-impl Market {
-    pub const LEN: usize = std::mem::size_of::<Market>();
+#[error_code]
+pub enum CustomError {
+    #[msg("The market has not yet expired.")]
+    MarketNotExpired,
+    #[msg("The outcome has already been resolved.")]
+    OutcomeAlreadyResolved,
+    #[msg("The market has expired, swapping is no longer allowed.")]
+    MarketExpired,
+    #[msg("Insufficient liquidity provision.")]
+    InsufficientLiquidityProvision,
 }

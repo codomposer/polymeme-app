@@ -1,0 +1,41 @@
+use crate::*;
+
+#[derive(Accounts)]
+pub struct InitializeVault<'info> {
+    #[account(mut)]
+    pub authority: Signer<'info>,
+
+    #[account(
+        init,
+        payer = authority,
+        space = Vault::LEN + 8,
+        seeds = [
+            b"vault".as_ref(),
+        ],
+        bump,
+    )]
+    pub vault: Account<'info, Vault>,
+
+    pub system_program: Program<'info, System>,
+}
+
+#[derive(AnchorSerialize, AnchorDeserialize)]
+pub struct InitializeVaultParams {
+    pub fee_wallet: Pubkey,
+    pub creation_fee: u64,
+    pub swap_fee_percent: u16,
+}
+
+impl InitializeVault<'_> {
+    pub fn handler(ctx: Context<Self>, params: InitializeVaultParams) -> Result<()> {
+        let vault = &mut ctx.accounts.vault;
+
+        vault.fee_wallet = params.fee_wallet;
+        vault.creation_fee = params.creation_fee;
+        vault.swap_fee_percent = params.swap_fee_percent;
+        vault.authority = ctx.accounts.authority.key();
+        vault.bump = ctx.bumps.vault;
+
+        Ok(())
+    }
+}
