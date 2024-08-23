@@ -37,4 +37,12 @@ pub mod polymeme {
     pub fn sell(ctx: Context<Sell>, params: SellParams) -> Result<()> {
         Sell::handler(ctx, params)
     }
+
+    pub fn resolve_outcome(ctx: Context<ResolveOutcome>) -> Result<()> {
+        ResolveOutcome::handler(ctx)
+    }
+
+    pub fn withdraw(ctx: Context<Withdraw>) -> Result<()> {
+        Withdraw::handler(ctx)
+    }
 }

@@ -69,6 +69,9 @@ impl CreatePrediction<'_> {
         market.query = params.query;
         market.query_token_mint = params.query_token_mint;
         market.target = params.target;
+        market.yes_token_mint = ctx.accounts.yes_token_mint.key();
+        market.no_token_mint = ctx.accounts.no_token_mint.key();
+        market.win_token_mint = Pubkey::default();
         market.yes_token_supply = 0;
         market.no_token_supply = 0;
         market.sol_liquidity_pool = 0;

@@ -27,30 +27,17 @@ pub struct Buy<'info> {
     pub fee_wallet: SystemAccount<'info>,
 
     #[account(
-        mut,
-        address = market.yes_token_mint,
+        mut, 
+        constraint = market.yes_token_mint == token_mint.key() || market.no_token_mint == token_mint.key() @ CustomError::InvalidToken
     )]
-    pub yes_token_mint: Account<'info, Mint>,
+    pub token_mint: Account<'info, Mint>,
 
     #[account(
         mut,
-        address = market.no_token_mint,
-    )]
-    pub no_token_mint: Account<'info, Mint>,
-
-    #[account(
-        mut,
-        associated_token::mint = yes_token_mint,
+        associated_token::mint = token_mint,
         associated_token::authority = buyer,
     )]
-    pub yes_buyer_ata: Account<'info, TokenAccount>,
-
-    #[account(
-        mut,
-        associated_token::mint = no_token_mint,
-        associated_token::authority = buyer,
-    )]
-    pub no_buyer_ata: Account<'info, TokenAccount>,
+    pub buyer_ata: Account<'info, TokenAccount>,
 
     pub token_program: Program<'info, Token>,
 
@@ -60,7 +47,6 @@ pub struct Buy<'info> {
 #[derive(AnchorSerialize, AnchorDeserialize)]
 pub struct BuyParams {
     pub amount_sol: u64,
-    pub token_type: TokenType,
 }
 
 impl Buy<'_> {
@@ -98,17 +84,18 @@ impl Buy<'_> {
         )?;
 
         // Determine the current supply of the token
-        let (current_supply, a, b) = match params.token_type {
-            TokenType::Yes => (
+        let (current_supply, a, b) = if ctx.accounts.token_mint.key() == market.yes_token_mint {
+            (
                 market.yes_token_supply,
                 market.curve_params.0,
                 market.curve_params.1,
-            ),
-            TokenType::No => (
+            )
+        } else {
+            (
                 market.no_token_supply,
                 market.curve_params.0,
                 market.curve_params.1,
-            ),
+            )
         };
 
         // Calculate the price per token based on the bonding curve
@@ -118,15 +105,10 @@ impl Buy<'_> {
         let tokens_to_mint = net_amount_sol.checked_div(price_per_token).unwrap();
 
         // Update the market state with the new supply and SOL liquidity
-        match params.token_type {
-            TokenType::Yes => {
-                market.yes_token_supply =
-                    market.yes_token_supply.checked_add(tokens_to_mint).unwrap();
-            }
-            TokenType::No => {
-                market.no_token_supply =
-                    market.no_token_supply.checked_add(tokens_to_mint).unwrap();
-            }
+        if ctx.accounts.token_mint.key() == market.yes_token_mint {
+            market.yes_token_supply = market.yes_token_supply.checked_add(tokens_to_mint).unwrap();
+        } else if ctx.accounts.token_mint.key() == market.no_token_mint {
+            market.no_token_supply = market.no_token_supply.checked_add(tokens_to_mint).unwrap();
         }
 
         market.sol_liquidity_pool = market
@@ -142,37 +124,18 @@ impl Buy<'_> {
         let signer = &[&seeds[..]];
 
         // Mint the tokens to the buyer
-        // (Minting logic should be here based on the token_type)
-        match params.token_type {
-            TokenType::Yes => {
-                mint_to(
-                    CpiContext::new_with_signer(
-                        ctx.accounts.token_program.to_account_info(),
-                        MintTo {
-                            mint: ctx.accounts.yes_token_mint.to_account_info(),
-                            to: ctx.accounts.yes_buyer_ata.to_account_info(),
-                            authority: ctx.accounts.market.to_account_info(),
-                        },
-                        signer,
-                    ),
-                    tokens_to_mint,
-                )?;
-            }
-            TokenType::No => {
-                mint_to(
-                    CpiContext::new_with_signer(
-                        ctx.accounts.token_program.to_account_info(),
-                        MintTo {
-                            mint: ctx.accounts.no_token_mint.to_account_info(),
-                            to: ctx.accounts.no_buyer_ata.to_account_info(),
-                            authority: ctx.accounts.market.to_account_info(),
-                        },
-                        signer,
-                    ),
-                    tokens_to_mint,
-                )?;
-            }
-        }
+        mint_to(
+            CpiContext::new_with_signer(
+                ctx.accounts.token_program.to_account_info(),
+                MintTo {
+                    mint: ctx.accounts.token_mint.to_account_info(),
+                    to: ctx.accounts.buyer_ata.to_account_info(),
+                    authority: ctx.accounts.market.to_account_info(),
+                },
+                signer,
+            ),
+            tokens_to_mint,
+        )?;
 
         Ok(())
     }
