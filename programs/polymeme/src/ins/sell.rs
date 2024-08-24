@@ -67,8 +67,8 @@ impl Sell<'_> {
 
             (
                 market.yes_token_supply,
-                market.curve_params.0,
-                market.curve_params.1,
+                market.curve_param_a,
+                market.curve_param_b,
             )
         } else {
             market.no_token_supply = market
@@ -77,8 +77,8 @@ impl Sell<'_> {
                 .unwrap();
             (
                 market.no_token_supply,
-                market.curve_params.0,
-                market.curve_params.1,
+                market.curve_param_a,
+                market.curve_param_b,
             )
         };
 

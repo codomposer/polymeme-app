@@ -57,7 +57,8 @@ pub struct CreatePredictionParams {
     pub query_token_mint: Pubkey,
     pub query: u8,
     pub target: u128,
-    pub curve_params: (u64, u64),
+    pub curve_param_a: u64,
+    pub curve_param_b: u64,
 }
 
 impl CreatePrediction<'_> {
@@ -75,7 +76,8 @@ impl CreatePrediction<'_> {
         market.yes_token_supply = 0;
         market.no_token_supply = 0;
         market.sol_liquidity_pool = 0;
-        market.curve_params = params.curve_params;
+        market.curve_param_a = params.curve_param_a;
+        market.curve_param_b = params.curve_param_b;
         market.bump = ctx.bumps.market;
 
         let vault = &ctx.accounts.vault;

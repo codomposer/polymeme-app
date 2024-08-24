@@ -4,14 +4,14 @@
 resolution = true
 skip-lint = false
 
-[programs.localnet]
-polymeme = "2VRWNVPFfKtgn4Cqm44aQJ1TS7pADEJbgYAhXXyiFzW4"
+[programs.devnet]
+polymeme = "GJrcE7VVujmVvRTJfKiVdsBUGicuW4u6NzS6Z4dKWzqB"
 
 [registry]
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "Localnet"
+cluster = "Devnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
