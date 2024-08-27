@@ -1,7 +1,7 @@
-import { AnchorProvider, Program } from '@project-serum/anchor';
+import { AnchorProvider, Program } from '@coral-xyz/anchor';
 import { useState, useEffect } from 'react';
 import { IDL, Polymeme } from 'idl/polymeme';
-import idl from 'idl/spl_vault.json';
+import idl from 'idl/polymeme.json';
 import { useAnchorWallet, useConnection } from '@solana/wallet-adapter-react';
 
 const useProgram = () => {

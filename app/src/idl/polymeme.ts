@@ -31,6 +31,29 @@ export type Polymeme = {
       ]
     },
     {
+      "name": "updateVault",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdateVaultParams"
+          }
+        }
+      ]
+    },
+    {
       "name": "createPrediction",
       "accounts": [
         {
@@ -171,6 +194,11 @@ export type Polymeme = {
         },
         {
           "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
           "isMut": false,
           "isSigner": false
         }
@@ -417,6 +445,26 @@ export type Polymeme = {
     },
     {
       "name": "InitializeVaultParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "feeWallet",
+            "type": "publicKey"
+          },
+          {
+            "name": "creationFee",
+            "type": "u64"
+          },
+          {
+            "name": "swapFeePercent",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateVaultParams",
       "type": {
         "kind": "struct",
         "fields": [
@@ -503,6 +551,29 @@ export const IDL: Polymeme = {
       ]
     },
     {
+      "name": "updateVault",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdateVaultParams"
+          }
+        }
+      ]
+    },
+    {
       "name": "createPrediction",
       "accounts": [
         {
@@ -643,6 +714,11 @@ export const IDL: Polymeme = {
         },
         {
           "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
           "isMut": false,
           "isSigner": false
         }
@@ -889,6 +965,26 @@ export const IDL: Polymeme = {
     },
     {
       "name": "InitializeVaultParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "feeWallet",
+            "type": "publicKey"
+          },
+          {
+            "name": "creationFee",
+            "type": "u64"
+          },
+          {
+            "name": "swapFeePercent",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateVaultParams",
       "type": {
         "kind": "struct",
         "fields": [

@@ -40,6 +40,8 @@ pub struct Sell<'info> {
     pub seller_ata: Account<'info, TokenAccount>,
 
     pub token_program: Program<'info, Token>,
+
+    pub system_program: Program<'info, System>,
 }
 
 #[derive(AnchorSerialize, AnchorDeserialize)]
@@ -86,7 +88,11 @@ impl Sell<'_> {
         let price_per_token = calculate_price(current_supply, a, b);
 
         // Calculate the amount of SOL to return to the user
-        let sol_to_return = price_per_token.checked_mul(params.amount_token).unwrap();
+        let sol_to_return = price_per_token
+            .checked_mul(params.amount_token)
+            .unwrap()
+            .checked_div(1_000_000_000)
+            .unwrap();
 
         // Calculate the fee and adjust the SOL to return
         let fee = (sol_to_return as u128)
@@ -106,24 +112,43 @@ impl Sell<'_> {
             .checked_sub(sol_to_return)
             .unwrap();
 
+        // Market PDA Signer
+        let market = &ctx.accounts.market;
+        let market_name = market.market_name.clone();
+        let bump = market.bump;
+        let seeds = [b"market".as_ref(), market_name.as_ref(), &[bump]];
+        let signer = &[&seeds[..]];
+
         // Transfer SOL from the market to the fee wallet and seller
         // Transfer fee to the fee wallet
-        **ctx
-            .accounts
-            .market
-            .to_account_info()
-            .try_borrow_mut_lamports()? -= fee;
-        **ctx.accounts.fee_wallet.try_borrow_mut_lamports()? += fee;
+        if fee > 0 {
+            system_program::transfer(
+                CpiContext::new_with_signer(
+                    ctx.accounts.system_program.to_account_info(),
+                    system_program::Transfer {
+                        from: ctx.accounts.market.to_account_info(),
+                        to: ctx.accounts.fee_wallet.to_account_info(),
+                    },
+                    signer,
+                ),
+                fee,
+            )?;
+        }
 
         // Transfer SOL to the seller
-        **ctx
-            .accounts
-            .market
-            .to_account_info()
-            .try_borrow_mut_lamports()? -= amount_after_fee;
-        **ctx.accounts.seller.try_borrow_mut_lamports()? += amount_after_fee;
+        system_program::transfer(
+            CpiContext::new_with_signer(
+                ctx.accounts.system_program.to_account_info(),
+                system_program::Transfer {
+                    from: ctx.accounts.market.to_account_info(),
+                    to: ctx.accounts.seller.to_account_info(),
+                },
+                signer,
+            ),
+            amount_after_fee,
+        )?;
 
-        // Burn the tokens from the seller account
+        // Burn the tokens from the seller accountc
         burn(
             CpiContext::new(
                 ctx.accounts.token_program.to_account_info(),

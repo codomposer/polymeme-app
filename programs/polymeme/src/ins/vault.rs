@@ -39,3 +39,38 @@ impl InitializeVault<'_> {
         Ok(())
     }
 }
+
+#[derive(Accounts)]
+pub struct UpdateVault<'info> {
+    #[account(mut)]
+    pub authority: Signer<'info>,
+
+    #[account(
+        mut,
+        seeds = [
+            b"vault".as_ref(),
+        ],
+        bump = vault.bump,
+        has_one = authority
+    )]
+    pub vault: Account<'info, Vault>,
+}
+
+#[derive(AnchorSerialize, AnchorDeserialize)]
+pub struct UpdateVaultParams {
+    pub fee_wallet: Pubkey,
+    pub creation_fee: u64,
+    pub swap_fee_percent: u16,
+}
+
+impl UpdateVault<'_> {
+    pub fn handler(ctx: Context<Self>, params: UpdateVaultParams) -> Result<()> {
+        let vault = &mut ctx.accounts.vault;
+
+        vault.fee_wallet = params.fee_wallet;
+        vault.creation_fee = params.creation_fee;
+        vault.swap_fee_percent = params.swap_fee_percent;
+
+        Ok(())
+    }
+}

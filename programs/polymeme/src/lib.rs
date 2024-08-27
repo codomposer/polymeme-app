@@ -10,7 +10,7 @@ use anchor_lang::prelude::*;
 use anchor_lang::system_program;
 use anchor_spl::token::{burn, mint_to, Burn, Mint, MintTo, Token, TokenAccount};
 
-declare_id!("GJrcE7VVujmVvRTJfKiVdsBUGicuW4u6NzS6Z4dKWzqB");
+declare_id!("3nDtNfCfG8D5rc6Hc4mzf6KoBGzrCFfWbJMSY4aw52Gr");
 
 #[program]
 pub mod polymeme {
@@ -21,6 +21,10 @@ pub mod polymeme {
         params: InitializeVaultParams,
     ) -> Result<()> {
         InitializeVault::handler(ctx, params)
+    }
+
+    pub fn update_vault(ctx: Context<UpdateVault>, params: UpdateVaultParams) -> Result<()> {
+        UpdateVault::handler(ctx, params)
     }
 
     pub fn create_prediction(
@@ -38,7 +42,10 @@ pub mod polymeme {
         Sell::handler(ctx, params)
     }
 
-    pub fn resolve_outcome(ctx: Context<ResolveOutcome>, params: ResolveOutcomeParams) -> Result<()> {
+    pub fn resolve_outcome(
+        ctx: Context<ResolveOutcome>,
+        params: ResolveOutcomeParams,
+    ) -> Result<()> {
         ResolveOutcome::handler(ctx, params)
     }
 

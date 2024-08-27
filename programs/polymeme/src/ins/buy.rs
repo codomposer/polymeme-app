@@ -102,7 +102,11 @@ impl Buy<'_> {
         let price_per_token = calculate_price(current_supply, a, b);
 
         // Calculate the number of tokens that can be bought with the provided SOL
-        let tokens_to_mint = net_amount_sol.checked_div(price_per_token).unwrap();
+        let tokens_to_mint = net_amount_sol
+            .checked_div(price_per_token)
+            .unwrap()
+            .checked_mul(1_000_000_000)
+            .unwrap();
 
         // Update the market state with the new supply and SOL liquidity
         if ctx.accounts.token_mint.key() == market.yes_token_mint {
@@ -115,6 +119,18 @@ impl Buy<'_> {
             .sol_liquidity_pool
             .checked_add(net_amount_sol)
             .unwrap();
+
+        // Transfer sol to the market
+        system_program::transfer(
+            CpiContext::new(
+                ctx.accounts.system_program.to_account_info(),
+                system_program::Transfer {
+                    from: ctx.accounts.buyer.to_account_info(),
+                    to: ctx.accounts.market.to_account_info(),
+                },
+            ),
+            net_amount_sol,
+        )?;
 
         // Market PDA Signer
         let market = &ctx.accounts.market;

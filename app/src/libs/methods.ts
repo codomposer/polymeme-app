@@ -1,8 +1,8 @@
-import { BN, Program } from '@project-serum/anchor';
+import { BN, Program } from '@coral-xyz/anchor';
 import { WalletContextState } from '@solana/wallet-adapter-react';
-import { PublicKey, Transaction } from '@solana/web3.js';
+import { Keypair, PublicKey, Transaction } from '@solana/web3.js';
 import { Polymeme } from 'idl/polymeme';
-import { getBuyInstruction, getCreatePredictionInstruction, getInitializeVaultInstruction, getResolveOutcomeInstruction, getSellInstruction, getWithdrawInstruction } from './instructions';
+import { getBuyInstruction, getCreatePredictionInstruction, getInitializeVaultInstruction, getResolveOutcomeInstruction, getSellInstruction, getUpdateVaultInstruction, getWithdrawInstruction } from './instructions';
 import { createAssociatedTokenAccountInstruction, getAssociatedTokenAddressSync } from '@solana/spl-token';
 import { getVaultPda } from './utils';
 
@@ -30,6 +30,30 @@ export async function initializeVault(
   }
 }
 
+export async function updateVault(
+  wallet: WalletContextState,
+  program: Program<Polymeme>,
+  feeWallet: PublicKey,
+  creationFee: BN,
+  swapFeePercent: number,
+) {
+  if (!wallet.publicKey) return;
+  try {
+    const transaction = new Transaction();
+
+    transaction.add(
+      await getUpdateVaultInstruction(program, wallet.publicKey, feeWallet, new BN(creationFee), swapFeePercent)
+    );
+
+    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
+    await program.provider.connection.confirmTransaction(txSignature, "confirmed");
+    return txSignature;
+  } catch (error) {
+    console.log(error);
+    return;
+  }
+}
+
 export async function createPrediction(
   wallet: WalletContextState,
   program: Program<Polymeme>,
@@ -46,6 +70,10 @@ export async function createPrediction(
     const transaction = new Transaction();
     const [vault] = getVaultPda();
     const vaultData = await program.account.vault.fetch(vault);
+    const yesTokenKp = Keypair.generate();
+    const yesTokenMint = yesTokenKp.publicKey;
+    const noTokenKp = Keypair.generate();
+    const noTokenMint = noTokenKp.publicKey;
 
     transaction.add(
       await getCreatePredictionInstruction(
@@ -53,6 +81,8 @@ export async function createPrediction(
         wallet.publicKey,
         marketName,
         vaultData.feeWallet,
+        yesTokenMint,
+        noTokenMint,
         expiresAt,
         queryTokenMint,
         query,
@@ -62,7 +92,7 @@ export async function createPrediction(
       )
     );
 
-    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
+    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true, signers: [yesTokenKp, noTokenKp] });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
     return txSignature;
   } catch (error) {

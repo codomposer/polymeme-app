@@ -1,4 +1,4 @@
-import { BN, Program } from '@project-serum/anchor';
+import { BN, Program } from '@coral-xyz/anchor';
 import { Keypair, PublicKey, SystemProgram } from '@solana/web3.js';
 import { Polymeme } from 'idl/polymeme';
 import { getMarketPda, getVaultPda } from './utils';
@@ -27,11 +27,35 @@ export const getInitializeVaultInstruction = async (
     .instruction();
 }
 
+export const getUpdateVaultInstruction = async (
+  program: Program<Polymeme>,
+  authority: PublicKey,
+  feeWallet: PublicKey,
+  creationFee: BN,
+  swapFeePercent: number,
+) => {
+  const [vault] = getVaultPda();
+
+  return await program.methods
+    .updateVault({
+      feeWallet,
+      creationFee,
+      swapFeePercent,
+    })
+    .accounts({
+      authority,
+      vault,
+    })
+    .instruction();
+}
+
 export const getCreatePredictionInstruction = async (
   program: Program<Polymeme>,
   creator: PublicKey,
   marketName: string,
   feeWallet: PublicKey,
+  yesTokenMint: PublicKey,
+  noTokenMint: PublicKey,
   expiresAt: BN,
   queryTokenMint: PublicKey,
   query: number,
@@ -41,8 +65,6 @@ export const getCreatePredictionInstruction = async (
 ) => {
   const [vault] = getVaultPda();
   const [market] = getMarketPda(marketName);
-  const yesTokenMint = Keypair.generate().publicKey;
-  const noTokenMint = Keypair.generate().publicKey;
 
   return await program.methods
     .createPrediction({
@@ -76,7 +98,7 @@ export const getBuyInstruction = async (
   amountSol: BN,
 ) => {
   const [vault] = getVaultPda();
-  const buyerAta = getAssociatedTokenAddressSync(buyer, tokenMint);
+  const buyerAta = getAssociatedTokenAddressSync(tokenMint, buyer);
   return await program.methods
     .buy({
       amountSol
@@ -103,7 +125,7 @@ export const getSellInstruction = async (
   amountToken: BN,
 ) => {
   const [vault] = getVaultPda();
-  const sellerAta = getAssociatedTokenAddressSync(seller, tokenMint);
+  const sellerAta = getAssociatedTokenAddressSync(tokenMint, seller);
   return await program.methods
     .sell({
       amountToken
@@ -116,6 +138,7 @@ export const getSellInstruction = async (
       tokenMint,
       sellerAta,
       tokenProgram: TOKEN_PROGRAM_ID,
+      systemProgram: SystemProgram.programId,
     })
     .instruction();
 }
@@ -126,7 +149,7 @@ export const getWithdrawInstruction = async (
   market: PublicKey,
   winTokenMint: PublicKey,
 ) => {
-  const winnerAta = getAssociatedTokenAddressSync(winner, winTokenMint);
+  const winnerAta = getAssociatedTokenAddressSync(winTokenMint, winner);
   return await program.methods
     .withdraw()
     .accounts({

@@ -31,6 +31,29 @@
       ]
     },
     {
+      "name": "updateVault",
+      "accounts": [
+        {
+          "name": "authority",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": "UpdateVaultParams"
+          }
+        }
+      ]
+    },
+    {
       "name": "createPrediction",
       "accounts": [
         {
@@ -171,6 +194,11 @@
         },
         {
           "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
           "isMut": false,
           "isSigner": false
         }
@@ -434,6 +462,26 @@
           }
         ]
       }
+    },
+    {
+      "name": "UpdateVaultParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "feeWallet",
+            "type": "publicKey"
+          },
+          {
+            "name": "creationFee",
+            "type": "u64"
+          },
+          {
+            "name": "swapFeePercent",
+            "type": "u16"
+          }
+        ]
+      }
     }
   ],
   "errors": [
@@ -469,6 +517,6 @@
     }
   ],
   "metadata": {
-    "address": "GJrcE7VVujmVvRTJfKiVdsBUGicuW4u6NzS6Z4dKWzqB"
+    "address": "H6Jq2SJ91aG2dTBKhfJ6SKwsQ4RbXgAqmvo1J1DeLMxD"
   }
 }
