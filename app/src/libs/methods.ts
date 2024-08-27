@@ -10,6 +10,7 @@ export async function initializeVault(
   wallet: WalletContextState,
   program: Program<Polymeme>,
   feeWallet: PublicKey,
+  backendWallet: PublicKey,
   creationFee: BN,
   swapFeePercent: number,
 ) {
@@ -18,11 +19,12 @@ export async function initializeVault(
     const transaction = new Transaction();
 
     transaction.add(
-      await getInitializeVaultInstruction(program, wallet.publicKey, feeWallet, new BN(creationFee), swapFeePercent)
+      await getInitializeVaultInstruction(program, wallet.publicKey, feeWallet, backendWallet, new BN(creationFee), swapFeePercent)
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
+    console.log(txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -34,6 +36,7 @@ export async function updateVault(
   wallet: WalletContextState,
   program: Program<Polymeme>,
   feeWallet: PublicKey,
+  backendWallet: PublicKey,
   creationFee: BN,
   swapFeePercent: number,
 ) {
@@ -42,11 +45,12 @@ export async function updateVault(
     const transaction = new Transaction();
 
     transaction.add(
-      await getUpdateVaultInstruction(program, wallet.publicKey, feeWallet, new BN(creationFee), swapFeePercent)
+      await getUpdateVaultInstruction(program, wallet.publicKey, feeWallet, backendWallet, new BN(creationFee), swapFeePercent)
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
+    console.log(txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -58,6 +62,7 @@ export async function createPrediction(
   wallet: WalletContextState,
   program: Program<Polymeme>,
   marketName: string,
+  description: string,
   expiresAt: BN,
   queryTokenMint: PublicKey,
   query: number,
@@ -80,6 +85,7 @@ export async function createPrediction(
         program,
         wallet.publicKey,
         marketName,
+        description,
         vaultData.feeWallet,
         yesTokenMint,
         noTokenMint,
@@ -94,6 +100,7 @@ export async function createPrediction(
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true, signers: [yesTokenKp, noTokenKp] });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
+    console.log(txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -126,6 +133,7 @@ export async function buy(
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
+    console.log(txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -158,6 +166,7 @@ export async function sell(
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
+    console.log(txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -174,12 +183,22 @@ export async function withdraw(
   if (!wallet.publicKey) return;
   try {
     const transaction = new Transaction();
+
+    const winnerAta = getAssociatedTokenAddressSync(winTokenMint, wallet.publicKey);
+    const ataData = await program.provider.connection.getAccountInfo(winnerAta);
+    if (!ataData) {
+      transaction.add(
+        createAssociatedTokenAccountInstruction(wallet.publicKey, winnerAta, wallet.publicKey, winTokenMint)
+      );
+    }
+
     transaction.add(
       await getWithdrawInstruction(program, wallet.publicKey, market, winTokenMint)
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
+    console.log(txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -204,6 +223,7 @@ export async function resolveOutcome(
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
+    console.log(txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);

@@ -112,42 +112,6 @@ impl Sell<'_> {
             .checked_sub(sol_to_return)
             .unwrap();
 
-        // Market PDA Signer
-        let market = &ctx.accounts.market;
-        let market_name = market.market_name.clone();
-        let bump = market.bump;
-        let seeds = [b"market".as_ref(), market_name.as_ref(), &[bump]];
-        let signer = &[&seeds[..]];
-
-        // Transfer SOL from the market to the fee wallet and seller
-        // Transfer fee to the fee wallet
-        if fee > 0 {
-            system_program::transfer(
-                CpiContext::new_with_signer(
-                    ctx.accounts.system_program.to_account_info(),
-                    system_program::Transfer {
-                        from: ctx.accounts.market.to_account_info(),
-                        to: ctx.accounts.fee_wallet.to_account_info(),
-                    },
-                    signer,
-                ),
-                fee,
-            )?;
-        }
-
-        // Transfer SOL to the seller
-        system_program::transfer(
-            CpiContext::new_with_signer(
-                ctx.accounts.system_program.to_account_info(),
-                system_program::Transfer {
-                    from: ctx.accounts.market.to_account_info(),
-                    to: ctx.accounts.seller.to_account_info(),
-                },
-                signer,
-            ),
-            amount_after_fee,
-        )?;
-
         // Burn the tokens from the seller accountc
         burn(
             CpiContext::new(
@@ -160,6 +124,23 @@ impl Sell<'_> {
             ),
             params.amount_token,
         )?;
+
+        // Transfer SOL from the market to the fee wallet and seller
+        // Transfer fee to the fee wallet
+        **ctx
+            .accounts
+            .market
+            .to_account_info()
+            .try_borrow_mut_lamports()? -= fee;
+        **ctx.accounts.fee_wallet.try_borrow_mut_lamports()? += fee;
+
+        // Transfer SOL to the seller
+        **ctx
+            .accounts
+            .market
+            .to_account_info()
+            .try_borrow_mut_lamports()? -= amount_after_fee;
+        **ctx.accounts.seller.try_borrow_mut_lamports()? += amount_after_fee;
 
         Ok(())
     }

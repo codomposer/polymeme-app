@@ -216,9 +216,14 @@ export type Polymeme = {
       "name": "resolveOutcome",
       "accounts": [
         {
-          "name": "creator",
+          "name": "backend",
           "isMut": true,
           "isSigner": true
+        },
+        {
+          "name": "vault",
+          "isMut": false,
+          "isSigner": false
         },
         {
           "name": "market",
@@ -284,6 +289,10 @@ export type Polymeme = {
           },
           {
             "name": "marketName",
+            "type": "string"
+          },
+          {
+            "name": "description",
             "type": "string"
           },
           {
@@ -355,6 +364,10 @@ export type Polymeme = {
             "type": "publicKey"
           },
           {
+            "name": "backendWallet",
+            "type": "publicKey"
+          },
+          {
             "name": "creationFee",
             "type": "u64"
           },
@@ -390,6 +403,10 @@ export type Polymeme = {
         "fields": [
           {
             "name": "marketName",
+            "type": "string"
+          },
+          {
+            "name": "description",
             "type": "string"
           },
           {
@@ -459,6 +476,10 @@ export type Polymeme = {
           {
             "name": "swapFeePercent",
             "type": "u16"
+          },
+          {
+            "name": "backendWallet",
+            "type": "publicKey"
           }
         ]
       }
@@ -479,6 +500,10 @@ export type Polymeme = {
           {
             "name": "swapFeePercent",
             "type": "u16"
+          },
+          {
+            "name": "backendWallet",
+            "type": "publicKey"
           }
         ]
       }
@@ -736,9 +761,14 @@ export const IDL: Polymeme = {
       "name": "resolveOutcome",
       "accounts": [
         {
-          "name": "creator",
+          "name": "backend",
           "isMut": true,
           "isSigner": true
+        },
+        {
+          "name": "vault",
+          "isMut": false,
+          "isSigner": false
         },
         {
           "name": "market",
@@ -804,6 +834,10 @@ export const IDL: Polymeme = {
           },
           {
             "name": "marketName",
+            "type": "string"
+          },
+          {
+            "name": "description",
             "type": "string"
           },
           {
@@ -875,6 +909,10 @@ export const IDL: Polymeme = {
             "type": "publicKey"
           },
           {
+            "name": "backendWallet",
+            "type": "publicKey"
+          },
+          {
             "name": "creationFee",
             "type": "u64"
           },
@@ -910,6 +948,10 @@ export const IDL: Polymeme = {
         "fields": [
           {
             "name": "marketName",
+            "type": "string"
+          },
+          {
+            "name": "description",
             "type": "string"
           },
           {
@@ -979,6 +1021,10 @@ export const IDL: Polymeme = {
           {
             "name": "swapFeePercent",
             "type": "u16"
+          },
+          {
+            "name": "backendWallet",
+            "type": "publicKey"
           }
         ]
       }
@@ -999,6 +1045,10 @@ export const IDL: Polymeme = {
           {
             "name": "swapFeePercent",
             "type": "u16"
+          },
+          {
+            "name": "backendWallet",
+            "type": "publicKey"
           }
         ]
       }

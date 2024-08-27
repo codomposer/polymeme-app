@@ -1,5 +1,5 @@
 import { BN, Program } from '@coral-xyz/anchor';
-import { Keypair, PublicKey, SystemProgram } from '@solana/web3.js';
+import { PublicKey, SystemProgram } from '@solana/web3.js';
 import { Polymeme } from 'idl/polymeme';
 import { getMarketPda, getVaultPda } from './utils';
 import { TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync } from '@solana/spl-token';
@@ -8,6 +8,7 @@ export const getInitializeVaultInstruction = async (
   program: Program<Polymeme>,
   authority: PublicKey,
   feeWallet: PublicKey,
+  backendWallet: PublicKey,
   creationFee: BN,
   swapFeePercent: number,
 ) => {
@@ -17,7 +18,8 @@ export const getInitializeVaultInstruction = async (
     .initializeVault({
       feeWallet,
       creationFee,
-      swapFeePercent
+      swapFeePercent,
+      backendWallet,
     })
     .accounts({
       authority,
@@ -31,6 +33,7 @@ export const getUpdateVaultInstruction = async (
   program: Program<Polymeme>,
   authority: PublicKey,
   feeWallet: PublicKey,
+  backendWallet: PublicKey,
   creationFee: BN,
   swapFeePercent: number,
 ) => {
@@ -41,6 +44,7 @@ export const getUpdateVaultInstruction = async (
       feeWallet,
       creationFee,
       swapFeePercent,
+      backendWallet,
     })
     .accounts({
       authority,
@@ -53,6 +57,7 @@ export const getCreatePredictionInstruction = async (
   program: Program<Polymeme>,
   creator: PublicKey,
   marketName: string,
+  description: string,
   feeWallet: PublicKey,
   yesTokenMint: PublicKey,
   noTokenMint: PublicKey,
@@ -69,6 +74,7 @@ export const getCreatePredictionInstruction = async (
   return await program.methods
     .createPrediction({
       marketName,
+      description,
       expiresAt,
       queryTokenMint,
       query,
@@ -164,17 +170,19 @@ export const getWithdrawInstruction = async (
 
 export const getResolveOutcomeInstruction = async (
   program: Program<Polymeme>,
-  creator: PublicKey,
+  backend: PublicKey,
   market: PublicKey,
   queryTokenMint: PublicKey,
   price: BN,
 ) => {
+  const [vault] = getVaultPda();
   return await program.methods
     .resolveOutcome({
       price
     })
     .accounts({
-      creator,
+      backend,
+      vault,
       market,
       queryTokenMint,
     })

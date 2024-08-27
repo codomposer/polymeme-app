@@ -51,25 +51,38 @@ impl Withdraw<'_> {
         let token_amount = ctx.accounts.winner_ata.amount;
 
         // Calculate user's share of the SOL pool
-        let user_share = (token_amount as u128 * market.sol_liquidity_pool as u128 / win_token_spply as u128) as u64;
-        
-        // Transfer the user's share of SOL to their wallet
-        **ctx.accounts.market.to_account_info().try_borrow_mut_lamports()? -= user_share;
-        **ctx.accounts.winner.to_account_info().try_borrow_mut_lamports()? += user_share;
+        let user_share = if win_token_spply == 0 {
+            0
+        } else {
+            (token_amount as u128 * market.sol_liquidity_pool as u128 / win_token_spply as u128)
+                as u64
+        };
 
         // Burn winner's token
         burn(
             CpiContext::new(
-                ctx.accounts.token_program.to_account_info(), 
-                Burn { 
-                    mint: ctx.accounts.win_token_mint.to_account_info(), 
-                    from: ctx.accounts.winner_ata.to_account_info(), 
-                    authority: ctx.accounts.winner.to_account_info() 
-                }
-            ), 
+                ctx.accounts.token_program.to_account_info(),
+                Burn {
+                    mint: ctx.accounts.win_token_mint.to_account_info(),
+                    from: ctx.accounts.winner_ata.to_account_info(),
+                    authority: ctx.accounts.winner.to_account_info(),
+                },
+            ),
             token_amount,
         )?;
-        
+
+        // Transfer the user's share of SOL to their wallet
+        **ctx
+            .accounts
+            .market
+            .to_account_info()
+            .try_borrow_mut_lamports()? -= user_share;
+        **ctx
+            .accounts
+            .winner
+            .to_account_info()
+            .try_borrow_mut_lamports()? += user_share;
+
         Ok(())
     }
 }

@@ -216,9 +216,14 @@
       "name": "resolveOutcome",
       "accounts": [
         {
-          "name": "creator",
+          "name": "backend",
           "isMut": true,
           "isSigner": true
+        },
+        {
+          "name": "vault",
+          "isMut": false,
+          "isSigner": false
         },
         {
           "name": "market",
@@ -284,6 +289,10 @@
           },
           {
             "name": "marketName",
+            "type": "string"
+          },
+          {
+            "name": "description",
             "type": "string"
           },
           {
@@ -355,6 +364,10 @@
             "type": "publicKey"
           },
           {
+            "name": "backendWallet",
+            "type": "publicKey"
+          },
+          {
             "name": "creationFee",
             "type": "u64"
           },
@@ -390,6 +403,10 @@
         "fields": [
           {
             "name": "marketName",
+            "type": "string"
+          },
+          {
+            "name": "description",
             "type": "string"
           },
           {
@@ -459,6 +476,10 @@
           {
             "name": "swapFeePercent",
             "type": "u16"
+          },
+          {
+            "name": "backendWallet",
+            "type": "publicKey"
           }
         ]
       }
@@ -479,6 +500,10 @@
           {
             "name": "swapFeePercent",
             "type": "u16"
+          },
+          {
+            "name": "backendWallet",
+            "type": "publicKey"
           }
         ]
       }
@@ -517,6 +542,6 @@
     }
   ],
   "metadata": {
-    "address": "H6Jq2SJ91aG2dTBKhfJ6SKwsQ4RbXgAqmvo1J1DeLMxD"
+    "address": "HLu7td74NsTGx4kVmpSoaMMKS842d4KKiVzgSms3vzW4"
   }
 }

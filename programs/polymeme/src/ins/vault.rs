@@ -24,6 +24,7 @@ pub struct InitializeVaultParams {
     pub fee_wallet: Pubkey,
     pub creation_fee: u64,
     pub swap_fee_percent: u16,
+    pub backend_wallet: Pubkey,
 }
 
 impl InitializeVault<'_> {
@@ -31,6 +32,7 @@ impl InitializeVault<'_> {
         let vault = &mut ctx.accounts.vault;
 
         vault.fee_wallet = params.fee_wallet;
+        vault.backend_wallet = params.backend_wallet;
         vault.creation_fee = params.creation_fee;
         vault.swap_fee_percent = params.swap_fee_percent;
         vault.authority = ctx.accounts.authority.key();
@@ -61,6 +63,7 @@ pub struct UpdateVaultParams {
     pub fee_wallet: Pubkey,
     pub creation_fee: u64,
     pub swap_fee_percent: u16,
+    pub backend_wallet: Pubkey,
 }
 
 impl UpdateVault<'_> {
@@ -70,6 +73,7 @@ impl UpdateVault<'_> {
         vault.fee_wallet = params.fee_wallet;
         vault.creation_fee = params.creation_fee;
         vault.swap_fee_percent = params.swap_fee_percent;
+        vault.backend_wallet = params.backend_wallet;
 
         Ok(())
     }

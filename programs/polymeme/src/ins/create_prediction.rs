@@ -53,6 +53,7 @@ pub struct CreatePrediction<'info> {
 #[derive(AnchorSerialize, AnchorDeserialize)]
 pub struct CreatePredictionParams {
     pub market_name: String,
+    pub description: String,
     pub expires_at: u64,
     pub query_token_mint: Pubkey,
     pub query: u8,
@@ -66,6 +67,8 @@ impl CreatePrediction<'_> {
         let market = &mut ctx.accounts.market;
 
         market.market_name = params.market_name;
+        market.description = params.description;
+        market.creator = ctx.accounts.creator.key();
         market.expires_at = params.expires_at;
         market.query = params.query;
         market.query_token_mint = params.query_token_mint;
@@ -81,18 +84,19 @@ impl CreatePrediction<'_> {
         market.bump = ctx.bumps.market;
 
         let vault = &ctx.accounts.vault;
-        
+
         // Transfer the fee to the fee_wallet
         system_program::transfer(
             CpiContext::new(
-                ctx.accounts.system_program.to_account_info(), 
+                ctx.accounts.system_program.to_account_info(),
                 system_program::Transfer {
                     from: ctx.accounts.creator.to_account_info(),
-                    to: ctx.accounts.fee_wallet.to_account_info()
+                    to: ctx.accounts.fee_wallet.to_account_info(),
                 },
-            ), vault.creation_fee
+            ),
+            vault.creation_fee,
         )?;
-        
+
         Ok(())
     }
 }

@@ -4,9 +4,17 @@ use crate::*;
 pub struct ResolveOutcome<'info> {
     #[account(
         mut,
-        address = market.creator,
+        address = vault.backend_wallet,
     )]
-    pub creator: Signer<'info>,
+    pub backend: Signer<'info>,
+
+    #[account(
+        seeds = [
+            b"vault".as_ref(),
+        ],
+        bump = vault.bump,
+    )]
+    pub vault: Account<'info, Vault>,
 
     #[account(
         mut,
@@ -19,7 +27,7 @@ pub struct ResolveOutcome<'info> {
     pub market: Account<'info, Market>,
 
     #[account(address = market.query_token_mint)]
-   pub query_token_mint: Account<'info, Mint>,
+    pub query_token_mint: Account<'info, Mint>,
 }
 
 #[derive(AnchorSerialize, AnchorDeserialize)]
@@ -39,10 +47,8 @@ impl ResolveOutcome<'_> {
 
         // Ensure the outcome has not resolved
         if market.win_token_mint != Pubkey::default() {
-            return  Err(CustomError::OutcomeAlreadyResolved.into());
+            return Err(CustomError::OutcomeAlreadyResolved.into());
         }
-
-        // Fetch price from oracle service
 
         // Determine win token mint
         let total_supply = ctx.accounts.query_token_mint.supply;

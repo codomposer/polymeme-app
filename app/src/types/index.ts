@@ -4,12 +4,14 @@ import { BN } from '@coral-xyz/anchor';
 export type VaultData = {
   authority: PublicKey,
   feeWallet: PublicKey,
+  backendWallet: PublicKey,
   creationFee: BN,
   swapFeePercent: number,
 }
 
 export type MarketData = {
   creator: PublicKey;
+  description: string;
   marketName: string,
   expiresAt: BN,
   queryTokenMint: PublicKey,
