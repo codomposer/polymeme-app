@@ -130,8 +130,6 @@ export default function Home() {
     navigate("/create");
   };
 
-  console.log("market", market);
-
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-col gap-4">
