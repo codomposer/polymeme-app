@@ -1,6 +1,9 @@
+import { PublicKey } from '@solana/web3.js';
+import idl from "@/idl/polymeme.json"
+
 export const shortenWalletAddress = (address: string): string => {
   if (address.length < 12) {
-    throw new Error("Address is too short to shorten.");
+    return ""
   }
 
   const firstPart = address.substring(0, 4);
@@ -14,3 +17,27 @@ export const waitForTwoSeconds = (callback: () => void) => {
     callback();
   }, 2000);
 }
+
+export const getVaultPda = (
+  programId: PublicKey = new PublicKey(idl.metadata.address),
+) => {
+  return PublicKey.findProgramAddressSync(
+    [
+      Buffer.from("vault"),
+    ],
+    programId
+  );
+};
+
+export const getMarketPda = (
+  name: string,
+  programId: PublicKey = new PublicKey(idl.metadata.address)
+) => {
+  return PublicKey.findProgramAddressSync(
+    [
+      Buffer.from("market"),
+      Buffer.from(name),
+    ],
+    programId
+  );
+};

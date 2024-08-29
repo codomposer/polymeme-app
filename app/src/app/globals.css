@@ -9,6 +9,11 @@ select {
   box-shadow: none !important;
 }
 
+/* progress bar bg color */
+.css-1lubxb0 {
+  background-color: #2d91cd;
+}
+
 /* Scroll bar */
 /* WebKit Browsers (Chrome, Safari) */
 ::-webkit-scrollbar {

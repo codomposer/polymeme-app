@@ -1,44 +1,74 @@
-interface ITabMenu {
-  id: number
-  title: string
-  href: string
-}
+import { PublicKey } from '@solana/web3.js';
+import { BN } from '@coral-xyz/anchor';
+declare global {
+  interface VaultData {
+    authority: PublicKey
+    feeWallet: PublicKey
+    backendWallet: PublicKey
+    creationFee: BN
+    swapFeePercent: number
+  }
 
-interface IGuide {
-  id: number
-  title: string
-  content: string
-}
+  interface MarketData {
+    creator: PublicKey
+    description: string
+    marketName: string
+    expiresAt: BN
+    queryTokenMint: PublicKey
+    query: number
+    target: BN
+    yesTokenMint: PublicKey
+    noTokenMint: PublicKey
+    winTokenMint: PublicKey
+    yesTokenSupply: BN
+    noTokenSupply: BN
+    solLiquidityPool: BN
+    curveParamA: BN
+    curveParamB: BN
+  }
 
-interface IRule {
-  id: number
-  title: string
-  content: string
-}
+  interface ITabMenu {
+    id: number
+    title: string
+    href: string
+  }
 
-interface ITask {
-  id: number
-  title: string
-  content: string
-}
+  interface IGuide {
+    id: number
+    title: string
+    content: string
+  }
 
-interface Ilog {
-  id: number
-  address: string
-  points: string
-}
+  interface IRule {
+    id: number
+    title: string
+    content: string
+  }
 
-interface IMarket {
-  id: number
-  image: string
-  address: string
-  title: string
-  chance: number
-  marketCap: string
-  pot: string
-  volume: string
-  yes: number
-  no: number
-  created: string
-  closed: string
+  interface ITask {
+    id: number
+    title: string
+    content: string
+  }
+
+  interface Ilog {
+    id: number
+    address: string
+    points: string
+  }
+
+  interface IMarket {
+    id: number
+    image: string
+    address: string
+    title: string
+    chance: number
+    marketCap: string
+    pot: string
+    volume: string
+    yes: number
+    no: number
+    created: string
+    closed: string
+  }
 }
