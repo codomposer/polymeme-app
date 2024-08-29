@@ -1,5 +1,0 @@
-# Polymeme
-
-### DevOps
-
-Multiple Environments
