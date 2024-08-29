@@ -71,4 +71,15 @@ declare global {
     created: string
     closed: string
   }
+
+  interface IActivity {
+    id: number
+    address: string
+    type: string // "bought", "sold"
+    token: string // "yes", "no"
+    tokenAmount: number
+    solAmount: string
+    totalSol: string
+    time: string
+  }
 }

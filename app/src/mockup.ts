@@ -557,3 +557,480 @@ export const tvChartMockData = {
     }
   }
 }
+
+export const markets: IMarket[] = [
+  {
+    id: 1,
+    image: "token-1.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "KEN will reach $10m market cap",
+    chance: 62,
+    marketCap: "$6.23m",
+    pot: "$123.2k",
+    volume: "$18.5k",
+    yes: 0.000124,
+    no: 0.00006,
+    created: "6h ago",
+    closed: "Closes in 2d"
+  },
+  {
+    id: 2,
+    image: "token-2.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "Neiro will reach $20m market cap",
+    chance: 55,
+    marketCap: "$16.65m",
+    pot: "$21.2k",
+    volume: "$15.4k",
+    yes: 0.00028,
+    no: 0.00009,
+    created: "2d ago",
+    closed: "Closes in 5h"
+  },
+  {
+    id: 3,
+    image: "token-3.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "Matt will reach $1m market cap",
+    chance: 62,
+    marketCap: "$894.62k",
+    pot: "$19.2k",
+    volume: "$11.4k",
+    yes: 0.00008,
+    no: 0.000009,
+    created: "3h ago",
+    closed: "Closes in 59m"
+  },
+  {
+    id: 4,
+    image: "token-4.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "GROK2 will reach $42m market cap",
+    chance: 29,
+    marketCap: "$20.23m",
+    pot: "$18.2k",
+    volume: "$10.5k",
+    yes: 0.00128,
+    no: 0.00009,
+    created: "6d ago",
+    closed: "Closes in 11h"
+  },
+  {
+    id: 5,
+    image: "token-5.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "GROK2 will reach $42m market cap",
+    chance: 22,
+    marketCap: "$20.23m",
+    pot: "$123.2k",
+    volume: "$$10.5k",
+    yes: 0.00038,
+    no: 0.00002,
+    created: "6d ago",
+    closed: "Closes in 11h"
+  },
+  {
+    id: 6,
+    image: "token-6.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "PONKEI will reach $800K market cap",
+    chance: 52,
+    marketCap: "$103.65k",
+    pot: "$8.2k",
+    volume: "$2.4k",
+    yes: 0.00021,
+    no: 0.0001,
+    created: "25m ago",
+    closed: "Closes in 4d"
+  },
+  {
+    id: 7,
+    image: "token-1.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "KEN will reach $10m market cap",
+    chance: 62,
+    marketCap: "$6.23m",
+    pot: "$123.2k",
+    volume: "$18.5k",
+    yes: 0.000124,
+    no: 0.00006,
+    created: "6h ago",
+    closed: "Closes in 2d"
+  },
+  {
+    id: 8,
+    image: "token-2.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "Neiro will reach $20m market cap",
+    chance: 55,
+    marketCap: "$16.65m",
+    pot: "$21.2k",
+    volume: "$15.4k",
+    yes: 0.00028,
+    no: 0.00009,
+    created: "2d ago",
+    closed: "Closes in 5h"
+  },
+  {
+    id: 9,
+    image: "token-3.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "Matt will reach $1m market cap",
+    chance: 62,
+    marketCap: "$894.62k",
+    pot: "$19.2k",
+    volume: "$11.4k",
+    yes: 0.00008,
+    no: 0.000009,
+    created: "3h ago",
+    closed: "Closes in 59m"
+  },
+  {
+    id: 10,
+    image: "token-4.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "GROK2 will reach $42m market cap",
+    chance: 29,
+    marketCap: "$20.23m",
+    pot: "$18.2k",
+    volume: "$10.5k",
+    yes: 0.00128,
+    no: 0.00009,
+    created: "6d ago",
+    closed: "Closes in 11h"
+  },
+  {
+    id: 11,
+    image: "token-5.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "GROK2 will reach $42m market cap",
+    chance: 22,
+    marketCap: "$20.23m",
+    pot: "$123.2k",
+    volume: "$$10.5k",
+    yes: 0.00038,
+    no: 0.00002,
+    created: "6d ago",
+    closed: "Closes in 11h"
+  },
+  {
+    id: 12,
+    image: "token-6.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "PONKEI will reach $800K market cap",
+    chance: 52,
+    marketCap: "$103.65k",
+    pot: "$8.2k",
+    volume: "$2.4k",
+    yes: 0.00021,
+    no: 0.0001,
+    created: "25m ago",
+    closed: "Closes in 4d"
+  },
+  {
+    id: 13,
+    image: "token-1.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "KEN will reach $10m market cap",
+    chance: 62,
+    marketCap: "$6.23m",
+    pot: "$123.2k",
+    volume: "$18.5k",
+    yes: 0.000124,
+    no: 0.00006,
+    created: "6h ago",
+    closed: "Closes in 2d"
+  },
+  {
+    id: 14,
+    image: "token-2.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "Neiro will reach $20m market cap",
+    chance: 55,
+    marketCap: "$16.65m",
+    pot: "$21.2k",
+    volume: "$15.4k",
+    yes: 0.00028,
+    no: 0.00009,
+    created: "2d ago",
+    closed: "Closes in 5h"
+  },
+  {
+    id: 15,
+    image: "token-3.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "Matt will reach $1m market cap",
+    chance: 62,
+    marketCap: "$894.62k",
+    pot: "$19.2k",
+    volume: "$11.4k",
+    yes: 0.00008,
+    no: 0.000009,
+    created: "3h ago",
+    closed: "Closes in 59m"
+  },
+  {
+    id: 16,
+    image: "token-4.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "GROK2 will reach $42m market cap",
+    chance: 29,
+    marketCap: "$20.23m",
+    pot: "$18.2k",
+    volume: "$10.5k",
+    yes: 0.00128,
+    no: 0.00009,
+    created: "6d ago",
+    closed: "Closes in 11h"
+  },
+  {
+    id: 17,
+    image: "token-5.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "GROK2 will reach $42m market cap",
+    chance: 22,
+    marketCap: "$20.23m",
+    pot: "$123.2k",
+    volume: "$$10.5k",
+    yes: 0.00038,
+    no: 0.00002,
+    created: "6d ago",
+    closed: "Closes in 11h"
+  },
+  {
+    id: 18,
+    image: "token-6.png",
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    title: "PONKEI will reach $800K market cap",
+    chance: 52,
+    marketCap: "$103.65k",
+    pot: "$8.2k",
+    volume: "$2.4k",
+    yes: 0.00021,
+    no: 0.0001,
+    created: "25m ago",
+    closed: "Closes in 4d"
+  },
+]
+
+export const tasks: ITask[] = [
+  {
+    id: 1,
+    title: "🚀 Create a market",
+    content: "50 PolyPoints"
+  },
+  {
+    id: 2,
+    title: "🤑 Bet 3.0 SOL or more",
+    content: "50 PolyPoints"
+  },
+  {
+    id: 3,
+    title: "💸 Bet 1.0-3.0 SOL",
+    content: "30 PolyPoints"
+  },
+  {
+    id: 4,
+    title: "💰 Bet 0.5-1.0 SOL",
+    content: "10 PolyPoints"
+  },
+  {
+    id: 5,
+    title: "🪙 Bet 0.1-0.5 SOL",
+    content: "5 PolyPoints"
+  },
+  {
+    id: 6,
+    title: "😋 Post a comment",
+    content: "1 PolyPoints"
+  },
+]
+
+export const last7Dayslog: Ilog[] = [
+  {
+    id: 1,
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    points: "831 points"
+  },
+  {
+    id: 2,
+    address: "8vJ2Rs4CpV5YY5Lw9Vc6mNvNR7FNvFBo2bDTPyTL9C5j",
+    points: "811 points"
+  },
+  {
+    id: 3,
+    address: "7UcE8o4t4YMYwhqjTb5XT8ctBX9snxRh3TxApTYG3r9N",
+    points: "795 points"
+  },
+  {
+    id: 4,
+    address: "Ewd9Gdo3fvqZyLFCkSDxy3B6zp6f7NfxS8mPZwaKUpBP",
+    points: "733 points"
+  },
+  {
+    id: 5,
+    address: "4odKhnHfXrzLk5uRB7chqstRzHg9UjbFQm1e2HvPEiFH",
+    points: "712 points"
+  },
+  {
+    id: 6,
+    address: "AnRBNJrT92jkR1gn2TwAb2gHD4jstcB5g6VJ9yTVQyMX",
+    points: "637 points"
+  },
+  {
+    id: 7,
+    address: "2jLEeXf4bUjBRg1r5TskxC8Z9t2KTTtnXkF4PvwSvR8n",
+    points: "610 points"
+  },
+  {
+    id: 8,
+    address: "CtmvNaQ38FtSkq93WpdBfJtx7TbczNf43Btb9AcJ6TZk",
+    points: "596 points"
+  },
+  {
+    id: 9,
+    address: "HxyPzPXErL3VRx74QXLAmZZU55dJ5PzN8vABguKPnAW7",
+    points: "591 points"
+  },
+  {
+    id: 10,
+    address: "9yRbrbpTSuY1mPb1J5vEnzg6H5Gn1wRhgBbBFFhfsZ4Y",
+    points: "587 points"
+  },
+]
+
+export const allLogs: Ilog[] = [
+  {
+    id: 1,
+    address: "33AuW1yFNqtJEXudHjXjUofCsyiV2nHFz5HhdwmVPtya",
+    points: "831 points"
+  },
+  {
+    id: 2,
+    address: "BBnydVJvUDrFTxCBTZM8tovRfDb1V6twDy5XX3eg7uXJ",
+    points: "811 points"
+  },
+  {
+    id: 3,
+    address: "Az14pg74hYWRoATtr7tds4WJgyoLFMSnqYgJZCjDFdSa",
+    points: "795 points"
+  },
+  {
+    id: 4,
+    address: "J8nbDBhb5AEwdwdoQRZjWpDXmGq8xLhUNmGTHCg2TBaF",
+    points: "733 points"
+  },
+  {
+    id: 5,
+    address: "9evd8MmT63g6jrbENmoeWtdZaRJcMHBrv2t4VDCc64b9",
+    points: "712 points"
+  },
+  {
+    id: 6,
+    address: "4zrWTYXkR5op7LQ2EzSXdhAqYVkiwQjyP7yDS2RUzHUJ",
+    points: "637 points"
+  },
+  {
+    id: 7,
+    address: "8oWyMRZ59LHBmJACQfUC39fLPTe7BLomPA9V7P7tZMQn",
+    points: "610 points"
+  },
+  {
+    id: 8,
+    address: "D3RQj1AEzLgADKwhzGd2bAYjrJ11ZwxWTvEZCzX6Kv67",
+    points: "596 points"
+  },
+  {
+    id: 9,
+    address: "E3zhVbHjKfFcAWrcLDpxmF9D2XU2ZPiZqW1QvV4Hx6d9",
+    points: "591 points"
+  },
+  {
+    id: 10,
+    address: "7mUw4Wuw6TRHHnX7mzp6wYVSP9AD7vwZuzT6Shh1oQ7r",
+    points: "587 points"
+  },
+]
+
+export const activities: IActivity[] = [
+  {
+    id: 1,
+    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    type: "bought",
+    token: "yes",
+    tokenAmount: 14400200,
+    solAmount: "0.000188",
+    totalSol: "0.15",
+    time: "5m ago"
+  },
+  {
+    id: 2,
+    address: "8vJ2Rs4CpV5YY5Lw9Vc6mNvNR7FNvFBo2bDTPyTL9C5j",
+    type: "bought",
+    token: "no",
+    tokenAmount: 18300200,
+    solAmount: "0.000188",
+    totalSol: "0.19",
+    time: "6m ago"
+  },
+  {
+    id: 3,
+    address: "7UcE8o4t4YMYwhqjTb5XT8ctBX9snxRh3TxApTYG3r9N",
+    type: "bought",
+    token: "yes",
+    tokenAmount: 14400200,
+    solAmount: "0.000190",
+    totalSol: "0.03",
+    time: "8m ago"
+  },
+  {
+    id: 4,
+    address: "Ewd9Gdo3fvqZyLFCkSDxy3B6zp6f7NfxS8mPZwaKUpBP",
+    type: "bought",
+    token: "yes",
+    tokenAmount: 1400200,
+    solAmount: "0.000195",
+    totalSol: "0.09",
+    time: "10m ago"
+  },
+  {
+    id: 5,
+    address: "4odKhnHfXrzLk5uRB7chqstRzHg9UjbFQm1e2HvPEiFH",
+    type: "bought",
+    token: "yes",
+    tokenAmount: 400100,
+    solAmount: "0.000190",
+    totalSol: "0.03",
+    time: "11m ago"
+  },
+  {
+    id: 6,
+    address: "AnRBNJrT92jkR1gn2TwAb2gHD4jstcB5g6VJ9yTVQyMX",
+    type: "bought",
+    token: "yes",
+    tokenAmount: 1400200,
+    solAmount: "0.000195",
+    totalSol: "0.09",
+    time: "18m ago"
+  },
+  {
+    id: 7,
+    address: "2jLEeXf4bUjBRg1r5TskxC8Z9t2KTTtnXkF4PvwSvR8n",
+    type: "bought",
+    token: "no",
+    tokenAmount: 18300200,
+    solAmount: "0.000188",
+    totalSol: "0.19",
+    time: "22m ago"
+  },
+  {
+    id: 8,
+    address: "CtmvNaQ38FtSkq93WpdBfJtx7TbczNf43Btb9AcJ6TZk",
+    type: "bought",
+    token: "yes",
+    tokenAmount: 14400200,
+    solAmount: "0.000188",
+    totalSol: "0.15",
+    time: "30m ago"
+  },
+]
