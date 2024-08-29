@@ -4,7 +4,8 @@ body {
 }
 
 input,
-select {
+select,
+textarea {
   outline: none !important;
   box-shadow: none !important;
 }

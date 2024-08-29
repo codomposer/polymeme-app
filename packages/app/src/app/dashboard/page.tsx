@@ -8,7 +8,7 @@ import MarqueeSection from "./components/Marquee";
 import { TabMenu } from "@/config/menu";
 import Container from "@/components/Container";
 import Card from "./components/Card";
-import { markets } from "@/config/dashboard";
+import { markets } from "@/mockup";
 
 const Dashboard = () => {
   const [currentTab, setCurrentTab] = useState<string>("trending");

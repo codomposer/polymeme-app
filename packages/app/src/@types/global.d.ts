@@ -70,5 +70,32 @@ declare global {
     no: number
     created: string
     closed: string
+    status: string
+  }
+
+  interface IActivity {
+    id: number
+    address: string
+    type: string // "bought", "sold"
+    token: string // "yes", "no"
+    tokenAmount: number
+    solAmount: string
+    totalSol: string
+    time: string
+  }
+
+  interface IReply {
+    id: number
+    address: string
+    time: string
+    content: string
+  }
+
+  interface IComment {
+    id: number
+    address: string
+    time: string
+    content: string
+    replies?: IReply[]
   }
 }
