@@ -1,3 +1,23 @@
 {
-  "extends": "next/core-web-vitals"
+  "extends": "next/core-web-vitals",
+  "overrides": [
+    {
+      "files": ["src/charting_library/bundles/**/*.js"],
+      "rules": {
+        "react/no-find-dom-node": "off"
+      }
+    },
+    {
+      "files": [
+        "src/components/tvChartContainer/TVChartContainer.tsx",
+        "src/components/tvChartContainer/datafeed.ts"
+      ],
+      "rules": {
+        "react-hooks/exhaustive-deps": "off"
+      }
+    }
+  ],
+  "rules": {
+    "jsdoc/require-jsdoc": "off"
+  }
 }
