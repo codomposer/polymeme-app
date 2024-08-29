@@ -1,0 +1,9 @@
+{
+  "installation": {
+    "version": "19.6.4",
+    "plugins": {
+      "@nx/next": "19.6.4"
+    }
+  },
+  "defaultProject": "app"
+}
