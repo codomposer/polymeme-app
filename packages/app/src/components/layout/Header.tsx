@@ -67,7 +67,7 @@ const Header = () => {
                 </Text>
               </VStack>
             </HStack>
-            <Divider w="1px" h="38px" bg="grey.500" />
+            <Divider w="1px" h="38px" bg="grey.500" border="none" />
             <HStack gap={15}>
               <Link href="/create">
                 <Button

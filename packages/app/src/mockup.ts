@@ -577,7 +577,7 @@ export const markets: IMarket[] = [
   {
     id: 2,
     image: "token-2.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "8vJ2Rs4CpV5YY5Lw9Vc6mNvNR7FNvFBo2bDTPyTL9C5j",
     title: "Neiro will reach $20m market cap",
     chance: 55,
     marketCap: "$16.65m",
@@ -592,7 +592,7 @@ export const markets: IMarket[] = [
   {
     id: 3,
     image: "token-3.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "7UcE8o4t4YMYwhqjTb5XT8ctBX9snxRh3TxApTYG3r9N",
     title: "Matt will reach $1m market cap",
     chance: 62,
     marketCap: "$894.62k",
@@ -607,7 +607,7 @@ export const markets: IMarket[] = [
   {
     id: 4,
     image: "token-4.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "Ewd9Gdo3fvqZyLFCkSDxy3B6zp6f7NfxS8mPZwaKUpBP",
     title: "GROK2 will reach $42m market cap",
     chance: 29,
     marketCap: "$20.23m",
@@ -622,7 +622,7 @@ export const markets: IMarket[] = [
   {
     id: 5,
     image: "token-5.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "4odKhnHfXrzLk5uRB7chqstRzHg9UjbFQm1e2HvPEiFH",
     title: "GROK2 will reach $42m market cap",
     chance: 22,
     marketCap: "$20.23m",
@@ -637,7 +637,7 @@ export const markets: IMarket[] = [
   {
     id: 6,
     image: "token-6.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "AnRBNJrT92jkR1gn2TwAb2gHD4jstcB5g6VJ9yTVQyMX",
     title: "PONKEI will reach $800K market cap",
     chance: 52,
     marketCap: "$103.65k",
@@ -652,7 +652,7 @@ export const markets: IMarket[] = [
   {
     id: 7,
     image: "token-1.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "2jLEeXf4bUjBRg1r5TskxC8Z9t2KTTtnXkF4PvwSvR8n",
     title: "KEN will reach $10m market cap",
     chance: 62,
     marketCap: "$6.23m",
@@ -667,7 +667,7 @@ export const markets: IMarket[] = [
   {
     id: 8,
     image: "token-2.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "CtmvNaQ38FtSkq93WpdBfJtx7TbczNf43Btb9AcJ6TZk",
     title: "Neiro will reach $20m market cap",
     chance: 55,
     marketCap: "$16.65m",
@@ -682,7 +682,7 @@ export const markets: IMarket[] = [
   {
     id: 9,
     image: "token-3.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "HxyPzPXErL3VRx74QXLAmZZU55dJ5PzN8vABguKPnAW7",
     title: "Matt will reach $1m market cap",
     chance: 62,
     marketCap: "$894.62k",
@@ -697,7 +697,7 @@ export const markets: IMarket[] = [
   {
     id: 10,
     image: "token-4.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "9yRbrbpTSuY1mPb1J5vEnzg6H5Gn1wRhgBbBFFhfsZ4Y",
     title: "GROK2 will reach $42m market cap",
     chance: 29,
     marketCap: "$20.23m",
@@ -712,7 +712,7 @@ export const markets: IMarket[] = [
   {
     id: 11,
     image: "token-5.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "33AuW1yFNqtJEXudHjXjUofCsyiV2nHFz5HhdwmVPtya",
     title: "GROK2 will reach $42m market cap",
     chance: 22,
     marketCap: "$20.23m",
@@ -727,7 +727,7 @@ export const markets: IMarket[] = [
   {
     id: 12,
     image: "token-6.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "BBnydVJvUDrFTxCBTZM8tovRfDb1V6twDy5XX3eg7uXJ",
     title: "PONKEI will reach $800K market cap",
     chance: 52,
     marketCap: "$103.65k",
@@ -742,7 +742,7 @@ export const markets: IMarket[] = [
   {
     id: 13,
     image: "token-1.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "Az14pg74hYWRoATtr7tds4WJgyoLFMSnqYgJZCjDFdSa",
     title: "KEN will reach $10m market cap",
     chance: 62,
     marketCap: "$6.23m",
@@ -757,7 +757,7 @@ export const markets: IMarket[] = [
   {
     id: 14,
     image: "token-2.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "J8nbDBhb5AEwdwdoQRZjWpDXmGq8xLhUNmGTHCg2TBaF",
     title: "Neiro will reach $20m market cap",
     chance: 55,
     marketCap: "$16.65m",
@@ -772,7 +772,7 @@ export const markets: IMarket[] = [
   {
     id: 15,
     image: "token-3.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "9evd8MmT63g6jrbENmoeWtdZaRJcMHBrv2t4VDCc64b9",
     title: "Matt will reach $1m market cap",
     chance: 62,
     marketCap: "$894.62k",
@@ -787,7 +787,7 @@ export const markets: IMarket[] = [
   {
     id: 16,
     image: "token-4.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "4zrWTYXkR5op7LQ2EzSXdhAqYVkiwQjyP7yDS2RUzHUJ",
     title: "GROK2 will reach $42m market cap",
     chance: 29,
     marketCap: "$20.23m",
@@ -802,7 +802,7 @@ export const markets: IMarket[] = [
   {
     id: 17,
     image: "token-5.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "8oWyMRZ59LHBmJACQfUC39fLPTe7BLomPA9V7P7tZMQn",
     title: "GROK2 will reach $42m market cap",
     chance: 22,
     marketCap: "$20.23m",
@@ -817,7 +817,7 @@ export const markets: IMarket[] = [
   {
     id: 18,
     image: "token-6.png",
-    address: "Fq7p3GAX5RTWJ5vFyD9Lm8e9whA7oJK7qgLt5XU8WY2X",
+    address: "D3RQj1AEzLgADKwhzGd2bAYjrJ11ZwxWTvEZCzX6Kv67",
     title: "PONKEI will reach $800K market cap",
     chance: 52,
     marketCap: "$103.65k",

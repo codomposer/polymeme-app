@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { Image, HStack, VStack, Text, Button } from "@chakra-ui/react";
 import {
@@ -10,16 +10,26 @@ import {
 } from "lucide-react";
 import { shortenWalletAddress } from "@/lib/utils";
 import TVChartContainer from "@/components/tvChartContainer/TVChartContainer";
+import { markets } from "@/mockup";
 
 const Detail = () => {
   const params: any = useParams();
+
+  const [info, setInfo] = useState<IMarket | undefined>();
+
+  useEffect(() => {
+    const info = markets.find(
+      (item: IMarket) => item.address === params.address
+    );
+    setInfo(info);
+  }, [params]);
 
   return (
     <VStack w="100%" spacing={0}>
       <HStack w="100%" justifyContent="space-between">
         <HStack gap="20px">
           <Image
-            src="/tokens/token-1.png"
+            src={`/tokens/${info?.image}`}
             w="70px"
             h="70px"
             rounded="full"
@@ -27,7 +37,7 @@ const Detail = () => {
           />
           <VStack gap={3} alignItems="flex-start">
             <HStack gap={6}>
-              <Text>$23,221.42 Pot</Text>
+              <Text>{info?.pot} Pot</Text>
               <HStack gap="5px" color="grey.300">
                 <Clock5 size={16} />
                 <Text>14 Aug, 23:59</Text>
@@ -44,7 +54,7 @@ const Detail = () => {
               </HStack>
             </HStack>
             <Text fontWeight="semiBold" fontSize="2xl">
-              KEN will reach $10m market cap before midnight
+              {info?.title}
             </Text>
           </VStack>
         </HStack>
@@ -85,31 +95,39 @@ const Detail = () => {
         </VStack>
         <VStack gap="2px" alignItems="flex-start">
           <Text fontWeight="semiBold" fontSize="2xl">
-            $6.23m
+            {info?.marketCap}
           </Text>
           <HStack gap="2px">
             <Text color="grey.300">Market Cap </Text>
             <Text color="green">(+14.2%)</Text>
           </HStack>
         </VStack>
-        <VStack gap="10px" alignItems="flex-start">
-          <HStack gap="23px" fontSize="md" fontWeight="semiBold">
+        <VStack w="130px" alignItems="flex-start">
+          <HStack w="100%" gap="23px" justifyContent="space-between">
             <Text color="grey.300">24h Vol </Text>
-            <Text>$18.5k</Text>
+            <Text fontSize="md" fontWeight="semiBold">
+              {info?.volume}
+            </Text>
           </HStack>
-          <HStack gap="23px" fontSize="md" fontWeight="semiBold">
+          <HStack w="100%" gap="23px" justifyContent="space-between">
             <Text color="grey.300">Holders </Text>
-            <Text>256</Text>
+            <Text fontSize="md" fontWeight="semiBold">
+              256
+            </Text>
           </HStack>
         </VStack>
-        <VStack gap="10px" alignItems="flex-start">
-          <HStack gap="23px" fontSize="md" fontWeight="semiBold">
+        <VStack w="130px" alignItems="flex-start">
+          <HStack w="100%" gap="23px" justifyContent="space-between">
             <Text color="grey.300">TXNs </Text>
-            <Text>1,462</Text>
+            <Text fontSize="md" fontWeight="semiBold">
+              1,462
+            </Text>
           </HStack>
-          <HStack gap="23px" fontSize="md" fontWeight="semiBold">
+          <HStack w="100%" gap="23px" justifyContent="space-between">
             <Text color="grey.300">Age </Text>
-            <Text>6h</Text>
+            <Text fontSize="md" fontWeight="semiBold">
+              6h
+            </Text>
           </HStack>
         </VStack>
       </HStack>

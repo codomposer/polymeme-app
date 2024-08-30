@@ -91,6 +91,7 @@ const page = () => {
       <Tabs
         w="100%"
         rounded="10px"
+        overflow="hidden"
         border="1px solid"
         borderColor="grey.500"
         isFitted
