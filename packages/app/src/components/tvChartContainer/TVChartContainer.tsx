@@ -216,6 +216,7 @@ const TVChartContainer = ({ symbol, address }: any) => {
         // setChartDataLoading(true)
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [datafeed]);
 
   return (

@@ -521,5 +521,6 @@ export const useDataFeed = ({ address }: { address?: string }) => {
         // unsubscribeFromStream(subscriberUID)
       },
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [address]);
 };
