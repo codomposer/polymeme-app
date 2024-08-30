@@ -19,8 +19,8 @@
  * type TagName = Nominal<string, 'TagName'>;
  */
 export declare type Nominal<T, Name extends string> = T & {
-  [Symbol.species]: Name;
-};
+  /* eslint-disable-next-line jsdoc/require-jsdoc */ [Symbol.species]: Name
+}
 /**
  * Bar data point
  */
@@ -30,27 +30,27 @@ export interface Bar {
    * `time` for daily bars is expected to be a trading day (not session start day) at 00:00 UTC.
    * Charting Library adjusts time according to `session` from {@link LibrarySymbolInfo}.
    */
-  time: number;
+  time: number
   /** Opening price */
-  open: number;
+  open: number
   /** High price */
-  high: number;
+  high: number
   /** Low price */
-  low: number;
+  low: number
   /** Closing price */
-  close: number;
+  close: number
   /** Trading Volume */
-  volume?: number;
+  volume?: number
 }
 export interface CurrencyItem {
   /** Unique ID */
-  id: string;
+  id: string
   /** Currency code. @example `USD` */
-  code: string;
+  code: string
   /** URL to an image of the currency. SVG logos are preferable, but please make sure that the provided image fits nicely in the currency select control (for raster images the expected size is 24x24px). */
-  logoUrl?: string;
+  logoUrl?: string
   /** Description for the currency */
-  description?: string;
+  description?: string
 }
 /**
  * Depth of Market (Order Book) Data
@@ -61,20 +61,20 @@ export interface DOMData {
    * - If `true` then the data contains the full set of depth data.
    * - If `false` then data only contains updated levels.
    */
-  snapshot: boolean;
+  snapshot: boolean
   /** Ask order levels (must be sorted by `price` in ascending order) */
-  asks: DOMLevel[];
+  asks: DOMLevel[]
   /** Bid order levels (must be sorted by `price` in ascending order) */
-  bids: DOMLevel[];
+  bids: DOMLevel[]
 }
 /**
  * Depth of Market Level
  */
 export interface DOMLevel {
   /** Price for DOM level */
-  price: number;
+  price: number
   /** Volume for DOM level */
-  volume: number;
+  volume: number
 }
 export interface DatafeedConfiguration {
   /**
@@ -82,7 +82,7 @@ export interface DatafeedConfiguration {
    * An empty array leads to an absence of the exchanges filter in the Symbol Search list.
    * Use `value=''` if you wish to include all exchanges.
    */
-  exchanges?: Exchange[];
+  exchanges?: Exchange[]
   /**
    * List of supported resolutions. Resolution string format is described here: {@link ResolutionString}
    * Setting this property to `undefined` or an empty array will result in the resolution widget
@@ -91,7 +91,7 @@ export interface DatafeedConfiguration {
    * @example
    * `["1", "15", "240", "D", "6M"]` will give you "1 minute, 15 minutes, 4 hours, 1 day, 6 months" in resolution widget.
    */
-  supported_resolutions?: ResolutionString[];
+  supported_resolutions?: ResolutionString[]
   /**
    * Supported unit groups. Each group can have several unit objects.
    *
@@ -105,7 +105,7 @@ export interface DatafeedConfiguration {
    * }
    * ```
    */
-  units?: Record<string, Unit[]>;
+  units?: Record<string, Unit[]>
   /**
    * Supported currencies for currency conversion.
    *
@@ -114,20 +114,20 @@ export interface DatafeedConfiguration {
    * @example `["USD", "EUR", "GBP"]`
    * @example `[{ id: "USD", code: "USD", description: "$" }, { id: "EUR", code: "EUR", description: "€" }]`
    */
-  currency_codes?: (string | CurrencyItem)[];
+  currency_codes?: (string | CurrencyItem)[]
   /** Does the datafeed supports marks on bars (`true`), or not (`false | undefined`). */
-  supports_marks?: boolean;
+  supports_marks?: boolean
   /** Set this one to `true` if your datafeed provides server time (unix time). It is used to adjust Countdown on the Price scale. */
-  supports_time?: boolean;
+  supports_time?: boolean
   /** Does the datafeed supports marks on the timescale (`true`), or not (`false | undefined`). */
-  supports_timescale_marks?: boolean;
+  supports_timescale_marks?: boolean
   /**
    * List of filter descriptors.
    *
    * Setting this property to `undefined` or an empty array leads to the absence of filter types in Symbol Search list. Use `value = ''` if you wish to include all filter types.
    * `value` within the descriptor will be passed as `symbolType` argument to {@link IDatafeedChartApi.searchSymbols}
    */
-  symbols_types?: DatafeedSymbolType[];
+  symbols_types?: DatafeedSymbolType[]
   /**
    * Set it if you want to group symbols in the symbol search.
    * Represents an object where keys are symbol types {@link SymbolType} and values are regular expressions (each regular expression should divide an instrument name into 2 parts: a root and an expiration).
@@ -141,62 +141,62 @@ export interface DatafeedConfiguration {
    * ```
    * It will be applied to the instruments with futures and stock as a type.
    */
-  symbols_grouping?: Record<string, string>;
+  symbols_grouping?: Record<string, string>
   /**
    * Supported price sources for the symbol.
    *
    * @example ['Bid', 'Ask', 'Spot Price']
    */
-  price_sources?: SymbolInfoPriceSource[];
+  price_sources?: SymbolInfoPriceSource[]
 }
 /** Symbol Quote Data Value */
 export interface DatafeedQuoteValues {
   /** Price change (usually counts as an open price on a particular day) */
-  ch?: number;
+  ch?: number
   /** Price change percentage */
-  chp?: number;
+  chp?: number
   /** Short name for the symbol */
-  short_name?: string;
+  short_name?: string
   /** The name of the exchange */
-  exchange?: string;
+  exchange?: string
   /** A short description of the symbol */
-  description?: string;
+  description?: string
   /** Last traded price */
-  lp?: number;
+  lp?: number
   /** Ask price */
-  ask?: number;
+  ask?: number
   /** Bid price */
-  bid?: number;
+  bid?: number
   /** Spread (difference between the ask and bid prices) */
-  spread?: number;
+  spread?: number
   /** Today's opening price */
-  open_price?: number;
+  open_price?: number
   /** Today's high price */
-  high_price?: number;
+  high_price?: number
   /** Today's low price */
-  low_price?: number;
+  low_price?: number
   /** Yesterday's closing price */
-  prev_close_price?: number;
+  prev_close_price?: number
   /** Today's trading volume */
-  volume?: number;
+  volume?: number
   /** Original name */
-  original_name?: string;
-  [valueName: string]: string | number | undefined;
+  original_name?: string
+  [valueName: string]: string | number | undefined
 }
 export interface DatafeedSymbolType {
   /** Name of the symbol type */
-  name: string;
+  name: string
   /** Value to be passed as the `symbolType` argument to `searchSymbols` */
-  value: string;
+  value: string
 }
 /** Exchange Description */
 export interface Exchange {
   /** Value to be passed as the `exchange` argument to `searchSymbols` */
-  value: string;
+  value: string
   /** Name of the exchange */
-  name: string;
+  name: string
   /** Description of the exchange */
-  desc: string;
+  desc: string
 }
 /**
  * Information passed to `onHistoryCallback` for getBars.
@@ -205,12 +205,12 @@ export interface HistoryMetadata {
   /**
    * Optional value indicating to the library that there is no more data on the server.
    */
-  noData?: boolean;
+  noData?: boolean
   /**
    * Time of the next bar if there is no data in the requested period.
    * It should be set if the requested period represents a gap in the data. Hence there is available data prior to the requested period.
    */
-  nextTime?: number | null;
+  nextTime?: number | null
 }
 export interface IDatafeedChartApi {
   /**
@@ -233,7 +233,7 @@ export interface IDatafeedChartApi {
     to: number,
     onDataCallback: GetMarksCallback<Mark>,
     resolution: ResolutionString
-  ): void;
+  ): void
   /**
    * The Library calls this function to get timescale marks for visible bars range.
    * The Library assumes that you will call `onDataCallback` only once per `getTimescaleMarks` call.
@@ -252,13 +252,13 @@ export interface IDatafeedChartApi {
     to: number,
     onDataCallback: GetMarksCallback<TimescaleMark>,
     resolution: ResolutionString
-  ): void;
+  ): void
   /**
    * This function is called if configuration flag supports_time is set to true when chart needs to know the server time.
    * The charting library expects callback to be called once.
    * The time is provided without milliseconds. Example: `1445324591`. It is used to display Countdown on the price scale.
    */
-  getServerTime?(callback: ServerTimeCallback): void;
+  getServerTime?(callback: ServerTimeCallback): void
   /**
    * Provides a list of symbols that match the user's search query.
    *
@@ -267,12 +267,7 @@ export interface IDatafeedChartApi {
    * @param symbolType Type of symbol. Empty value means no filter was specified
    * @param onResult Callback function that returns an array of results ({@link SearchSymbolResultItem}) or empty array if no symbols found
    */
-  searchSymbols(
-    userInput: string,
-    exchange: string,
-    symbolType: string,
-    onResult: SearchSymbolsCallback
-  ): void;
+  searchSymbols(userInput: string, exchange: string, symbolType: string, onResult: SearchSymbolsCallback): void
   /**
    * The library will call this function when it needs to get SymbolInfo by symbol name.
    *
@@ -286,7 +281,7 @@ export interface IDatafeedChartApi {
     onResolve: ResolveCallback,
     onError: ErrorCallback,
     extension?: SymbolResolveExtension
-  ): void;
+  ): void
   /**
    * This function is called when the chart needs a history fragment defined by dates range.
    *
@@ -302,7 +297,7 @@ export interface IDatafeedChartApi {
     periodParams: PeriodParams,
     onResult: HistoryCallback,
     onError: ErrorCallback
-  ): void;
+  ): void
   /**
    * Charting Library calls this function when it wants to receive real-time updates for a symbol.
    * The Library assumes that you will call the callback provided by the `onTick` parameter every time you want to update the most recent bar or to add a new one.
@@ -319,13 +314,13 @@ export interface IDatafeedChartApi {
     onTick: SubscribeBarsCallback,
     listenerGuid: string,
     onResetCacheNeededCallback: () => void
-  ): void;
+  ): void
   /**
    * The library calls this function when it doesn't want to receive updates anymore.
    *
    * @param listenerGuid id to unsubscribe from
    */
-  unsubscribeBars(listenerGuid: string): void;
+  unsubscribeBars(listenerGuid: string): void
   /**
    * Trading Terminal calls this function when it wants to receive real-time level 2 (DOM) for a symbol.
    *
@@ -333,13 +328,13 @@ export interface IDatafeedChartApi {
    * @param callback Function returning an object to update Depth Of Market (DOM) data
    * @returns A unique identifier that will be used to unsubscribe from the data
    */
-  subscribeDepth?(symbol: string, callback: DOMCallback): string;
+  subscribeDepth?(symbol: string, callback: DOMCallback): string
   /**
    * Trading Terminal calls this function when it doesn't want to receive updates for this listener anymore.
    *
    * @param subscriberUID A string returned by `subscribeDepth`
    */
-  unsubscribeDepth?(subscriberUID: string): void;
+  unsubscribeDepth?(subscriberUID: string): void
   /**
    * The library calls this function to get the resolution that will be used to calculate the Volume Profile Visible Range indicator.
    *
@@ -358,7 +353,7 @@ export interface IDatafeedChartApi {
     from: number,
     to: number,
     symbolInfo: LibrarySymbolInfo
-  ): ResolutionString;
+  ): ResolutionString
 }
 /** Quotes datafeed API */
 export interface IDatafeedQuotesApi {
@@ -369,11 +364,7 @@ export interface IDatafeedQuotesApi {
    * @param  {QuotesCallback} onDataCallback - callback to return the requested data.
    * @param  {QuotesErrorCallback} onErrorCallback - callback for responding with an error.
    */
-  getQuotes(
-    symbols: string[],
-    onDataCallback: QuotesCallback,
-    onErrorCallback: QuotesErrorCallback
-  ): void;
+  getQuotes(symbols: string[], onDataCallback: QuotesCallback, onErrorCallback: QuotesErrorCallback): void
   /**
    * Trading Terminal calls this function when it wants to receive real-time quotes for a symbol.
    * The library assumes that you will call `onRealtimeCallback` every time you want to update the quotes.
@@ -387,13 +378,13 @@ export interface IDatafeedQuotesApi {
     fastSymbols: string[],
     onRealtimeCallback: QuotesCallback,
     listenerGUID: string
-  ): void;
+  ): void
   /**
    * Trading Terminal calls this function when it doesn't want to receive updates for this listener anymore.
    * `listenerGUID` will be the same object that the Library passed to `subscribeQuotes` before.
    * @param  {string} listenerGUID - unique identifier of the listener
    */
-  unsubscribeQuotes(listenerGUID: string): void;
+  unsubscribeQuotes(listenerGUID: string): void
 }
 export interface IExternalDatafeed {
   /**
@@ -402,7 +393,7 @@ export interface IExternalDatafeed {
    *
    * @param  {OnReadyCallback} callback - callback to return your datafeed configuration ({@link DatafeedConfiguration}) to the library.
    */
-  onReady(callback: OnReadyCallback): void;
+  onReady(callback: OnReadyCallback): void
 }
 export interface LibrarySubsessionInfo {
   /**
@@ -410,19 +401,19 @@ export interface LibrarySubsessionInfo {
    *
    * @example "Regular Trading Hours"
    */
-  description: string;
+  description: string
   /**
    * Subsession ID.
    */
-  id: LibrarySessionId;
+  id: LibrarySessionId
   /**
    * Session string. See {@link LibrarySymbolInfo.session}.
    */
-  session: string;
+  session: string
   /**
    * Session corrections string. See {@link LibrarySymbolInfo.corrections}.
    */
-  "session-correction"?: string;
+  'session-correction'?: string
 }
 export interface LibrarySymbolInfo {
   /**
@@ -430,56 +421,56 @@ export interface LibrarySymbolInfo {
    * It's the name of the symbol. It is a string that your users will be able to see.
    * Also, it will be used for data requests if you are not using tickers.
    */
-  name: string;
+  name: string
   /**
    * The full name of the symbol (contains name and exchange)
    * Example: `BTCE:BTCUSD`
    */
-  full_name: string;
+  full_name: string
   /**
    * Array of base symbols
    * Example: for `AAPL*MSFT` it is `['NASDAQ:AAPL', 'NASDAQ:MSFT']`
    */
-  base_name?: [string];
+  base_name?: [string]
   /**
    * Unique symbol id
    * It's an unique identifier for this particular symbol in your symbology.
    * If you specify this property then its value will be used for all data requests for this symbol. ticker will be treated the same as {@link LibrarySymbolInfo.name} if not specified explicitly.
    */
-  ticker?: string;
+  ticker?: string
   /**
    * The description of the symbol.
    * Will be displayed in the chart legend for this symbol.
    */
-  description: string;
+  description: string
   /**
    * Symbol Long description
    *
    * Optional long(er) description for the symbol.
    */
-  long_description?: string;
+  long_description?: string
   /**
    * Type of the instrument.
    * Possible values: {@link SymbolType}
    */
-  type: string;
+  type: string
   /**
    * Trading hours for this symbol. See the [Trading Sessions article](https://www.tradingview.com/charting-library-docs/latest/connecting_data/Trading-Sessions) to learn more details.
    * @example "1700-0200"
    */
-  session: string;
+  session: string
   /**
    * The session value to display in the UI. If not specified, then `session` is used.
    */
-  session_display?: string;
+  session_display?: string
   /** @deprecated Use session_holidays instead */
-  holidays?: string;
+  holidays?: string
   /**
    * List of holidays for this symbol. These dates are not displayed on the chart.
    * It's a string in the following format: `YYYYMMDD[,YYYYMMDD]`.
    * @example "20181105,20181107,20181112"
    */
-  session_holidays?: string;
+  session_holidays?: string
   /**
    * List of corrections for this symbol. Corrections are days with specific trading sessions. They can be applied to holidays as well.
    *
@@ -488,43 +479,43 @@ export interface LibrarySymbolInfo {
    *
    * @example "1900F4-2350F4,1000-1845:20181113;1000-1400:20181114"
    */
-  corrections?: string;
+  corrections?: string
   /**
    * Traded exchange (current (proxy) exchange).
    * The name will be displayed in the chart legend for this symbol.
    *
    * @example "NYSE"
    */
-  exchange: string;
+  exchange: string
   /**
    * short name of the exchange where this symbol is traded (real listed exchange).
    * The name will be displayed in the chart legend for this symbol.
    *
    * @example "NYSE"
    */
-  listed_exchange: string;
+  listed_exchange: string
   /**
    * Timezone of the exchange for this symbol. We expect to get the name of the time zone in `olsondb` format.
    * See [Timezones](https://www.tradingview.com/charting-library-docs/latest/connecting_data/Symbology#timezone) for a full list of supported timezones
    */
-  timezone: Timezone;
+  timezone: Timezone
   /**
    * Format of displaying labels on the price scale:
    *
    * `price` - formats decimal or fractional numbers based on `minmov`, `pricescale`, `minmove2`, `fractional` and `variableMinTick` values. See [Price Formatting](https://www.tradingview.com/charting-library-docs/latest/connecting_data/Symbology#price-format) for more details
    * `volume` - formats decimal numbers in thousands, millions, billions or trillions
    */
-  format: SeriesFormat;
+  format: SeriesFormat
   /**
    * Code (Tick)
    * @example 8/16/.../256 (1/8/100 1/16/100 ... 1/256/100) or 1/10/.../10000000 (1 0.1 ... 0.0000001)
    */
-  pricescale: number;
+  pricescale: number
   /**
    * The number of units that make up one tick.
    * @example For example, U.S. equities are quotes in decimals, and tick in decimals, and can go up +/- .01. So the tick increment is 1. But the e-mini S&P futures contract, though quoted in decimals, goes up in .25 increments, so the tick increment is 25. (see also Tick Size)
    */
-  minmov: number;
+  minmov: number
   /**
    * For common prices this can be skipped.
    *
@@ -551,12 +542,12 @@ export interface LibrarySymbolInfo {
    * - `ZCM2014 (Corn)` with `2/8`: `minmov = 2`, `pricescale = 8`, `minmove2 = 0`
    * - `ZFM2014 (5 year t-note)` with `1/4 of 1/32`: `minmov = 1`, `pricescale = 128`, `minmove2 = 4`
    */
-  fractional?: boolean;
+  fractional?: boolean
   /**
    * For common prices this can be skipped.
    * @example Quarters of 1/32: pricescale=128, minmovement=1, minmovement2=4
    */
-  minmove2?: number;
+  minmove2?: number
   /**
    * Boolean value showing whether the symbol includes intraday (minutes) historical data.
    *
@@ -568,7 +559,7 @@ export interface LibrarySymbolInfo {
    * `false` if DWM only
    * @default false
    */
-  has_intraday?: boolean;
+  has_intraday?: boolean
   /**
    * An array of resolutions which should be enabled in resolutions picker for this symbol.
    *
@@ -587,7 +578,7 @@ export interface LibrarySymbolInfo {
    * In case of absence of `supported_resolutions` in a symbol info all DWM resolutions will be available. Intraday resolutions will be available if `has_intraday` is `true`.
    * Supported resolutions affect available timeframes too. The timeframe will not be available if it requires the resolution that is not supported.
    */
-  supported_resolutions: ResolutionString[];
+  supported_resolutions: ResolutionString[]
   /**
    * Array of resolutions (in minutes) supported directly by the data feed. Each such resolution may be passed to, and should be implemented by, `getBars`. The default of [] means that the data feed supports aggregating by any number of minutes.
    *
@@ -599,7 +590,7 @@ export interface LibrarySymbolInfo {
    * @example (for ex.: "1,5,60") - only these resolutions will be requested, all others will be built using them if possible
    * @default []
    */
-  intraday_multipliers?: string[];
+  intraday_multipliers?: string[]
   /**
    * Boolean value showing whether the symbol includes seconds in the historical data.
    *
@@ -608,20 +599,20 @@ export interface LibrarySymbolInfo {
    * If it is set to `true`, all resolutions that are supplied directly by the data feed must be provided in `seconds_multipliers` array.
    * @default false
    */
-  has_seconds?: boolean;
+  has_seconds?: boolean
   /**
    * Boolean value showing whether the symbol includes ticks in the historical data.
    *
    * If it's `false` then all buttons for resolutions that include ticks will be disabled for this particular symbol.
    * @default false
    */
-  has_ticks?: boolean;
+  has_ticks?: boolean
   /**
    * It is an array containing resolutions that include seconds (excluding postfix) that the data feed provides.
    * E.g., if the data feed supports resolutions such as `["1S", "5S", "15S"]`, but has 1-second bars for some symbols then you should set `seconds_multipliers` of this symbol to `[1]`.
    * This will make Charting Library build 5S and 15S resolutions by itself.
    */
-  seconds_multipliers?: string[];
+  seconds_multipliers?: string[]
   /**
    * The boolean value showing whether data feed has its own daily resolution bars or not.
    *
@@ -629,7 +620,7 @@ export interface LibrarySymbolInfo {
    * If not, then it will request those bars from the data feed only if specified resolution belongs to `daily_multipliers`, otherwise an error will be thrown.
    * @default true
    */
-  has_daily?: boolean;
+  has_daily?: boolean
   /**
    * Array (of strings) containing the [resolutions](https://www.tradingview.com/charting-library-docs/latest/core_concepts/Resolution#days) (in days - without the suffix) supported by the data feed. {@link ResolutionString}
    *
@@ -640,7 +631,7 @@ export interface LibrarySymbolInfo {
    * ```
    * @default ['1']
    */
-  daily_multipliers?: string[];
+  daily_multipliers?: string[]
   /**
    * The boolean value showing whether data feed has its own weekly and monthly resolution bars or not.
    *
@@ -649,7 +640,7 @@ export interface LibrarySymbolInfo {
    * If resolution is not within either list an error will be raised.
    * @default false
    */
-  has_weekly_and_monthly?: boolean;
+  has_weekly_and_monthly?: boolean
   /**
    * Array (of strings) containing the [resolutions](https://www.tradingview.com/charting-library-docs/latest/core_concepts/Resolution#weeks) (in weeks - without the suffix) supported by the data feed. {@link ResolutionString}
    *
@@ -660,7 +651,7 @@ export interface LibrarySymbolInfo {
    * ```
    * @default ['1']
    */
-  weekly_multipliers?: string[];
+  weekly_multipliers?: string[]
   /**
    * Array (of strings) containing the [resolutions](https://www.tradingview.com/charting-library-docs/latest/core_concepts/Resolution#months) (in months - without the suffix) supported by the data feed. {@link ResolutionString}
    *
@@ -671,7 +662,7 @@ export interface LibrarySymbolInfo {
    * ```
    * @default ['1']
    */
-  monthly_multipliers?: string[];
+  monthly_multipliers?: string[]
   /**
    * The boolean value showing whether the library should generate empty bars in the session when there is no data from the data feed for this particular time.
    *
@@ -680,12 +671,12 @@ export interface LibrarySymbolInfo {
    * Flag `has_empty_bars` = `true` cannot be used if featureset `disable_resolution_rebuild` is enabled.
    * @default false
    */
-  has_empty_bars?: boolean;
+  has_empty_bars?: boolean
   /**
    * @deprecated
    * use visible_plots_set instead
    */
-  has_no_volume?: boolean;
+  has_no_volume?: boolean
   /**
    * Represents what values are supported by the symbol. Possible values:
    *
@@ -694,20 +685,20 @@ export interface LibrarySymbolInfo {
    * - `c` - the symbol supports only close, it's displayed on the chart using line-based styles only
    * @default 'ohlcv'
    */
-  visible_plots_set?: VisiblePlotsSet;
+  visible_plots_set?: VisiblePlotsSet
   /**
    * Integer showing typical volume value decimal places for a particular symbol.
    * 0 means volume is always an integer.
    * 1 means that there might be 1 numeric character after the comma.
    * @default '0'
    */
-  volume_precision?: number;
+  volume_precision?: number
   /**
    * The status code of a series with this symbol.
    * This could be represented as an icon in the legend, next to the market status icon for `delayed_streaming` & `endofday` type of data.
    * When declaring `delayed_streaming` you also have to specify its {@link LibrarySymbolInfo.delay} in seconds.
    */
-  data_status?: "streaming" | "endofday" | "pulsed" | "delayed_streaming";
+  data_status?: 'streaming' | 'endofday' | 'pulsed' | 'delayed_streaming'
   /**
    * Type of delay that is associated to the data or real delay for real time data.
    * - `0` for realtime
@@ -715,49 +706,49 @@ export interface LibrarySymbolInfo {
    * - `-2` for pulsed
    * - or delay in seconds (for delayed realtime)
    */
-  delay?: number;
+  delay?: number
   /**
    * Boolean showing whether this symbol is expired futures contract or not.
    * @default false
    */
-  expired?: boolean;
+  expired?: boolean
   /**
    * Unix timestamp of the expiration date. One must set this value when `expired` = `true`.
    * Charting Library will request data for this symbol starting from that time point.
    */
-  expiration_date?: number;
+  expiration_date?: number
   /** Sector for stocks to be displayed in the Symbol Info. */
-  sector?: string;
+  sector?: string
   /** Industry for stocks to be displayed in the Symbol Info. */
-  industry?: string;
+  industry?: string
   /**
    * The currency in which the instrument is traded or some other currency if currency conversion is enabled.
    * It is displayed in the Symbol Info dialog and on the price axes.
    */
-  currency_code?: string;
+  currency_code?: string
   /** The currency in which the instrument is traded. */
-  original_currency_code?: string;
+  original_currency_code?: string
   /**
    * A unique identifier of a unit in which the instrument is traded or some other identifier if unit conversion is enabled.
    * It is displayed on the price axes.
    */
-  unit_id?: string;
+  unit_id?: string
   /**
    * A unique identifier of a unit in which the instrument is traded.
    */
-  original_unit_id?: string;
+  original_unit_id?: string
   /**
    * Allowed unit conversion group names.
    */
-  unit_conversion_types?: string[];
+  unit_conversion_types?: string[]
   /**
    * Subsession ID. Must match the `id` property of one of the subsessions.
    */
-  subsession_id?: string;
+  subsession_id?: string
   /**
    * Subsessions definitions.
    */
-  subsessions?: LibrarySubsessionInfo[];
+  subsessions?: LibrarySubsessionInfo[]
   /**
    * Optional field name describing what the bar values of this symbol represent.
    *
@@ -765,30 +756,30 @@ export interface LibrarySymbolInfo {
    *
    * @example 'Spot Price'
    */
-  price_source_id?: string;
+  price_source_id?: string
 }
 export interface Mark {
   /** ID of the mark */
-  id: string | number;
+  id: string | number
   /**
    * Time for the mark.
    * Amount of **milliseconds** since Unix epoch start in **UTC** timezone.
    */
-  time: number;
+  time: number
   /** Color for the mark */
-  color: MarkConstColors | MarkCustomColor;
+  color: MarkConstColors | MarkCustomColor
   /** Text content for the mark */
-  text: string;
+  text: string
   /** Label for the mark */
-  label: string;
+  label: string
   /** Text color for the mark */
-  labelFontColor: string;
+  labelFontColor: string
   /** Minimum size for the mark */
-  minSize: number;
+  minSize: number
   /** Border Width */
-  borderWidth?: number;
+  borderWidth?: number
   /** Border Width when hovering over bar mark */
-  hoveredBorderWidth?: number;
+  hoveredBorderWidth?: number
   /**
    * Optional URL for an image to be displayed within the timescale mark.
    *
@@ -801,22 +792,22 @@ export interface Mark {
    * - `data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3...`
    * - `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4...`
    */
-  imageUrl?: string;
+  imageUrl?: string
   /**
    * Continue to show text label even when an image has
    * been loaded for the timescale mark.
    *
    * Defaults to `false` if undefined.
    */
-  showLabelWhenImageLoaded?: boolean;
+  showLabelWhenImageLoaded?: boolean
 }
 export interface MarkCustomColor {
   /** @deprecated Foreground color */
-  color?: string;
+  color?: string
   /** Border color */
-  border: string;
+  border: string
   /** Background color */
-  background: string;
+  background: string
 }
 /**
  * Parameters passed to getBars
@@ -825,41 +816,41 @@ export interface PeriodParams {
   /**
    * Unix timestamp (leftmost requested bar)
    */
-  from: number;
+  from: number
   /**
    * Unix timestamp (rightmost requested bar - not inclusive)
    */
-  to: number;
+  to: number
   /**
    * The exact amount of bars to load, should be considered a higher priority than `from` if your datafeed supports it
    */
-  countBack: number;
+  countBack: number
   /**
    * Used to identify if it's the first call of getBars
    */
-  firstDataRequest: boolean;
+  firstDataRequest: boolean
 }
 export interface QuoteDataResponse {
   /** Status code for symbol. Expected values: `ok` | `error` */
-  s: "ok" | "error";
+  s: 'ok' | 'error'
   /** Symbol name. This value must be **exactly the same** as in the request */
-  n: string;
+  n: string
   /** Quote Values */
-  v: unknown;
+  v: unknown
 }
 /** Quote Data Error Response */
 export interface QuoteErrorData extends QuoteDataResponse {
   /** @inheritDoc */
-  s: "error";
+  s: 'error'
   /** @inheritDoc */
-  v: object;
+  v: object
 }
 /** Quote Data Ok Response */
 export interface QuoteOkData extends QuoteDataResponse {
   /** @inheritDoc */
-  s: "ok";
+  s: 'ok'
   /** @inheritDoc */
-  v: DatafeedQuoteValues;
+  v: DatafeedQuoteValues
 }
 /**
  * Symbol search result item
@@ -878,27 +869,27 @@ export interface QuoteOkData extends QuoteDataResponse {
  */
 export interface SearchSymbolResultItem {
   /** Short symbol name */
-  symbol: string;
+  symbol: string
   /** Full symbol name  */
-  full_name: string;
+  full_name: string
   /** Description */
-  description: string;
+  description: string
   /** Exchange name */
-  exchange: string;
+  exchange: string
   /** Symbol ticker name. Should be an unique id */
-  ticker?: string;
+  ticker?: string
   /**
    * Type of symbol
    *
    * 'stock' | 'futures' | 'forex' | 'index'
    */
-  type: string;
+  type: string
 }
 export interface SymbolInfoPriceSource {
   /** Unique ID */
-  id: string;
+  id: string
   /** Short name */
-  name: string;
+  name: string
 }
 /** Additional information about the Symbol's currency or unit */
 export interface SymbolResolveExtension {
@@ -907,38 +898,38 @@ export interface SymbolResolveExtension {
    * and `currency_code` is provided in the original symbol information ({@link LibrarySymbolInfo}).
    * Read more about [currency conversion](https://www.tradingview.com/charting-library-docs/latest/ui_elements/Price-Scale#currency-conversion).
    */
-  currencyCode?: string;
+  currencyCode?: string
   /**
    * Indicates the unit for conversion if `units` configuration
    * field is set and `unit_id` is provided in the original symbol information ({@link LibrarySymbolInfo}).
    */
-  unitId?: string;
+  unitId?: string
   /**
    * Trading session string
    */
-  session?: string;
+  session?: string
 }
 export interface TimescaleMark {
   /** ID of the timescale mark */
-  id: string | number;
+  id: string | number
   /**
    * Time for the mark.
    * Amount of **milliseconds** since Unix epoch start in **UTC** timezone.
    */
-  time: number;
+  time: number
   /** Color for the timescale mark */
-  color: MarkConstColors | string;
+  color: MarkConstColors | string
   /**
    * Color for the timescale mark text label.
    * If undefined then the value provided for `color` will be used.
    */
-  labelFontColor?: MarkConstColors | string;
+  labelFontColor?: MarkConstColors | string
   /** Label for the timescale mark */
-  label: string;
+  label: string
   /** Tooltip content */
-  tooltip: string[];
+  tooltip: string[]
   /** Shape of the timescale mark */
-  shape?: TimeScaleMarkShape;
+  shape?: TimeScaleMarkShape
   /**
    * Optional URL for an image to be displayed within the timescale mark.
    *
@@ -951,133 +942,129 @@ export interface TimescaleMark {
    * - `data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3...`
    * - `data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4...`
    */
-  imageUrl?: string;
+  imageUrl?: string
   /**
    * Continue to show text label even when an image has
    * been loaded for the timescale mark.
    *
    * Defaults to `false` if undefined.
    */
-  showLabelWhenImageLoaded?: boolean;
+  showLabelWhenImageLoaded?: boolean
 }
 export interface Unit {
   /** Unique ID */
-  id: string;
+  id: string
   /** Short name */
-  name: string;
+  name: string
   /** Description */
-  description: string;
+  description: string
 }
 export type CustomTimezones =
-  | "Africa/Cairo"
-  | "Africa/Casablanca"
-  | "Africa/Johannesburg"
-  | "Africa/Lagos"
-  | "Africa/Nairobi"
-  | "Africa/Tunis"
-  | "America/Anchorage"
-  | "America/Argentina/Buenos_Aires"
-  | "America/Bogota"
-  | "America/Caracas"
-  | "America/Chicago"
-  | "America/El_Salvador"
-  | "America/Juneau"
-  | "America/Lima"
-  | "America/Los_Angeles"
-  | "America/Mexico_City"
-  | "America/New_York"
-  | "America/Phoenix"
-  | "America/Santiago"
-  | "America/Sao_Paulo"
-  | "America/Toronto"
-  | "America/Vancouver"
-  | "Asia/Almaty"
-  | "Asia/Ashkhabad"
-  | "Asia/Bahrain"
-  | "Asia/Bangkok"
-  | "Asia/Chongqing"
-  | "Asia/Colombo"
-  | "Asia/Dubai"
-  | "Asia/Ho_Chi_Minh"
-  | "Asia/Hong_Kong"
-  | "Asia/Jakarta"
-  | "Asia/Jerusalem"
-  | "Asia/Karachi"
-  | "Asia/Kathmandu"
-  | "Asia/Kolkata"
-  | "Asia/Kuwait"
-  | "Asia/Manila"
-  | "Asia/Muscat"
-  | "Asia/Nicosia"
-  | "Asia/Qatar"
-  | "Asia/Riyadh"
-  | "Asia/Seoul"
-  | "Asia/Shanghai"
-  | "Asia/Singapore"
-  | "Asia/Taipei"
-  | "Asia/Tehran"
-  | "Asia/Tokyo"
-  | "Asia/Yangon"
-  | "Atlantic/Reykjavik"
-  | "Australia/Adelaide"
-  | "Australia/Brisbane"
-  | "Australia/Perth"
-  | "Australia/Sydney"
-  | "Europe/Amsterdam"
-  | "Europe/Athens"
-  | "Europe/Belgrade"
-  | "Europe/Berlin"
-  | "Europe/Bratislava"
-  | "Europe/Brussels"
-  | "Europe/Bucharest"
-  | "Europe/Budapest"
-  | "Europe/Copenhagen"
-  | "Europe/Dublin"
-  | "Europe/Helsinki"
-  | "Europe/Istanbul"
-  | "Europe/Lisbon"
-  | "Europe/London"
-  | "Europe/Luxembourg"
-  | "Europe/Madrid"
-  | "Europe/Malta"
-  | "Europe/Moscow"
-  | "Europe/Oslo"
-  | "Europe/Paris"
-  | "Europe/Riga"
-  | "Europe/Rome"
-  | "Europe/Stockholm"
-  | "Europe/Tallinn"
-  | "Europe/Vilnius"
-  | "Europe/Warsaw"
-  | "Europe/Zurich"
-  | "Pacific/Auckland"
-  | "Pacific/Chatham"
-  | "Pacific/Fakaofo"
-  | "Pacific/Honolulu"
-  | "Pacific/Norfolk"
-  | "US/Mountain";
-export type DOMCallback = (data: DOMData) => void;
-export type ErrorCallback = (reason: string) => void;
-export type GetMarksCallback<T> = (marks: T[]) => void;
-export type HistoryCallback = (bars: Bar[], meta?: HistoryMetadata) => void;
-export type LibrarySessionId =
-  | "regular"
-  | "extended"
-  | "premarket"
-  | "postmarket";
-export type MarkConstColors = "red" | "green" | "blue" | "yellow";
-export type OnReadyCallback = (configuration: DatafeedConfiguration) => void;
-export type QuoteData = QuoteOkData | QuoteErrorData;
+  | 'Africa/Cairo'
+  | 'Africa/Casablanca'
+  | 'Africa/Johannesburg'
+  | 'Africa/Lagos'
+  | 'Africa/Nairobi'
+  | 'Africa/Tunis'
+  | 'America/Anchorage'
+  | 'America/Argentina/Buenos_Aires'
+  | 'America/Bogota'
+  | 'America/Caracas'
+  | 'America/Chicago'
+  | 'America/El_Salvador'
+  | 'America/Juneau'
+  | 'America/Lima'
+  | 'America/Los_Angeles'
+  | 'America/Mexico_City'
+  | 'America/New_York'
+  | 'America/Phoenix'
+  | 'America/Santiago'
+  | 'America/Sao_Paulo'
+  | 'America/Toronto'
+  | 'America/Vancouver'
+  | 'Asia/Almaty'
+  | 'Asia/Ashkhabad'
+  | 'Asia/Bahrain'
+  | 'Asia/Bangkok'
+  | 'Asia/Chongqing'
+  | 'Asia/Colombo'
+  | 'Asia/Dubai'
+  | 'Asia/Ho_Chi_Minh'
+  | 'Asia/Hong_Kong'
+  | 'Asia/Jakarta'
+  | 'Asia/Jerusalem'
+  | 'Asia/Karachi'
+  | 'Asia/Kathmandu'
+  | 'Asia/Kolkata'
+  | 'Asia/Kuwait'
+  | 'Asia/Manila'
+  | 'Asia/Muscat'
+  | 'Asia/Nicosia'
+  | 'Asia/Qatar'
+  | 'Asia/Riyadh'
+  | 'Asia/Seoul'
+  | 'Asia/Shanghai'
+  | 'Asia/Singapore'
+  | 'Asia/Taipei'
+  | 'Asia/Tehran'
+  | 'Asia/Tokyo'
+  | 'Asia/Yangon'
+  | 'Atlantic/Reykjavik'
+  | 'Australia/Adelaide'
+  | 'Australia/Brisbane'
+  | 'Australia/Perth'
+  | 'Australia/Sydney'
+  | 'Europe/Amsterdam'
+  | 'Europe/Athens'
+  | 'Europe/Belgrade'
+  | 'Europe/Berlin'
+  | 'Europe/Bratislava'
+  | 'Europe/Brussels'
+  | 'Europe/Bucharest'
+  | 'Europe/Budapest'
+  | 'Europe/Copenhagen'
+  | 'Europe/Dublin'
+  | 'Europe/Helsinki'
+  | 'Europe/Istanbul'
+  | 'Europe/Lisbon'
+  | 'Europe/London'
+  | 'Europe/Luxembourg'
+  | 'Europe/Madrid'
+  | 'Europe/Malta'
+  | 'Europe/Moscow'
+  | 'Europe/Oslo'
+  | 'Europe/Paris'
+  | 'Europe/Riga'
+  | 'Europe/Rome'
+  | 'Europe/Stockholm'
+  | 'Europe/Tallinn'
+  | 'Europe/Vilnius'
+  | 'Europe/Warsaw'
+  | 'Europe/Zurich'
+  | 'Pacific/Auckland'
+  | 'Pacific/Chatham'
+  | 'Pacific/Fakaofo'
+  | 'Pacific/Honolulu'
+  | 'Pacific/Norfolk'
+  | 'US/Mountain'
+export type DOMCallback = (data: DOMData) => void
+export type ErrorCallback = (reason: string) => void
+export type GetMarksCallback<T> = (marks: T[]) => void
+export type HistoryCallback = (bars: Bar[], meta?: HistoryMetadata) => void
+export type LibrarySessionId = 'regular' | 'extended' | 'premarket' | 'postmarket'
+export type MarkConstColors = 'red' | 'green' | 'blue' | 'yellow'
+export type OnReadyCallback = (configuration: DatafeedConfiguration) => void
+export type QuoteData = QuoteOkData | QuoteErrorData
 /**
  * Callback to provide Quote data.
  * @param  {QuoteData[]} data - Quote Data
  */
-export type QuotesCallback = (data: QuoteData[]) => void;
+export type QuotesCallback = (data: QuoteData[]) => void
 /**
  * Error callback for quote data request.
  * @param  {QuoteData[]} reason - message describing the reason for the error
  */
-export type QuotesErrorCallback = (reason: string) => void;
+export type QuotesErrorCallback = (reason: string) => void
 /**
  * Resolution or time interval is a time period of one bar. Charting Library supports tick, intraday (seconds, minutes, hours), and DWM (daily, weekly, monthly) resolutions. The table below describes how to specify different types of resolutions:
  *
@@ -1094,20 +1081,16 @@ export type QuotesErrorCallback = (reason: string) => void;
  *
  * Refer to [Resolution](https://www.tradingview.com/charting-library-docs/latest/core_concepts/Resolution) for more information.
  */
-export type ResolutionString = Nominal<string, "ResolutionString">;
-export type ResolveCallback = (symbolInfo: LibrarySymbolInfo) => void;
-export type SearchSymbolsCallback = (items: SearchSymbolResultItem[]) => void;
-export type SeriesFormat = "price" | "volume";
-export type ServerTimeCallback = (serverTime: number) => void;
-export type SubscribeBarsCallback = (bar: Bar) => void;
-export type TimeScaleMarkShape =
-  | "circle"
-  | "earningUp"
-  | "earningDown"
-  | "earning";
-export type Timezone = "Etc/UTC" | CustomTimezones;
-export type VisiblePlotsSet = "ohlcv" | "ohlc" | "c";
+export type ResolutionString = Nominal<string, 'ResolutionString'>
+export type ResolveCallback = (symbolInfo: LibrarySymbolInfo) => void
+export type SearchSymbolsCallback = (items: SearchSymbolResultItem[]) => void
+export type SeriesFormat = 'price' | 'volume'
+export type ServerTimeCallback = (serverTime: number) => void
+export type SubscribeBarsCallback = (bar: Bar) => void
+export type TimeScaleMarkShape = 'circle' | 'earningUp' | 'earningDown' | 'earning'
+export type Timezone = 'Etc/UTC' | CustomTimezones
+export type VisiblePlotsSet = 'ohlcv' | 'ohlc' | 'c'
 
-export as namespace TradingView;
+export as namespace TradingView
 
-export {};
+export {}

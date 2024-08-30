@@ -12,8 +12,8 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
-import { allLogs, last7Dayslog, tasks } from "@/config/leaderboard";
 import { shortenWalletAddress } from "@/lib/utils";
+import { allLogs, last7Dayslog, tasks } from "@/mockup";
 
 const page = () => {
   return (
