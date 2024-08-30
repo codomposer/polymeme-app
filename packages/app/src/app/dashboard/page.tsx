@@ -6,8 +6,8 @@ import { Button, HStack, Text, VStack, SimpleGrid } from "@chakra-ui/react";
 import MarqueeSection from "./components/Marquee";
 
 import { TabMenu } from "@/config/menu";
-import Container from "@/components/Container";
 import Card from "./components/Card";
+import Container from "@/components/Container";
 import { markets } from "@/mockup";
 
 const Dashboard = () => {
@@ -35,7 +35,7 @@ const Dashboard = () => {
               </Button>
             ))}
           </HStack>
-          <SimpleGrid columns={4} pt={5} gap="14px">
+          <SimpleGrid columns={4} py={5} gap="14px">
             {markets.map((item: IMarket, index: number) => (
               <Link href={`/market/${item.address}`} key={`card-${index}`}>
                 <Card data={item} />

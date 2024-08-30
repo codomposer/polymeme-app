@@ -16,6 +16,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { Check, ChevronDown, Download } from "lucide-react";
 import { shortenWalletAddress } from "@/lib/utils";
+import Link from "next/link";
 
 const Wallets = () => {
   const {
@@ -87,22 +88,24 @@ const Wallets = () => {
           </Button>
         ) : (
           <>
-            <Button
-              gap="5px"
-              bg="black"
-              color="white"
-              borderWidth="1px"
-              borderColor="grey.500"
-              h="39px"
-              _hover={{
-                opacity: "0.9",
-              }}
-            >
-              <Download size={18} />
-              <Text fontSize="15px" fontWeight="semiBold">
-                Claim
-              </Text>
-            </Button>
+            <Link href="/leaderboard">
+              <Button
+                gap="5px"
+                bg="black"
+                color="white"
+                borderWidth="1px"
+                borderColor="grey.500"
+                h="39px"
+                _hover={{
+                  opacity: "0.9",
+                }}
+              >
+                <Download size={18} />
+                <Text fontSize="15px" fontWeight="semiBold">
+                  Claim
+                </Text>
+              </Button>
+            </Link>
             <Box position="relative">
               <Button
                 gap="5px"
@@ -121,15 +124,15 @@ const Wallets = () => {
                 <VStack
                   spacing={0}
                   p={6}
+                  top="48px"
                   bg="black"
+                  right="0px"
+                  width="360px"
                   boxShadow="xl"
                   rounded="10px"
                   border="1px solid"
-                  borderColor="grey.500"
                   position="absolute"
-                  top="48px"
-                  right="0px"
-                  width="360px"
+                  borderColor="grey.500"
                   ref={ref}
                 >
                   <HStack spacing="10px" position="relative">
