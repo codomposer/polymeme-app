@@ -504,7 +504,7 @@ const Trade = () => {
                   placement="top"
                   textAlign="center"
                   aria-label="A tooltip"
-                  label="Price increases as more bets are made. Learn More"
+                  label="Swap winning tokens you hold for SOL. Learn More"
                 >
                   <HStack
                     color="grey.300"
