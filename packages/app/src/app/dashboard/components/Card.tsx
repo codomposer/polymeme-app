@@ -34,12 +34,12 @@ const Card: React.FC<Props> = ({ data }) => {
   return (
     <VStack
       w="100%"
-      p="15px"
       spacing={0}
       bg="grey.900"
       rounded="10px"
       cursor="pointer"
       border="1px solid"
+      p={["10px", "15px"]}
       borderColor="grey.500"
     >
       <Flex gap="5px" alignItems="center">
@@ -49,7 +49,7 @@ const Card: React.FC<Props> = ({ data }) => {
           w="50px"
           h="50px"
         />
-        <Text fontWeight="semiBold" fontSize="md" ml="10px">
+        <Text fontWeight="semiBold" fontSize="md" ml={["5px", "10px"]}>
           {data?.title}
         </Text>
         <VStack spacing={0} position="relative">
@@ -83,7 +83,7 @@ const Card: React.FC<Props> = ({ data }) => {
           </Text>
         </VStack>
       </Flex>
-      <SimpleGrid mt={5} columns={3} w="100%">
+      <SimpleGrid mt={[3, 5]} columns={3} w="100%">
         <VStack spacing={0}>
           <Text fontWeight="semiBold" fontSize="17px">
             {data.marketCap}
@@ -109,33 +109,33 @@ const Card: React.FC<Props> = ({ data }) => {
           </Text>
         </VStack>
       </SimpleGrid>
-      <SimpleGrid columns={2} w="100%" gap="14px" mt={5}>
+      <SimpleGrid columns={2} w="100%" gap="14px" mt={[3, 5]}>
         <Button
           bg="green"
-          fontWeight="semiBold"
-          fontSize="15px"
           color="white"
+          fontSize="15px"
+          fontWeight="semiBold"
           _hover={{ opacity: "0.9" }}
         >
           Yes {data.yes}
         </Button>
         <Button
           bg="red"
-          fontWeight="semiBold"
-          fontSize="15px"
           color="white"
+          fontSize="15px"
+          fontWeight="semiBold"
           _hover={{ opacity: "0.9" }}
         >
           No {data.no}
         </Button>
       </SimpleGrid>
       <HStack
-        mt={5}
-        justifyContent="space-between"
         w="100%"
-        fontWeight="normal"
+        mt={[3, 5]}
         fontSize="15px"
         color="grey.300"
+        fontWeight="normal"
+        justifyContent="space-between"
       >
         <Text>{data.created}</Text>
         <HStack spacing="5px">

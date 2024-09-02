@@ -18,12 +18,24 @@ const Description = () => {
   return (
     <VStack spacing={0} alignItems="flex-start">
       <Text color="grey.300">Create Market</Text>
-      <Text fontWeight="semiBold" fontSize="4xl" mt="15px">
+      <Text
+        fontWeight="semiBold"
+        fontSize={["2xl", "4xl"]}
+        mt={["5px", "15px"]}
+      >
         Create a Polymeme Market
       </Text>
-      <VStack mt="30px" gap="30px">
+      <VStack
+        mt={["10px", "30px"]}
+        gap={["10px", "30px"]}
+        alignItems="flex-start"
+      >
         {guides.map((item: IGuide) => (
-          <HStack gap="20px" alignItems="flex-start" key={`guide-${item.id}`}>
+          <HStack
+            gap={["10px", "20px"]}
+            alignItems="flex-start"
+            key={`guide-${item.id}`}
+          >
             <Flex
               w={9}
               h={9}
@@ -38,13 +50,15 @@ const Description = () => {
               </Text>
             </Flex>
             <VStack gap="5px" alignItems="flex-start">
-              <Text fontSize="lg">{item.title}</Text>
-              <Text color="grey.300">{item.content}</Text>
+              <Text fontSize={["md", "lg"]}>{item.title}</Text>
+              <Text color="grey.300" fontSize={["sm", "15px"]}>
+                {item.content}
+              </Text>
             </VStack>
           </HStack>
         ))}
       </VStack>
-      <Accordion mt="30px" w="100%">
+      <Accordion mt={["15px", "30px"]} w="100%">
         {rules.map((item: IRule) => (
           <AccordionItem
             key={`rule-${item.id}`}
@@ -52,19 +66,23 @@ const Description = () => {
             borderBottom="1px solid"
             borderBottomColor="grey.500"
           >
-            <AccordionButton h="62px">
+            <AccordionButton h={["50px", "62px"]}>
               <Box
                 as="span"
                 flex="1"
                 textAlign="left"
                 fontWeight="medium"
-                fontSize="lg"
+                fontSize={["md", "lg"]}
               >
                 {item.title}
               </Box>
               <AccordionIcon w="18px" h="18px" color="grey.300" />
             </AccordionButton>
-            <AccordionPanel pb={4} color="grey.300">
+            <AccordionPanel
+              pb={[3, 4]}
+              color="grey.300"
+              fontSize={["sm", "15px"]}
+            >
               {item.content}
             </AccordionPanel>
           </AccordionItem>

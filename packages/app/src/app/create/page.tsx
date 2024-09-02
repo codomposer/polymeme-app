@@ -22,7 +22,11 @@ const Create = () => {
   };
 
   return (
-    <SimpleGrid columns={2} gap={10} py="30px">
+    <SimpleGrid
+      columns={{ base: 1, lg: 2 }}
+      gap={[6, 10]}
+      py={["15px", "30px"]}
+    >
       <Description />
       {renderContent()}
     </SimpleGrid>

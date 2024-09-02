@@ -17,7 +17,7 @@ import { allLogs, last7Dayslog, tasks } from "@/mockup";
 
 const page = () => {
   return (
-    <SimpleGrid columns={2} gap="75px" py={10}>
+    <SimpleGrid columns={[1, 2]} gap={["30px", "75px"]} py={[5, 10]}>
       <VStack spacing={0} alignItems="flex-start">
         <Image
           src="/assets/cup.png"
@@ -26,19 +26,28 @@ const page = () => {
           h="60px"
           rounded="full"
         />
-        <Text mt="15px" fontWeight="semiBold" fontSize="2xl">
+        <Text
+          mt={["10px", "15px"]}
+          fontWeight="semiBold"
+          fontSize={["xl", "2xl"]}
+        >
           PolyPoints Leaderboard
         </Text>
-        <Text fontSize="lg">
+        <Text fontSize={["md", "lg"]}>
           Earn weekly PolyPoints by completing tasks, then redeem them for rev
           share rewards in Solana!
         </Text>
-        <VStack w="100%" spacing={0} mt="30px" alignItems="flex-start">
+        <VStack
+          w="100%"
+          spacing={0}
+          mt={["15px", "30px"]}
+          alignItems="flex-start"
+        >
           <Text color="grey.300">Your Ranking</Text>
           <HStack
             w="100%"
-            h="66px"
             alignItems="center"
+            h={["45px", "66px"]}
             justifyContent="space-between"
           >
             <HStack gap="15px">
@@ -54,10 +63,9 @@ const page = () => {
           </HStack>
           <Button
             w="100%"
-            gap="5px"
             bg="blue"
-            size="lg"
             color="white"
+            size={["md", "lg"]}
             _hover={{ opacity: "0.9" }}
           >
             <Text fontSize="15px" fontWeight="semiBold">
@@ -66,22 +74,29 @@ const page = () => {
           </Button>
         </VStack>
 
-        <VStack w="100%" mt="30px" spacing={0} alignItems="flex-start">
+        <VStack
+          w="100%"
+          mt={["15px", "30px"]}
+          spacing={0}
+          alignItems="flex-start"
+        >
           <Text color="grey.300">Weekly Tasks</Text>
-          <SimpleGrid w="100%" columns={2} mt="15px" gap="10px">
+          <SimpleGrid w="100%" columns={2} mt={["10px", "15px"]} gap="10px">
             {tasks.map((item: ITask) => (
               <VStack
                 key={`task-${item.id}`}
-                p="15px"
                 gap="5px"
-                bg="grey.900"
                 rounded="5px"
+                bg="grey.900"
                 border="1px solid"
+                p={["5px", "15px"]}
                 borderColor="grey.500"
                 alignItems="flex-start"
               >
-                <Text fontSize="md">{item.title}</Text>
-                <Text color="grey.300">{item.content}</Text>
+                <Text fontSize={["15px", "md"]}>{item.title}</Text>
+                <Text color="grey.300" fontSize={["sm", "15px"]}>
+                  {item.content}
+                </Text>
               </VStack>
             ))}
           </SimpleGrid>
@@ -99,7 +114,7 @@ const page = () => {
         <TabList fontWeight="semiBold" fontSize="17px" border="none">
           <Tab
             _selected={{ color: "blue", borderBottomColor: "blue" }}
-            py="15px"
+            py={["10px", "15px"]}
             borderBottom="1px solid"
             borderBottomColor="grey.500"
           >
@@ -107,7 +122,7 @@ const page = () => {
           </Tab>
           <Tab
             _selected={{ color: "blue", borderBottomColor: "blue" }}
-            py="15px"
+            py={["10px", "15px"]}
             borderBottom="1px solid"
             borderBottomColor="grey.500"
           >
@@ -122,7 +137,7 @@ const page = () => {
                 <HStack
                   px={6}
                   w="100%"
-                  py="15px"
+                  py={["10px", "15px"]}
                   key={`log-7-${item.id}`}
                   borderBottom="1px solid"
                   borderBottomColor="grey.500"
@@ -133,7 +148,7 @@ const page = () => {
                     },
                   }}
                 >
-                  <HStack gap="15px">
+                  <HStack gap={["10px", "15px"]}>
                     <Text fontWeight="medium" color="grey.300">
                       #{item.id}
                     </Text>
@@ -160,7 +175,7 @@ const page = () => {
                 <HStack
                   px={6}
                   w="100%"
-                  py="15px"
+                  py={["10px", "15px"]}
                   key={`log-7-${item.id}`}
                   borderBottom="1px solid"
                   borderBottomColor="grey.500"
@@ -171,7 +186,7 @@ const page = () => {
                     },
                   }}
                 >
-                  <HStack gap="15px">
+                  <HStack gap={["10px", "15px"]}>
                     <Text fontWeight="medium" color="grey.300">
                       #{item.id}
                     </Text>

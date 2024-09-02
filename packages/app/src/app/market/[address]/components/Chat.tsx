@@ -61,40 +61,71 @@ const Chat = () => {
       </TabList>
 
       <TabPanels>
-        <TabPanel py={5} px={0}>
+        <TabPanel py={[3, 5]} px={0}>
           {activities.map((item: IActivity) => (
-            <HStack
-              h="60px"
-              key={`activity-${item.id}`}
-              borderBottom="1px solid"
-              borderBottomColor="grey.500"
-              justifyContent="space-between"
-            >
-              <HStack gap={1} fontWeight="500">
-                <Text>
-                  {shortenWalletAddress(item.address)} {item.type}
-                </Text>
-                <Text color={item.token === "yes" ? "green" : "red"}>
-                  {item.tokenAmount} {item.token}
-                </Text>
-                <Text>at {item.solAmount} SOL</Text>
-                <Text color="grey.300">({item.totalSol} SOL)</Text>
+            <>
+              <HStack
+                h="60px"
+                borderBottom="1px solid"
+                display={["none", "flex"]}
+                key={`activity-${item.id}`}
+                borderBottomColor="grey.500"
+                justifyContent="space-between"
+              >
+                <HStack gap={1} fontWeight="500">
+                  <Text>
+                    {shortenWalletAddress(item.address)} {item.type}
+                  </Text>
+                  <Text color={item.token === "yes" ? "green" : "red"}>
+                    {item.tokenAmount} {item.token}
+                  </Text>
+                  <Text>at {item.solAmount} SOL</Text>
+                  <Text color="grey.300">({item.totalSol} SOL)</Text>
+                </HStack>
+                <HStack gap="15px" color="grey.300">
+                  <Text>{item.time}</Text>
+                  <SquareArrowOutUpRight size={18} cursor="pointer" />
+                </HStack>
               </HStack>
-              <HStack gap="15px" color="grey.300">
-                <Text>{item.time}</Text>
-                <SquareArrowOutUpRight size={18} cursor="pointer" />
-              </HStack>
-            </HStack>
+
+              <VStack
+                w="100%"
+                py="5px"
+                gap="3px"
+                borderBottom="1px solid"
+                display={["flex", "none"]}
+                key={`activity-${item.id}`}
+                borderBottomColor="grey.500"
+              >
+                <HStack w="100%" gap={1}>
+                  <Text>
+                    {shortenWalletAddress(item.address)} {item.type}
+                  </Text>
+                  <Text color={item.token === "yes" ? "green" : "red"}>
+                    {item.tokenAmount} {item.token}
+                  </Text>
+                </HStack>
+                <HStack w="100%" gap={1} justifyContent="space-between">
+                  <Text>at {item.solAmount} SOL</Text>
+                  <Text color="grey.300">({item.totalSol} SOL)</Text>
+                  <HStack gap="15px" color="grey.300">
+                    <Text>{item.time}</Text>
+                    <SquareArrowOutUpRight size={18} cursor="pointer" />
+                  </HStack>
+                </HStack>
+              </VStack>
+            </>
           ))}
         </TabPanel>
 
-        <TabPanel py={5} px={0}>
+        <TabPanel py={[3, 5]} px={0}>
           <Box position="relative">
             <Textarea
               pr="85px"
               value={value}
               rounded="10px"
               border="1px solid"
+              pl={["10px", "16px"]}
               borderColor="grey.500"
               onChange={handleInputChange}
               placeholder="Post a comment..."
@@ -122,13 +153,13 @@ const Chat = () => {
               Post
             </Button>
           </Box>
-          <VStack mt={5}>
+          <VStack mt={[3, 5]} gap={[1, 2]}>
             {comments.map((item: IComment) => (
               <VStack
                 w="100%"
-                py={4}
                 px={0}
                 gap={0}
+                py={[2, 4]}
                 key={`comment-${item.id}`}
                 borderBottom="1px solid"
                 borderBottomColor="grey.500"
@@ -148,16 +179,16 @@ const Chat = () => {
                     Reply
                   </Text>
                 </HStack>
-                <Text w="100%" mt={3}>
+                <Text w="100%" mt={[1, 3]}>
                   {item.content}
                 </Text>
 
                 {item.replies?.length && (
                   <VStack
-                    w="100%"
                     gap={0}
-                    pt={4}
-                    ml="50px"
+                    w="100%"
+                    pt={[2, 4]}
+                    ml={["25px", "50px"]}
                     alignItems="flex-start"
                   >
                     <HStack>
@@ -166,7 +197,7 @@ const Chat = () => {
                       </Text>
                       <Text color="grey.300">{item.time}</Text>
                     </HStack>
-                    <Text w="100%" mt={3}>
+                    <Text w="100%" mt={[1, 3]}>
                       {item.content}
                     </Text>
                   </VStack>

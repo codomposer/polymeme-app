@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import React, { useState } from "react";
-import { Button, HStack, Text, VStack, SimpleGrid } from "@chakra-ui/react";
+import {
+  Button,
+  HStack,
+  Text,
+  VStack,
+  SimpleGrid,
+  Select,
+} from "@chakra-ui/react";
 import MarqueeSection from "./components/Marquee";
 
 import { TabMenu } from "@/config/menu";
@@ -17,8 +24,12 @@ const Dashboard = () => {
     <VStack spacing={0}>
       <MarqueeSection />
       <Container>
-        <VStack pt={5}>
-          <HStack spacing="15px" w="100%">
+        <VStack pt={[3, 5]} gap={0}>
+          <HStack
+            w="100%"
+            spacing="15px"
+            display={{ base: "none", lg: "flex" }}
+          >
             {TabMenu.map((item: ITabMenu) => (
               <Button
                 gap="5px"
@@ -35,7 +46,31 @@ const Dashboard = () => {
               </Button>
             ))}
           </HStack>
-          <SimpleGrid columns={4} py={5} gap="14px">
+          <Select
+            bg="black"
+            variant="outline"
+            border="1px solid"
+            borderColor="grey.500"
+            _focusVisible={{
+              borderColor: "grey.500",
+            }}
+            display={{ base: "block", lg: "none" }}
+          >
+            {TabMenu.map((item: ITabMenu) => (
+              <option
+                value={item.title}
+                key={`option-${item.id}`}
+                style={{ backgroundColor: "#1b2630" }}
+              >
+                {item.title}
+              </option>
+            ))}
+          </Select>
+          <SimpleGrid
+            py={[3, 5]}
+            columns={[1, 2, 2, 3, 4]}
+            gap={["10px", "14px"]}
+          >
             {markets.map((item: IMarket, index: number) => (
               <Link href={`/market/${item.address}`} key={`card-${index}`}>
                 <Card data={item} />
