@@ -43,17 +43,18 @@ const Init: React.FC<Props> = ({ setStatus }) => {
       alignItems="flex-start"
       borderColor="grey.500"
     >
-      <VStack w="100%" p={6} spacing={0}>
-        <VStack w="100%" spacing="10px" alignItems="flex-start">
+      <VStack w="100%" p={[3, 6]} spacing={0}>
+        <VStack w="100%" spacing={["6px", "10px"]} alignItems="flex-start">
           <Text>Token Address</Text>
-          <InputGroup size="lg" w="100%">
+          <InputGroup size={["md", "lg"]} w="100%">
             <Input
-              pr="4.5rem"
               type="text"
               fontSize="15px"
               border="1px solid"
               fontWeight="medium"
               borderColor="grey.500"
+              pl={["0.5rem", "1rem"]}
+              pr={["5.5rem", "4.5rem"]}
               placeholder="Enter token address"
               value="KENMdm22KMgjgGhQ19yeJBmg3v9KwuFnM3"
               _focus={{
@@ -69,7 +70,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
                 size="sm"
                 bg="blue"
                 color="white"
-                fontWeight="semiBold"
+                fontWeight={["normal", "semiBold"]}
                 _hover={{
                   opacity: 0.9,
                 }}
@@ -126,30 +127,30 @@ const Init: React.FC<Props> = ({ setStatus }) => {
       </VStack>
 
       <Tabs w="100%" isFitted onChange={(index) => setTabIndex(index)}>
-        <TabList fontWeight="semiBold" fontSize="17px" border="none">
+        <TabList fontWeight="semiBold" fontSize={["md", "17px"]} border="none">
           <Tab
-            _selected={{ color: "blue", borderBottomColor: "blue" }}
             borderBottom="1px solid"
             borderBottomColor="grey.500"
+            _selected={{ color: "blue", borderBottomColor: "blue" }}
           >
             Market Cap
           </Tab>
           <Tab
-            _selected={{ color: "blue", borderBottomColor: "blue" }}
             borderBottom="1px solid"
             borderBottomColor="grey.500"
+            _selected={{ color: "blue", borderBottomColor: "blue" }}
           >
             Price
           </Tab>
         </TabList>
 
         <TabPanels>
-          <TabPanel p={6}>
+          <TabPanel p={[3, 6]}>
             <Text>Target</Text>
             <InputGroup mt="10px">
               <InputLeftElement
                 w="65px"
-                h="60px"
+                h={["50px", "60px"]}
                 pl="15px"
                 pointerEvents="none"
                 flexDirection="column"
@@ -167,7 +168,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
               </InputLeftElement>
               <Input
                 placeholder="Enter amount"
-                h="60px"
+                h={["50px", "60px"]}
                 rounded="10px"
                 boxShadow="none"
                 textAlign="right"
@@ -184,7 +185,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
             <InputGroup mt="10px">
               <InputLeftElement
                 w="65px"
-                h="60px"
+                h={["50px", "60px"]}
                 pl="15px"
                 pointerEvents="none"
                 flexDirection="column"
@@ -202,7 +203,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
               </InputLeftElement>
               <Input
                 placeholder="Enter amount"
-                h="60px"
+                h={["50px", "60px"]}
                 bg="grey.900"
                 rounded="10px"
                 boxShadow="none"
@@ -218,12 +219,12 @@ const Init: React.FC<Props> = ({ setStatus }) => {
                 }}
               />
             </InputGroup>
-            <VStack gap="10px" mt="23px" alignItems="flex-start">
+            <VStack gap="10px" mt={["15px", "23px"]} alignItems="flex-start">
               <Text>Deadline</Text>
               <SimpleGrid columns={2} w="100%" gap="10px">
                 <Input
                   placeholder="Select Date and Time"
-                  size="lg"
+                  size={["md", "lg"]}
                   color="grey.400"
                   border="1px solid"
                   borderColor="grey.500"
@@ -237,7 +238,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
                 />
                 <Select
                   placeholder="Time (UTC)"
-                  size="lg"
+                  size={["md", "lg"]}
                   color="grey.400"
                   border="1px solid"
                   borderColor="grey.500"
@@ -253,7 +254,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
                   <option value="option3">Time (MST)</option>
                 </Select>
               </SimpleGrid>
-              <Box w="100%" mt="23px">
+              <Box w="100%" mt={["15px", "23px"]}>
                 <Box as="span" fontSize="md" color="grey.300">
                   Condition: If this token hits{" "}
                   <Box as="span" color="blue">
@@ -271,11 +272,11 @@ const Init: React.FC<Props> = ({ setStatus }) => {
               </Box>
               <Button
                 w="100%"
-                mt="30px"
                 bg="blue"
-                size="lg"
                 color="white"
                 fontSize="15px"
+                size={["md", "lg"]}
+                mt={["10px", "30px"]}
                 fontWeight="semiBold"
                 _hover={{ opacity: "0.9" }}
                 onClick={() => handleCreatedClick()}
@@ -290,12 +291,12 @@ const Init: React.FC<Props> = ({ setStatus }) => {
             </VStack>
           </TabPanel>
 
-          <TabPanel p={6}>
+          <TabPanel p={[3, 6]}>
             <Text>Target</Text>
             <InputGroup mt="10px">
               <InputLeftElement
                 w="65px"
-                h="60px"
+                h={["50px", "60px"]}
                 pl="15px"
                 pointerEvents="none"
                 flexDirection="column"
@@ -313,7 +314,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
               </InputLeftElement>
               <Input
                 placeholder="Enter amount"
-                h="60px"
+                h={["50px", "60px"]}
                 rounded="10px"
                 boxShadow="none"
                 textAlign="right"
@@ -330,7 +331,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
             <InputGroup mt="10px">
               <InputLeftElement
                 w="65px"
-                h="60px"
+                h={["50px", "60px"]}
                 pl="15px"
                 pointerEvents="none"
                 flexDirection="column"
@@ -348,7 +349,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
               </InputLeftElement>
               <Input
                 placeholder="Enter amount"
-                h="60px"
+                h={["50px", "60px"]}
                 bg="grey.900"
                 rounded="10px"
                 boxShadow="none"
@@ -364,12 +365,12 @@ const Init: React.FC<Props> = ({ setStatus }) => {
                 }}
               />
             </InputGroup>
-            <VStack gap="10px" mt="23px" alignItems="flex-start">
+            <VStack gap="10px" mt={["15px", "23px"]} alignItems="flex-start">
               <Text>Deadline</Text>
               <SimpleGrid columns={2} w="100%" gap="10px">
                 <Input
                   placeholder="Select Date and Time"
-                  size="lg"
+                  size={["md", "lg"]}
                   color="grey.400"
                   border="1px solid"
                   borderColor="grey.500"
@@ -383,7 +384,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
                 />
                 <Select
                   placeholder="Time (UTC)"
-                  size="lg"
+                  size={["md", "lg"]}
                   color="grey.400"
                   border="1px solid"
                   borderColor="grey.500"
@@ -399,7 +400,7 @@ const Init: React.FC<Props> = ({ setStatus }) => {
                   <option value="option3">Time (MST)</option>
                 </Select>
               </SimpleGrid>
-              <Box w="100%" mt="23px">
+              <Box w="100%" mt={["15px", "23px"]}>
                 <Box as="span" fontSize="md" color="grey.300">
                   Condition: If this token hits{" "}
                   <Box as="span" color="blue">
@@ -417,11 +418,11 @@ const Init: React.FC<Props> = ({ setStatus }) => {
               </Box>
               <Button
                 w="100%"
-                mt="30px"
                 bg="blue"
-                size="lg"
                 color="white"
                 fontSize="15px"
+                size={["md", "lg"]}
+                mt={["10px", "30px"]}
                 fontWeight="semiBold"
                 _hover={{ opacity: "0.9" }}
                 onClick={() => handleCreatedClick()}

@@ -8,8 +8,13 @@ import Detail from "./components/Detail";
 
 const Market = () => {
   return (
-    <HStack w="100%" gap="30px" alignItems="flex-start">
-      <VStack gap={6} flexGrow={1}>
+    <HStack
+      w="100%"
+      gap={["15px", "30px"]}
+      alignItems="flex-start"
+      flexDirection={["column", "row"]}
+    >
+      <VStack gap={[3, 6]} flexGrow={1}>
         <Detail />
         <Chat />
       </VStack>

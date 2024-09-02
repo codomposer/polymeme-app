@@ -70,12 +70,13 @@ const Wallets = () => {
       {isClient ? (
         !wallet ? (
           <Button
+            h="39px"
             gap="5px"
             bg="black"
             color="white"
             borderWidth="1px"
             borderColor="grey.500"
-            h="39px"
+            w={{ base: "340px", lg: "auto" }}
             _hover={{
               opacity: "0.9",
             }}
@@ -88,27 +89,158 @@ const Wallets = () => {
           </Button>
         ) : (
           <>
-            <Link href="/leaderboard">
+            <HStack display={{ base: "none", lg: "flex" }} gap="15px">
+              <Link href="/leaderboard">
+                <Button
+                  gap="5px"
+                  bg="black"
+                  color="white"
+                  borderWidth="1px"
+                  borderColor="grey.500"
+                  h="39px"
+                  _hover={{
+                    opacity: "0.9",
+                  }}
+                >
+                  <Download size={18} />
+                  <Text fontSize="15px" fontWeight="semiBold">
+                    Claim
+                  </Text>
+                </Button>
+              </Link>
+              <Box position="relative">
+                <Button
+                  gap="5px"
+                  bg="grey.800"
+                  color="white"
+                  _hover={{ opacity: "0.9" }}
+                  onClick={() => setIsModalOpen(true)}
+                >
+                  <Box bg="green" w={2} h={2} rounded="full"></Box>
+                  <Text fontSize="15px" fontWeight="semiBold">
+                    {shortenWalletAddress(publicKey?.toString() || "")}
+                  </Text>
+                  <ChevronDown size={18} />
+                </Button>
+                {isModalOpen && (
+                  <VStack
+                    spacing={0}
+                    p={6}
+                    top="48px"
+                    bg="black"
+                    right="0px"
+                    width="360px"
+                    boxShadow="xl"
+                    rounded="10px"
+                    border="1px solid"
+                    position="absolute"
+                    borderColor="grey.500"
+                    ref={ref}
+                  >
+                    <HStack spacing="10px" position="relative">
+                      <Image
+                        src="/icons/logo-sm.png"
+                        alt="polymeme"
+                        rounded="full"
+                        w={12}
+                        h={12}
+                      />
+                      <Input
+                        placeholder="Wallet address"
+                        border="1px solid"
+                        borderColor="grey.500"
+                        height="48px"
+                        _focus={{
+                          borderColor: "grey.300",
+                        }}
+                        _hover={{
+                          borderColor: "grey.400",
+                        }}
+                        fontSize="15px"
+                        onChange={userNameChangeHandler}
+                        value={userName}
+                      />
+                      {userNameChange && (
+                        <Flex
+                          w={8}
+                          h={8}
+                          bg="green"
+                          position="absolute"
+                          top="8px"
+                          right="5px"
+                          rounded="6px"
+                          cursor="pointer"
+                          alignItems="center"
+                          justifyContent="center"
+                          _hover={{
+                            opacity: 0.9,
+                          }}
+                        >
+                          <Check size={18} />
+                        </Flex>
+                      )}
+                    </HStack>
+                    <HStack mt={6} justifyContent="space-between" w="100%">
+                      <Text color="grey.300">Connected Wallet</Text>
+                      <Text>
+                        {shortenWalletAddress(publicKey?.toString() || "")}
+                      </Text>
+                    </HStack>
+                    <HStack mt="15px" justifyContent="space-between" w="100%">
+                      <Text color="grey.300" decoration="underline">
+                        PolyPoints
+                      </Text>
+                      <Text>53</Text>
+                    </HStack>
+                    <Button
+                      w="100%"
+                      mt={6}
+                      color="white"
+                      bg="grey.900"
+                      fontWeight="semiBold"
+                      border="1px solid"
+                      borderColor="grey.600"
+                      _hover={{
+                        opacity: 0.9,
+                      }}
+                      onClick={() => disconnect()}
+                    >
+                      Disconnect Wallet
+                    </Button>
+                  </VStack>
+                )}
+              </Box>
+            </HStack>
+
+            <VStack
+              w="100%"
+              gap="15px"
+              alignItems="center"
+              justifyContent="center"
+              display={{ base: "flex", lg: "none" }}
+            >
+              <Link href="/leaderboard">
+                <Button
+                  w="340px"
+                  gap="5px"
+                  bg="black"
+                  color="white"
+                  borderWidth="1px"
+                  borderColor="grey.500"
+                  h="39px"
+                  _hover={{
+                    opacity: "0.9",
+                  }}
+                >
+                  <Download size={18} />
+                  <Text fontSize="15px" fontWeight="semiBold">
+                    Claim
+                  </Text>
+                </Button>
+              </Link>
               <Button
                 gap="5px"
-                bg="black"
-                color="white"
-                borderWidth="1px"
-                borderColor="grey.500"
-                h="39px"
-                _hover={{
-                  opacity: "0.9",
-                }}
-              >
-                <Download size={18} />
-                <Text fontSize="15px" fontWeight="semiBold">
-                  Claim
-                </Text>
-              </Button>
-            </Link>
-            <Box position="relative">
-              <Button
-                gap="5px"
+                w="340px"
                 bg="grey.800"
                 color="white"
                 _hover={{ opacity: "0.9" }}
@@ -120,94 +252,75 @@ const Wallets = () => {
                 </Text>
                 <ChevronDown size={18} />
               </Button>
-              {isModalOpen && (
-                <VStack
-                  spacing={0}
-                  p={6}
-                  top="48px"
-                  bg="black"
-                  right="0px"
-                  width="360px"
-                  boxShadow="xl"
-                  rounded="10px"
+              <HStack w="100%" spacing="10px" position="relative">
+                <Image
+                  src="/icons/logo-sm.png"
+                  alt="polymeme"
+                  rounded="full"
+                  w={12}
+                  h={12}
+                />
+                <Input
+                  placeholder="Wallet address"
                   border="1px solid"
-                  position="absolute"
                   borderColor="grey.500"
-                  ref={ref}
-                >
-                  <HStack spacing="10px" position="relative">
-                    <Image
-                      src="/icons/logo-sm.png"
-                      alt="polymeme"
-                      rounded="full"
-                      w={12}
-                      h={12}
-                    />
-                    <Input
-                      placeholder="Wallet address"
-                      border="1px solid"
-                      borderColor="grey.500"
-                      height="48px"
-                      _focus={{
-                        borderColor: "grey.300",
-                      }}
-                      _hover={{
-                        borderColor: "grey.400",
-                      }}
-                      fontSize="15px"
-                      onChange={userNameChangeHandler}
-                      value={userName}
-                    />
-                    {userNameChange && (
-                      <Flex
-                        w={8}
-                        h={8}
-                        bg="green"
-                        position="absolute"
-                        top="8px"
-                        right="5px"
-                        rounded="6px"
-                        cursor="pointer"
-                        alignItems="center"
-                        justifyContent="center"
-                        _hover={{
-                          opacity: 0.9,
-                        }}
-                      >
-                        <Check size={18} />
-                      </Flex>
-                    )}
-                  </HStack>
-                  <HStack mt={6} justifyContent="space-between" w="100%">
-                    <Text color="grey.300">Connected Wallet</Text>
-                    <Text>
-                      {shortenWalletAddress(publicKey?.toString() || "")}
-                    </Text>
-                  </HStack>
-                  <HStack mt="15px" justifyContent="space-between" w="100%">
-                    <Text color="grey.300" decoration="underline">
-                      PolyPoints
-                    </Text>
-                    <Text>53</Text>
-                  </HStack>
-                  <Button
-                    w="100%"
-                    mt={6}
-                    color="white"
-                    bg="grey.900"
-                    fontWeight="semiBold"
-                    border="1px solid"
-                    borderColor="grey.600"
+                  height="48px"
+                  _focus={{
+                    borderColor: "grey.300",
+                  }}
+                  _hover={{
+                    borderColor: "grey.400",
+                  }}
+                  fontSize="15px"
+                  onChange={userNameChangeHandler}
+                  value={userName}
+                />
+                {userNameChange && (
+                  <Flex
+                    w={8}
+                    h={8}
+                    bg="green"
+                    position="absolute"
+                    top="8px"
+                    right="5px"
+                    rounded="6px"
+                    cursor="pointer"
+                    alignItems="center"
+                    justifyContent="center"
                     _hover={{
                       opacity: 0.9,
                     }}
-                    onClick={() => disconnect()}
                   >
-                    Disconnect Wallet
-                  </Button>
-                </VStack>
-              )}
-            </Box>
+                    <Check size={18} />
+                  </Flex>
+                )}
+              </HStack>
+              <HStack mt="15px" justifyContent="space-between" w="100%">
+                <Text color="grey.300">Connected Wallet</Text>
+                <Text>{shortenWalletAddress(publicKey?.toString() || "")}</Text>
+              </HStack>
+              <HStack mt="15px" justifyContent="space-between" w="100%">
+                <Text color="grey.300" decoration="underline">
+                  PolyPoints
+                </Text>
+                <Text>53</Text>
+              </HStack>
+              <Button
+                w="100%"
+                mt="15px"
+                color="white"
+                bg="grey.900"
+                fontWeight="semiBold"
+                border="1px solid"
+                borderColor="grey.600"
+                _hover={{
+                  opacity: 0.9,
+                }}
+                onClick={() => disconnect()}
+              >
+                Disconnect Wallet
+              </Button>
+            </VStack>
           </>
         )
       ) : (

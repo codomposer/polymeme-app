@@ -3,7 +3,12 @@ import { PropsWithChildren } from "react";
 
 const Container: React.FC<PropsWithChildren> = ({ children }) => {
   return (
-    <Box maxWidth="1440px" mx="auto" px="30px" width="100%">
+    <Box
+      mx="auto"
+      width="100%"
+      maxWidth="1440px"
+      px={{ base: "10px", lg: "30px" }}
+    >
       {children}
     </Box>
   );

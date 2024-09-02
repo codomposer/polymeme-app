@@ -19,6 +19,7 @@ import {
   Tooltip,
   Divider,
   useDisclosure,
+  Box,
 } from "@chakra-ui/react";
 import {
   Modal,
@@ -49,20 +50,20 @@ const Trade = () => {
   }, [params]);
 
   return (
-    <VStack gap="15px">
+    <VStack w={["100%", "auto"]} gap={["10px", "15px"]}>
       <VStack
         gap={0}
-        w="400px"
+        w={["100%", "400px"]}
         rounded="10px"
         border="1px solid"
         borderColor="grey.500"
       >
         {info?.status === "opened" ? (
           <>
-            <VStack w="100%" p={6} pb="5px" gap={0}>
+            <VStack w="100%" p={[3, 6]} pb="5px" gap={0}>
               <SimpleGrid columns={2} w="100%" gap="15px">
                 <Button
-                  size="lg"
+                  size={["md", "lg"]}
                   bg={selectedToken === "yes" ? "green" : "grey.900"}
                   color="white"
                   fontSize="15px"
@@ -73,7 +74,7 @@ const Trade = () => {
                   Yes {info?.yes}
                 </Button>
                 <Button
-                  size="lg"
+                  size={["md", "lg"]}
                   bg={selectedToken === "no" ? "red" : "grey.900"}
                   color="white"
                   fontSize="15px"
@@ -86,7 +87,7 @@ const Trade = () => {
                   No {info?.no}
                 </Button>
               </SimpleGrid>
-              <HStack w="100%" mt={5} justifyContent="space-between">
+              <HStack w="100%" mt={[3, 5]} justifyContent="space-between">
                 <HStack fontWeight="semiBold">
                   <Text color="grey.300">Progress: </Text>
                   <Text color="blue">14.2%</Text>
@@ -123,8 +124,8 @@ const Trade = () => {
                 fontWeight="semiBold"
               >
                 <Tab
-                  px={6}
-                  py="15px"
+                  py={["10px", "15px"]}
+                  px={[3, 6]}
                   borderBottom="2px solid"
                   _selected={{ color: "blue", borderBottomColor: "blue" }}
                   borderBottomColor="grey.500"
@@ -133,7 +134,7 @@ const Trade = () => {
                 </Tab>
                 <Tab
                   px={6}
-                  py="15px"
+                  py={["10px", "15px"]}
                   borderBottom="2px solid"
                   _selected={{ color: "blue", borderBottomColor: "blue" }}
                   borderBottomColor="grey.500"
@@ -143,11 +144,11 @@ const Trade = () => {
               </TabList>
 
               <TabPanels>
-                <TabPanel p={6}>
+                <TabPanel p={[3, 6]}>
                   <InputGroup>
                     <InputLeftElement
                       w="65px"
-                      h="60px"
+                      h={["50px", "60px"]}
                       pl="15px"
                       pointerEvents="none"
                       flexDirection="column"
@@ -165,7 +166,7 @@ const Trade = () => {
                     </InputLeftElement>
                     <Input
                       placeholder="Enter amount"
-                      h="60px"
+                      h={["50px", "60px"]}
                       pl="90px"
                       rounded="10px"
                       fontSize="17px"
@@ -184,7 +185,7 @@ const Trade = () => {
                   <InputGroup mt="10px">
                     <InputLeftElement
                       w="65px"
-                      h="60px"
+                      h={["50px", "60px"]}
                       pl="15px"
                       pointerEvents="none"
                       flexDirection="column"
@@ -211,7 +212,7 @@ const Trade = () => {
                     </InputLeftElement>
                     <Input
                       placeholder="Enter amount"
-                      h="60px"
+                      h={["50px", "60px"]}
                       pl="90px"
                       rounded="10px"
                       fontSize="17px"
@@ -278,23 +279,23 @@ const Trade = () => {
                   </HStack>
                   <Button
                     w="100%"
-                    mt="34px"
                     bg="blue"
                     size="lg"
                     color="white"
                     rounded="6px"
                     fontSize="15px"
                     fontWeight="semiBold"
+                    mt={["15px", "34px"]}
                     _hover={{ opacity: "0.9" }}
                   >
                     Place Trade
                   </Button>
                 </TabPanel>
-                <TabPanel p={6}>
+                <TabPanel p={[3, 6]}>
                   <InputGroup>
                     <InputLeftElement
                       w="65px"
-                      h="60px"
+                      h={["50px", "60px"]}
                       pl="15px"
                       pointerEvents="none"
                       flexDirection="column"
@@ -321,7 +322,7 @@ const Trade = () => {
                     </InputLeftElement>
                     <Input
                       placeholder="Enter amount"
-                      h="60px"
+                      h={["50px", "60px"]}
                       pl="90px"
                       rounded="10px"
                       fontSize="17px"
@@ -340,7 +341,7 @@ const Trade = () => {
                   <InputGroup mt="10px">
                     <InputLeftElement
                       w="65px"
-                      h="60px"
+                      h={["50px", "60px"]}
                       pl="15px"
                       pointerEvents="none"
                       flexDirection="column"
@@ -358,7 +359,7 @@ const Trade = () => {
                     </InputLeftElement>
                     <Input
                       placeholder="Enter amount"
-                      h="60px"
+                      h={["50px", "60px"]}
                       pl="90px"
                       rounded="10px"
                       fontSize="17px"
@@ -439,7 +440,7 @@ const Trade = () => {
                   </HStack>
                   <Button
                     w="100%"
-                    mt="34px"
+                    mt={["15px", "34px"]}
                     bg="blue"
                     size="lg"
                     color="white"
@@ -455,12 +456,12 @@ const Trade = () => {
             </Tabs>
           </>
         ) : (
-          <>
-            <VStack w="100%" p={6}>
+          <Box w="100%">
+            <VStack w="100%" p={[3, 6]}>
               <Text fontSize="md" color="grey.300">
                 Winner
               </Text>
-              <VStack mt={5}>
+              <VStack mt={[3, 5]}>
                 <Image
                   src="/assets/thumbup.png"
                   alt="yes token"
@@ -472,7 +473,7 @@ const Trade = () => {
                   Yes
                 </Text>
               </VStack>
-              <VStack w="100%" mt={5} gap={3}>
+              <VStack w="100%" mt={[3, 5]} gap={[2, 3]}>
                 <HStack w="100%" justifyContent="space-between">
                   <Text color="grey.300">Pot Address</Text>
                   <HStack gap="5px">
@@ -492,7 +493,7 @@ const Trade = () => {
               </VStack>
             </VStack>
             <Divider w="100%" />
-            <VStack w="100%" p={6}>
+            <VStack w="100%" p={[3, 6]}>
               <HStack w="100%" justifyContent="space-between">
                 <Text color="grey.300">Claim</Text>
                 <Tooltip
@@ -517,7 +518,11 @@ const Trade = () => {
                   </HStack>
                 </Tooltip>
               </HStack>
-              <HStack w="100%" mt="26px" justifyContent="space-between">
+              <HStack
+                w="100%"
+                mt={["15px", "26px"]}
+                justifyContent="space-between"
+              >
                 <HStack gap="5px">
                   <Text color="green">Yes</Text>
                   <Text>196.5k</Text>
@@ -569,7 +574,7 @@ const Trade = () => {
                 </HStack>
               </HStack>
             </VStack>
-          </>
+          </Box>
         )}
       </VStack>
 
@@ -601,13 +606,13 @@ const Trade = () => {
       <Modal isOpen={isOpen} onClose={onClose}>
         <ModalOverlay />
         <ModalContent
-          bg="black"
           p={6}
+          bg="black"
           top="50px"
-          minW="562px"
+          shadow="xl"
           border="1px solid"
           borderColor="grey.500"
-          shadow="xl"
+          minW={["none", "562px"]}
         >
           <ModalHeader p={0}>
             <Text fontWeight="semiBold" fontSize="md" textAlign="center">

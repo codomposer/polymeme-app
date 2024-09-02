@@ -6,8 +6,8 @@ import { shortenWalletAddress } from "@/lib/utils";
 const Created = () => {
   return (
     <VStack
-      p={6}
       h="430px"
+      p={[3, 6]}
       spacing={0}
       rounded="10px"
       border="1px solid"
@@ -51,10 +51,10 @@ const Created = () => {
         w="100%"
         mt="30px"
         bg="blue"
-        size="lg"
         color="white"
-        fontWeight="semiBold"
         fontSize="15px"
+        size={["md", "lg"]}
+        fontWeight="semiBold"
         _hover={{
           opacity: 0.9,
         }}
