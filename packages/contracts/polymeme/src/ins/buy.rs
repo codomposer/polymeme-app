@@ -17,7 +17,7 @@ pub struct Buy<'info> {
         mut,
         seeds = [
             b"market".as_ref(),
-            market.market_name.as_ref(),
+            market.name.as_ref(),
         ],
         bump = market.bump,
     )]
@@ -134,9 +134,9 @@ impl Buy<'_> {
 
         // Market PDA Signer
         let market = &ctx.accounts.market;
-        let market_name = market.market_name.clone();
+        let name = market.name.clone();
         let bump = market.bump;
-        let seeds = [b"market".as_ref(), market_name.as_ref(), &[bump]];
+        let seeds = [b"market".as_ref(), name.as_ref(), &[bump]];
         let signer = &[&seeds[..]];
 
         // Mint the tokens to the buyer
@@ -153,6 +153,25 @@ impl Buy<'_> {
             tokens_to_mint,
         )?;
 
+        // Emit the TokensPurchased event
+        emit!(TokensPurchased {
+            buyer: ctx.accounts.buyer.key(),
+            market: ctx.accounts.market.key(),
+            token_mint: ctx.accounts.token_mint.key(),
+            amount_sol: params.amount_sol,
+            tokens_minted: tokens_to_mint,
+        });
+
         Ok(())
     }
+}
+
+// Define the event struct
+#[event]
+pub struct TokensPurchased {
+    pub buyer: Pubkey,
+    pub market: Pubkey,
+    pub token_mint: Pubkey,
+    pub amount_sol: u64,
+    pub tokens_minted: u64,
 }
