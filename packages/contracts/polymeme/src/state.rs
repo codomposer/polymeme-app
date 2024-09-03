@@ -17,12 +17,9 @@ impl Vault {
 #[account]
 pub struct Market {
     pub creator: Pubkey,
-    pub market_name: String,
+    pub name: String,
     pub description: String,
     pub expires_at: u64,
-    pub query_token_mint: Pubkey, // query token
-    pub query: u8,                // 0: MCAP >=, 1: MCAP <=, 2: PRICE >=, 3: PRICE <=
-    pub target: u128,             // target market cap or price
     pub yes_token_mint: Pubkey,
     pub no_token_mint: Pubkey,
     pub win_token_mint: Pubkey, // Pubkey::default() for unresolved status
