@@ -1,7 +1,7 @@
 use crate::*;
 
 #[derive(Accounts)]
-#[instruction(market_name: String)]
+#[instruction(name: String)]
 pub struct CreatePrediction<'info> {
     #[account(mut)]
     pub creator: Signer<'info>,
@@ -23,7 +23,7 @@ pub struct CreatePrediction<'info> {
         space = Market::LEN + 8,
         seeds = [
             b"market".as_ref(),
-            market_name.as_ref(),
+            name.as_ref(),
         ],
         bump,
     )]
@@ -52,12 +52,9 @@ pub struct CreatePrediction<'info> {
 
 #[derive(AnchorSerialize, AnchorDeserialize)]
 pub struct CreatePredictionParams {
-    pub market_name: String,
+    pub name: String,
     pub description: String,
     pub expires_at: u64,
-    pub query_token_mint: Pubkey,
-    pub query: u8,
-    pub target: u128,
     pub curve_param_a: u64,
     pub curve_param_b: u64,
 }
@@ -66,21 +63,18 @@ impl CreatePrediction<'_> {
     pub fn handler(ctx: Context<Self>, params: CreatePredictionParams) -> Result<()> {
         let market = &mut ctx.accounts.market;
 
-        market.market_name = params.market_name;
-        market.description = params.description;
+        market.name = params.name.clone();
+        market.description = params.description.clone();
         market.creator = ctx.accounts.creator.key();
-        market.expires_at = params.expires_at;
-        market.query = params.query;
-        market.query_token_mint = params.query_token_mint;
-        market.target = params.target;
+        market.expires_at = params.expires_at.clone();
         market.yes_token_mint = ctx.accounts.yes_token_mint.key();
         market.no_token_mint = ctx.accounts.no_token_mint.key();
         market.win_token_mint = Pubkey::default();
         market.yes_token_supply = 0;
         market.no_token_supply = 0;
         market.sol_liquidity_pool = 0;
-        market.curve_param_a = params.curve_param_a;
-        market.curve_param_b = params.curve_param_b;
+        market.curve_param_a = params.curve_param_a.clone();
+        market.curve_param_b = params.curve_param_b.clone();
         market.bump = ctx.bumps.market;
 
         let vault = &ctx.accounts.vault;
@@ -97,6 +91,33 @@ impl CreatePrediction<'_> {
             vault.creation_fee,
         )?;
 
+        // Emit the MarketCreated event
+        emit!(MarketCreated {
+            market: ctx.accounts.market.key(),
+            creator: ctx.accounts.creator.key(),
+            name: params.name,
+            description: params.description,
+            expires_at: params.expires_at,
+            yes_token_mint: ctx.accounts.yes_token_mint.key(),
+            no_token_mint: ctx.accounts.no_token_mint.key(),
+            curve_param_a: params.curve_param_a,
+            curve_param_b: params.curve_param_b,
+        });
+
         Ok(())
     }
+}
+
+// Define the event struct
+#[event]
+pub struct MarketCreated {
+    pub market: Pubkey,
+    pub creator: Pubkey,
+    pub name: String,
+    pub description: String,
+    pub expires_at: u64,
+    pub yes_token_mint: Pubkey,
+    pub no_token_mint: Pubkey,
+    pub curve_param_a: u64,
+    pub curve_param_b: u64,
 }
