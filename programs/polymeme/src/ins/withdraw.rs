@@ -9,7 +9,7 @@ pub struct Withdraw<'info> {
         mut,
         seeds = [
             b"market".as_ref(),
-            market.market_name.as_ref(),
+            market.name.as_ref(),
         ],
         bump = market.bump,
     )]

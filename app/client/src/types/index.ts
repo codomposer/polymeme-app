@@ -12,11 +12,8 @@ export type VaultData = {
 export type MarketData = {
   creator: PublicKey;
   description: string;
-  marketName: string,
+  name: string,
   expiresAt: BN,
-  queryTokenMint: PublicKey,
-  query: number,
-  target: BN,
   yesTokenMint: PublicKey,
   noTokenMint: PublicKey,
   winTokenMint: PublicKey,

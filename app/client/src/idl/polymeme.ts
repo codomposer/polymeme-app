@@ -229,11 +229,6 @@ export type Polymeme = {
           "name": "market",
           "isMut": true,
           "isSigner": false
-        },
-        {
-          "name": "queryTokenMint",
-          "isMut": false,
-          "isSigner": false
         }
       ],
       "args": [
@@ -288,7 +283,7 @@ export type Polymeme = {
             "type": "publicKey"
           },
           {
-            "name": "marketName",
+            "name": "name",
             "type": "string"
           },
           {
@@ -298,18 +293,6 @@ export type Polymeme = {
           {
             "name": "expiresAt",
             "type": "u64"
-          },
-          {
-            "name": "queryTokenMint",
-            "type": "publicKey"
-          },
-          {
-            "name": "query",
-            "type": "u8"
-          },
-          {
-            "name": "target",
-            "type": "u128"
           },
           {
             "name": "yesTokenMint",
@@ -402,7 +385,7 @@ export type Polymeme = {
         "kind": "struct",
         "fields": [
           {
-            "name": "marketName",
+            "name": "name",
             "type": "string"
           },
           {
@@ -412,18 +395,6 @@ export type Polymeme = {
           {
             "name": "expiresAt",
             "type": "u64"
-          },
-          {
-            "name": "queryTokenMint",
-            "type": "publicKey"
-          },
-          {
-            "name": "query",
-            "type": "u8"
-          },
-          {
-            "name": "target",
-            "type": "u128"
           },
           {
             "name": "curveParamA",
@@ -442,8 +413,8 @@ export type Polymeme = {
         "kind": "struct",
         "fields": [
           {
-            "name": "price",
-            "type": "u64"
+            "name": "yesOrNo",
+            "type": "bool"
           }
         ]
       }
@@ -507,6 +478,133 @@ export type Polymeme = {
           }
         ]
       }
+    }
+  ],
+  "events": [
+    {
+      "name": "MarketCreated",
+      "fields": [
+        {
+          "name": "market",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "creator",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "expiresAt",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "yesTokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "noTokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "curveParamA",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "curveParamB",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "OutcomeResolved",
+      "fields": [
+        {
+          "name": "market",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "winTokenMint",
+          "type": "publicKey",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TokensPurchased",
+      "fields": [
+        {
+          "name": "buyer",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "market",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "tokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amountSol",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "tokensMinted",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TokensSold",
+      "fields": [
+        {
+          "name": "seller",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "market",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "tokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amountToken",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "solReturned",
+          "type": "u64",
+          "index": false
+        }
+      ]
     }
   ],
   "errors": [
@@ -774,11 +872,6 @@ export const IDL: Polymeme = {
           "name": "market",
           "isMut": true,
           "isSigner": false
-        },
-        {
-          "name": "queryTokenMint",
-          "isMut": false,
-          "isSigner": false
         }
       ],
       "args": [
@@ -833,7 +926,7 @@ export const IDL: Polymeme = {
             "type": "publicKey"
           },
           {
-            "name": "marketName",
+            "name": "name",
             "type": "string"
           },
           {
@@ -843,18 +936,6 @@ export const IDL: Polymeme = {
           {
             "name": "expiresAt",
             "type": "u64"
-          },
-          {
-            "name": "queryTokenMint",
-            "type": "publicKey"
-          },
-          {
-            "name": "query",
-            "type": "u8"
-          },
-          {
-            "name": "target",
-            "type": "u128"
           },
           {
             "name": "yesTokenMint",
@@ -947,7 +1028,7 @@ export const IDL: Polymeme = {
         "kind": "struct",
         "fields": [
           {
-            "name": "marketName",
+            "name": "name",
             "type": "string"
           },
           {
@@ -957,18 +1038,6 @@ export const IDL: Polymeme = {
           {
             "name": "expiresAt",
             "type": "u64"
-          },
-          {
-            "name": "queryTokenMint",
-            "type": "publicKey"
-          },
-          {
-            "name": "query",
-            "type": "u8"
-          },
-          {
-            "name": "target",
-            "type": "u128"
           },
           {
             "name": "curveParamA",
@@ -987,8 +1056,8 @@ export const IDL: Polymeme = {
         "kind": "struct",
         "fields": [
           {
-            "name": "price",
-            "type": "u64"
+            "name": "yesOrNo",
+            "type": "bool"
           }
         ]
       }
@@ -1052,6 +1121,133 @@ export const IDL: Polymeme = {
           }
         ]
       }
+    }
+  ],
+  "events": [
+    {
+      "name": "MarketCreated",
+      "fields": [
+        {
+          "name": "market",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "creator",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "expiresAt",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "yesTokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "noTokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "curveParamA",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "curveParamB",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "OutcomeResolved",
+      "fields": [
+        {
+          "name": "market",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "winTokenMint",
+          "type": "publicKey",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TokensPurchased",
+      "fields": [
+        {
+          "name": "buyer",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "market",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "tokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amountSol",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "tokensMinted",
+          "type": "u64",
+          "index": false
+        }
+      ]
+    },
+    {
+      "name": "TokensSold",
+      "fields": [
+        {
+          "name": "seller",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "market",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "tokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "amountToken",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "solReturned",
+          "type": "u64",
+          "index": false
+        }
+      ]
     }
   ],
   "errors": [

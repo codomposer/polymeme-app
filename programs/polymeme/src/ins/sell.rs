@@ -17,7 +17,7 @@ pub struct Sell<'info> {
         mut,
         seeds = [
             b"market".as_ref(),
-            market.market_name.as_ref(),
+            market.name.as_ref(),
         ],
         bump = market.bump,
     )]
@@ -142,6 +142,25 @@ impl Sell<'_> {
             .try_borrow_mut_lamports()? -= amount_after_fee;
         **ctx.accounts.seller.try_borrow_mut_lamports()? += amount_after_fee;
 
+        // Emit the TokensSold event
+        emit!(TokensSold {
+            seller: ctx.accounts.seller.key(),
+            market: ctx.accounts.market.key(),
+            token_mint: ctx.accounts.token_mint.key(),
+            amount_token: params.amount_token,
+            sol_returned: amount_after_fee,
+        });
+
         Ok(())
     }
+}
+
+// Define the event struct for when tokens are sold
+#[event]
+pub struct TokensSold {
+    pub seller: Pubkey,
+    pub market: Pubkey,
+    pub token_mint: Pubkey,
+    pub amount_token: u64,
+    pub sol_returned: u64,
 }

@@ -56,29 +56,23 @@ export const getUpdateVaultInstruction = async (
 export const getCreatePredictionInstruction = async (
   program: Program<Polymeme>,
   creator: PublicKey,
-  marketName: string,
+  name: string,
   description: string,
   feeWallet: PublicKey,
   yesTokenMint: PublicKey,
   noTokenMint: PublicKey,
   expiresAt: BN,
-  queryTokenMint: PublicKey,
-  query: number,
-  target: BN,
   curveParamA: BN,
   curveParamB: BN,
 ) => {
   const [vault] = getVaultPda();
-  const [market] = getMarketPda(marketName);
+  const [market] = getMarketPda(name);
 
   return await program.methods
     .createPrediction({
-      marketName,
+      name,
       description,
       expiresAt,
-      queryTokenMint,
-      query,
-      target,
       curveParamA,
       curveParamB,
     })
@@ -172,19 +166,17 @@ export const getResolveOutcomeInstruction = async (
   program: Program<Polymeme>,
   backend: PublicKey,
   market: PublicKey,
-  queryTokenMint: PublicKey,
-  price: BN,
+  yesOrNo: boolean,
 ) => {
   const [vault] = getVaultPda();
   return await program.methods
     .resolveOutcome({
-      price
+      yesOrNo
     })
     .accounts({
       backend,
       vault,
       market,
-      queryTokenMint,
     })
     .instruction();
 }

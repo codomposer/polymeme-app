@@ -87,8 +87,7 @@ export default function Home() {
   const handleResolveOutcome = async () => {
     if (!program || !market || !isMarketCreator) return;
 
-    const price = 1000000;
-    const res = await resolveOutcome(wallet, program, marketPda, market.queryTokenMint, new BN(price));
+    const res = await resolveOutcome(wallet, program, marketPda, yesOrNo);
     if (res) {
       setReload({});
       toast.success("Success");
@@ -111,8 +110,8 @@ export default function Home() {
         >
           <option value='' disabled>Select a market</option>
           {markets && markets.map(market => (
-            <option key={market.marketName} value={market.marketName}>
-              {market.marketName}
+            <option key={market.name} value={market.name}>
+              {market.name}
             </option>
           ))}
         </select>

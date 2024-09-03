@@ -20,19 +20,16 @@ pub struct ResolveOutcome<'info> {
         mut,
         seeds = [
             b"market".as_ref(),
-            market.market_name.as_ref(),
+            market.name.as_ref(),
         ],
         bump = market.bump,
     )]
     pub market: Account<'info, Market>,
-
-    #[account(address = market.query_token_mint)]
-    pub query_token_mint: Account<'info, Mint>,
 }
 
 #[derive(AnchorSerialize, AnchorDeserialize)]
 pub struct ResolveOutcomeParams {
-    pub price: u64,
+    pub yes_or_no: bool,
 }
 
 impl ResolveOutcome<'_> {
@@ -41,7 +38,7 @@ impl ResolveOutcome<'_> {
 
         // Ensure market has expired
         let current_timestamp = Clock::get()?.unix_timestamp as u64;
-        if current_timestamp >= market.expires_at {
+        if current_timestamp < market.expires_at {
             return Err(CustomError::MarketNotExpired.into());
         }
 
@@ -51,39 +48,25 @@ impl ResolveOutcome<'_> {
         }
 
         // Determine win token mint
-        let total_supply = ctx.accounts.query_token_mint.supply;
-        match market.query {
-            0 => {
-                if total_supply as u128 * params.price as u128 >= market.target {
-                    market.win_token_mint = market.yes_token_mint;
-                } else {
-                    market.win_token_mint = market.no_token_mint
-                }
-            }
-            1 => {
-                if total_supply as u128 * params.price as u128 <= market.target {
-                    market.win_token_mint = market.yes_token_mint;
-                } else {
-                    market.win_token_mint = market.no_token_mint
-                }
-            }
-            2 => {
-                if params.price as u128 >= market.target {
-                    market.win_token_mint = market.yes_token_mint;
-                } else {
-                    market.win_token_mint = market.no_token_mint
-                }
-            }
-            3 => {
-                if params.price as u128 <= market.target {
-                    market.win_token_mint = market.yes_token_mint;
-                } else {
-                    market.win_token_mint = market.no_token_mint
-                }
-            }
-            _ => {}
+        if params.yes_or_no {
+            market.win_token_mint = market.yes_token_mint;
+        } else {
+            market.win_token_mint = market.no_token_mint
         }
+
+        // Emit the OutcomeResolved event
+        emit!(OutcomeResolved {
+            market: market.key(),
+            win_token_mint: market.win_token_mint,
+        });
 
         Ok(())
     }
+}
+
+// Define the event struct for when the market outcome is resolved
+#[event]
+pub struct OutcomeResolved {
+    pub market: Pubkey,
+    pub win_token_mint: Pubkey,
 }

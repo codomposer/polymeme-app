@@ -90,11 +90,8 @@ export async function createPrediction(
         yesTokenMint,
         noTokenMint,
         expiresAt,
-        queryTokenMint,
-        query,
-        target,
         curveParamA,
-        curveParamB
+        curveParamB,
       )
     );
 
@@ -210,15 +207,14 @@ export async function resolveOutcome(
   wallet: WalletContextState,
   program: Program<Polymeme>,
   market: PublicKey,
-  queryTokenMint: PublicKey,
-  price: BN,
+  yesOrNo: boolean,
 ) {
   if (!wallet.publicKey) return;
   try {
     const transaction = new Transaction();
 
     transaction.add(
-      await getResolveOutcomeInstruction(program, wallet.publicKey, market, queryTokenMint, price)
+      await getResolveOutcomeInstruction(program, wallet.publicKey, market, yesOrNo)
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
