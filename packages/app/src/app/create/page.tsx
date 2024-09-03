@@ -9,15 +9,20 @@ import Description from "./components/Description";
 
 const Create = () => {
   const [status, setStatus] = useState<string>("init"); // init, loading, created
+  const [info, setInfo] = useState<Record<string, string>>({
+    description: "",
+    marketUrl: "",
+    tx: "",
+  });
 
   const renderContent = () => {
     switch (status) {
       case "loading":
         return <Loading />;
       case "created":
-        return <Created />;
+        return <Created info={info} />;
       default:
-        return <Init setStatus={setStatus} />;
+        return <Init setStatus={setStatus} setInfo={setInfo} />;
     }
   };
 

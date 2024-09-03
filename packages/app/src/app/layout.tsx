@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import {
-  APP_HOST
-} from "@/config";
+import { APP_HOST } from "@/config";
 
 import "@/services/Firebase";
 
@@ -15,8 +13,8 @@ const APP_NAME = "Polymeme – Solana Prediction";
 const APP_DEFAULT_TITLE = "Polymeme APP – Solana Prediction";
 const APP_TITLE_TEMPLATE = "%s - App";
 const APP_DESCRIPTION = "Polymeme Prediction APP";
-const APP_IMAGE_URL = `${APP_HOST}/about.png`
-const APP_URL = `${APP_HOST}`
+const APP_IMAGE_URL = `${APP_HOST}/about.png`;
+const APP_URL = `${APP_HOST}`;
 
 export const metadata: Metadata = {
   title: APP_NAME,
@@ -71,7 +69,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={GeistSans.className}>
+      <body className={GeistSans.className} style={{ position: "relative" }}>
         <Provider>{children}</Provider>
         <SpeedInsights />
         <Analytics />

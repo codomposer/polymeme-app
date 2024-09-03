@@ -98,4 +98,12 @@ declare global {
     content: string
     replies?: IReply[]
   }
+
+  interface ICreateMarketInput {
+    queryToken: string,
+    expireAt: string
+    expireTimeZone: string
+    targetUSD: number
+    targetSol: number
+  }
 }
