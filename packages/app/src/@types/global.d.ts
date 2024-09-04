@@ -58,10 +58,9 @@ declare global {
   }
 
   interface IMarket {
-    id: number
-    image: string
-    address: string
-    title: string
+    creator: string
+    curveParamA: string
+    curveParamB: string
     chance: number
     marketCap: string
     pot: string

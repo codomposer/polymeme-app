@@ -83,7 +83,7 @@ const Dashboard = () => {
             gap={["10px", "14px"]}
           >
             {allMarkets.map((item: IMarket, index: number) => (
-              <Link href={`/market/${item.address}`} key={`card-${index}`}>
+              <Link href={`/market/${item.pda}`} key={`card-${index}`}>
                 <Card data={item} />
               </Link>
             ))}
