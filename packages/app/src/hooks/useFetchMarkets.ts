@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
-import useProgram from './useProgram';
-import { getMarketPda } from '@/lib/utils';
 import { useWallet } from '@solana/wallet-adapter-react';
+import useProgram from './useProgram';
 
 const useFetchMarkets = (reload: {}, name: string) => {
   const [market, setMarket] = useState<MarketData>();
@@ -12,13 +11,11 @@ const useFetchMarkets = (reload: {}, name: string) => {
   const fetchMarkets = useCallback(async (name: string) => {
     if (!program || !publicKey) return;
     try {
-      const [market] = getMarketPda(name);
-
       const markets = (await program.account.market.all()).map(market => market.account);
       setMarkets(markets);
 
       markets.forEach(market => {
-        if (market.marketName === name) {
+        if (market.name === name) {
           setMarket(market);
         }
       });

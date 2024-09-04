@@ -13,6 +13,7 @@ import {
   SolflareWalletAdapter,
   TorusWalletAdapter,
 } from "@solana/wallet-adapter-wallets";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import theme from "@/theme/theme";
 import InitializeData from "./initialize.proivder";
@@ -23,6 +24,7 @@ import "@solana/wallet-adapter-react-ui/styles.css";
 export default function Provider(props: PropsWithChildren) {
   const [network] = useState(WalletAdapterNetwork.Devnet);
   const endpoint = useMemo(() => SOLANA_RPC_URL, []);
+  const queryClient = new QueryClient();
 
   const wallets = useMemo(
     () => [
@@ -37,10 +39,12 @@ export default function Provider(props: PropsWithChildren) {
     <ConnectionProvider endpoint={endpoint}>
       <WalletProvider wallets={wallets} autoConnect>
         <WalletModalProvider>
-          <ChakraProvider theme={theme}>
-            <InitializeData />
-            {props.children}
-          </ChakraProvider>
+          <QueryClientProvider client={queryClient}>
+            <ChakraProvider theme={theme}>
+              <InitializeData />
+              {props.children}
+            </ChakraProvider>
+          </QueryClientProvider>
         </WalletModalProvider>
       </WalletProvider>
     </ConnectionProvider>

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { FirestoreCRUD } from '../utils/firestoreCRUD';
+import { FirestoreCRUD } from '@/services/firestoreCRUD';
 
 const MarketSchema = z.object({
   pda: z.string(),

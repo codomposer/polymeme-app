@@ -31,7 +31,6 @@ import {
   ModalCloseButton,
 } from "@chakra-ui/react";
 import { CircleHelp, Copy, SquareArrowOutUpRight } from "lucide-react";
-import { markets } from "@/mockup";
 import { shortenWalletAddress } from "@/lib/utils";
 
 const Trade = () => {
@@ -43,10 +42,8 @@ const Trade = () => {
   const [info, setInfo] = useState<IMarket | undefined>();
 
   useEffect(() => {
-    const info = markets.find(
-      (item: IMarket) => item.address === params.address
-    );
-    setInfo(info);
+    console.log("params.address", params.address);
+    setInfo(undefined);
   }, [params]);
 
   return (

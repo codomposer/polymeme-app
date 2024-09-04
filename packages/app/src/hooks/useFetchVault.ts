@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
-import useProgram from './useProgram';
-import { getVaultPda } from '@/lib/utils';
 import { useWallet } from '@solana/wallet-adapter-react';
+import { getVaultPda } from '@/lib/utils';
+import useProgram from './useProgram';
 
 const useFetchVault = (reload: {}) => {
   const [vault, setVault] = useState<VaultData>();

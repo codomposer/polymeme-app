@@ -23,6 +23,8 @@ interface Props {
 
 const Card: React.FC<Props> = ({ data }) => {
   const [chartData, setChartData] = useState<Record<string, any>[]>([]);
+  const [image, setImage] = useState<string>("");
+  const [title, setTitle] = useState<string>("");
 
   useEffect(() => {
     setChartData([
@@ -44,13 +46,13 @@ const Card: React.FC<Props> = ({ data }) => {
     >
       <Flex gap="5px" alignItems="center">
         <Image
-          src={`/tokens/${data?.image || "token-1.png"}`}
+          src={`/tokens/${image || "token-1.png"}`}
           alt="token"
           w="50px"
           h="50px"
         />
         <Text fontWeight="semiBold" fontSize="md" ml={["5px", "10px"]}>
-          {data?.title}
+          {title}
         </Text>
         <VStack spacing={0} position="relative">
           <PieChart width={64} height={32}>
@@ -66,7 +68,7 @@ const Card: React.FC<Props> = ({ data }) => {
               stroke="none"
             >
               {chartData.map((entry, index) => (
-                <Cell key={`cell-${data.id}-${index}`} fill={entry.color} />
+                <Cell key={`cell-${data.pda}-${index}`} fill={entry.color} />
               ))}
             </Pie>
           </PieChart>

@@ -6,5 +6,5 @@ export const ROOT_DOMAIN =
   process.env.NEXT_PUBLIC_APP_URL || `localhost:${process.env.PORT}`;
 
 export const APP_HOST = ROOT_DOMAIN.includes("localhost")
-  ? `http://${ROOT_DOMAIN}/`
-  : `https://${ROOT_DOMAIN}/`;
+  ? `http://${ROOT_DOMAIN}`
+  : `https://${ROOT_DOMAIN}`;

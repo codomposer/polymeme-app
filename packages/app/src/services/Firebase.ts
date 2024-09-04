@@ -17,7 +17,7 @@ import "firebase/storage";
 const firebaseConfigLocal = {
   apiKey: "AIzaSyC2-kN8WUFVr6OlG5hTovcYhQj_1iGWHus",
   authDomain: "polymeme-development.firebaseapp.com",
-  projectId: "polymeme-development",
+  projectId: "polymeme-local",
   storageBucket: "polymeme-development.appspot.com",
   messagingSenderId: "186281270199",
   appId: "1:186281270199:web:5b88acc35c0945ca2a2632",
@@ -62,7 +62,7 @@ const envs = [
 
 export const firebaseConfig = () =>
   envs.find((env) => env.projectId == process.env.NEXT_PUBLIC_FIREBASE_PROJECT);
-
+console.log(firebaseConfig());
 // Initialize Firebase
 // @ts-ignore
 const app = initializeApp(firebaseConfig());

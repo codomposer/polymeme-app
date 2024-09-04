@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Button,
   HStack,
@@ -15,10 +15,20 @@ import MarqueeSection from "./components/Marquee";
 import { TabMenu } from "@/config/menu";
 import Card from "./components/Card";
 import Container from "@/components/Container";
-import { markets } from "@/mockup";
+import { getAllMarketsAPI } from "@/apis/market";
 
 const Dashboard = () => {
   const [currentTab, setCurrentTab] = useState<string>("trending");
+  const [allMarkets, setAllMarkets] = useState<IMarket[]>([]);
+
+  const get = async () => {
+    const res = await getAllMarketsAPI();
+    setAllMarkets(res.markets);
+  };
+
+  useEffect(() => {
+    get();
+  }, []);
 
   return (
     <VStack spacing={0}>
@@ -71,8 +81,8 @@ const Dashboard = () => {
             columns={[1, 2, 2, 3, 4]}
             gap={["10px", "14px"]}
           >
-            {markets.map((item: IMarket, index: number) => (
-              <Link href={`/market/${item.address}`} key={`card-${index}`}>
+            {allMarkets.map((item: IMarket, index: number) => (
+              <Link href={`/market/${item.pda}`} key={`card-${index}`}>
                 <Card data={item} />
               </Link>
             ))}

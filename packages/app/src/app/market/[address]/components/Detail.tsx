@@ -18,29 +18,28 @@ import {
 } from "lucide-react";
 import { shortenWalletAddress } from "@/lib/utils";
 import TVChartContainer from "@/components/tvChartContainer/TVChartContainer";
-import { markets } from "@/mockup";
 
 const Detail = () => {
   const params: any = useParams();
+  const [image, setImage] = useState<string>("");
+  const [title, setTitle] = useState<string>("");
 
   const [info, setInfo] = useState<IMarket | undefined>();
 
   useEffect(() => {
-    const info = markets.find(
-      (item: IMarket) => item.address === params.address
-    );
-    setInfo(info);
+    console.log("params.address", params.address);
+    setInfo(undefined);
   }, [params]);
 
   return (
     <VStack w="100%" spacing={0} alignItems="flex-start">
       <Text fontWeight="semiBold" fontSize="xl" display={["block", "none"]}>
-        {info?.title}
+        {title}
       </Text>
       <HStack w="100%" justifyContent="space-between">
         <HStack w="100%" gap="20px">
           <Image
-            src={`/tokens/${info?.image}`}
+            src={`/tokens/${image}`}
             w="70px"
             h="70px"
             rounded="full"
@@ -65,7 +64,7 @@ const Detail = () => {
               </HStack>
             </HStack>
             <Text fontWeight="semiBold" fontSize="2xl">
-              {info?.title}
+              {title}
             </Text>
           </VStack>
 

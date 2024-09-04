@@ -1,5 +1,5 @@
-import { PublicKey } from '@solana/web3.js';
-import { BN } from '@coral-xyz/anchor';
+import { PublicKey } from '@solana/web3.js'
+import { BN } from '@coral-xyz/anchor'
 declare global {
   interface VaultData {
     authority: PublicKey
@@ -12,7 +12,7 @@ declare global {
   interface MarketData {
     creator: PublicKey
     description: string
-    marketName: string
+    name: string
     expiresAt: BN
     queryTokenMint: PublicKey
     query: number
@@ -58,10 +58,21 @@ declare global {
   }
 
   interface IMarket {
-    id: number
-    image: string
+    pda: string
+    creator: string
+    name: string
+    description: string
+    expiresAt: string
+    queryTokenMint: string
+    query: number
+    target: number
+    yesTokenMint: string
+    noTokenMint: string
+    curveParamA: number
+    curveParamB: number
     address: string
     title: string
+    id: number
     chance: number
     marketCap: string
     pot: string
@@ -97,5 +108,13 @@ declare global {
     time: string
     content: string
     replies?: IReply[]
+  }
+
+  interface ICreateMarketInput {
+    queryToken: string,
+    expireAt: string
+    expireTimeZone: string
+    targetUSD: number
+    targetSol: number
   }
 }
