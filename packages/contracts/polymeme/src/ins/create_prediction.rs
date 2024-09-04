@@ -55,6 +55,9 @@ pub struct CreatePredictionParams {
     pub name: String,
     pub description: String,
     pub expires_at: u64,
+    pub query_token_mint: Pubkey,
+    pub query: u8,
+    pub target: u128,
     pub curve_param_a: u64,
     pub curve_param_b: u64,
 }
@@ -67,6 +70,9 @@ impl CreatePrediction<'_> {
         market.description = params.description.clone();
         market.creator = ctx.accounts.creator.key();
         market.expires_at = params.expires_at.clone();
+        market.query_token_mint = params.query_token_mint.clone();
+        market.query = params.query.clone();
+        market.target = params.target.clone();
         market.yes_token_mint = ctx.accounts.yes_token_mint.key();
         market.no_token_mint = ctx.accounts.no_token_mint.key();
         market.win_token_mint = Pubkey::default();
@@ -98,6 +104,9 @@ impl CreatePrediction<'_> {
             name: params.name,
             description: params.description,
             expires_at: params.expires_at,
+            query_token_mint: params.query_token_mint,
+            query: params.query,
+            target: params.target,
             yes_token_mint: ctx.accounts.yes_token_mint.key(),
             no_token_mint: ctx.accounts.no_token_mint.key(),
             curve_param_a: params.curve_param_a,
@@ -116,6 +125,9 @@ pub struct MarketCreated {
     pub name: String,
     pub description: String,
     pub expires_at: u64,
+    pub query_token_mint: Pubkey,
+    pub query: u8,
+    pub target: u128,
     pub yes_token_mint: Pubkey,
     pub no_token_mint: Pubkey,
     pub curve_param_a: u64,
