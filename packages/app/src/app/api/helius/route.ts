@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
     const [{ signature }] = reqBody;
     console.log(signature);
     const txdetails = await program.provider.connection.getParsedTransaction(signature);
-    if (txdetails?.meta?.logMessages?.some(log => log.includes("CreatePrediction"))) {
+    if (txdetails?.meta?.logMessages?.some((log: any) => log.includes("CreatePrediction"))) {
       const marketPda = txdetails.transaction.message.accountKeys[4];
       const market = await program.account.market.fetch(marketPda.pubkey);
       const pda = marketPda.pubkey.toString();
