@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { useProgram } from "../servicecs/solana"
+import { MarketModel } from '@/models/Market';
 
 export async function POST(req: NextRequest) {
   const program = useProgram();
@@ -14,20 +15,20 @@ export async function POST(req: NextRequest) {
       const market = await program.account.market.fetch(marketPda.pubkey);
       const pda = marketPda.pubkey.toString();
       console.log(market);
-      //   await MarketModel.create(pda, {
-      //     pda,
-      //     creator: market.account.creator.toString(),
-      //     name: market.account.name,
-      //     description: market.account.description,
-      //     expiresAt: market.account.expiresAt.toNumber(),
-      //     queryTokenMint: market.account.queryTokenMint.toString(),
-      //     query: market.account.query,
-      //     target: market.account.target.toNumber(),
-      //     yesTokenMint: market.account.yesTokenMint.toString(),
-      //     noTokenMint: market.account.noTokenMint.toString(),
-      //     curveParamA: market.account.curveParamA.toNumber(),
-      //     curveParamB: market.account.curveParamB.toNumber(),
-      // });
+      await MarketModel.create(pda, {
+        pda,
+        creator: market.creator.toString(),
+        name: market.name,
+        description: market.description,
+        expiresAt: market.expiresAt.toNumber(),
+        queryTokenMint: market.queryTokenMint.toString(),
+        query: market.query,
+        target: market.target.toNumber(),
+        yesTokenMint: market.yesTokenMint.toString(),
+        noTokenMint: market.noTokenMint.toString(),
+        curveParamA: market.curveParamA.toNumber(),
+        curveParamB: market.curveParamB.toNumber(),
+      });
     }
 
     return NextResponse.json({ success: true }, { status: 200 })
