@@ -295,6 +295,18 @@ export type Polymeme = {
             "type": "u64"
           },
           {
+            "name": "queryTokenMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "query",
+            "type": "u8"
+          },
+          {
+            "name": "target",
+            "type": "u128"
+          },
+          {
             "name": "yesTokenMint",
             "type": "publicKey"
           },
@@ -395,6 +407,18 @@ export type Polymeme = {
           {
             "name": "expiresAt",
             "type": "u64"
+          },
+          {
+            "name": "queryTokenMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "query",
+            "type": "u8"
+          },
+          {
+            "name": "target",
+            "type": "u128"
           },
           {
             "name": "curveParamA",
@@ -507,6 +531,21 @@ export type Polymeme = {
         {
           "name": "expiresAt",
           "type": "u64",
+          "index": false
+        },
+        {
+          "name": "queryTokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "query",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "target",
+          "type": "u128",
           "index": false
         },
         {
@@ -938,6 +977,18 @@ export const IDL: Polymeme = {
             "type": "u64"
           },
           {
+            "name": "queryTokenMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "query",
+            "type": "u8"
+          },
+          {
+            "name": "target",
+            "type": "u128"
+          },
+          {
             "name": "yesTokenMint",
             "type": "publicKey"
           },
@@ -1038,6 +1089,18 @@ export const IDL: Polymeme = {
           {
             "name": "expiresAt",
             "type": "u64"
+          },
+          {
+            "name": "queryTokenMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "query",
+            "type": "u8"
+          },
+          {
+            "name": "target",
+            "type": "u128"
           },
           {
             "name": "curveParamA",
@@ -1150,6 +1213,21 @@ export const IDL: Polymeme = {
         {
           "name": "expiresAt",
           "type": "u64",
+          "index": false
+        },
+        {
+          "name": "queryTokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "query",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "target",
+          "type": "u128",
           "index": false
         },
         {
