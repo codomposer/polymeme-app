@@ -20,6 +20,9 @@ pub struct Market {
     pub name: String,
     pub description: String,
     pub expires_at: u64,
+    pub query_token_mint: Pubkey,
+    pub query: u8,
+    pub target: u128,
     pub yes_token_mint: Pubkey,
     pub no_token_mint: Pubkey,
     pub win_token_mint: Pubkey, // Pubkey::default() for unresolved status

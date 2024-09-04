@@ -14,6 +14,9 @@ export type MarketData = {
   description: string;
   name: string,
   expiresAt: BN,
+  queryTokenMint: PublicKey,
+  query: number,
+  target: BN,
   yesTokenMint: PublicKey,
   noTokenMint: PublicKey,
   winTokenMint: PublicKey,
