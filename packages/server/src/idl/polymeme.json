@@ -295,6 +295,18 @@
             "type": "u64"
           },
           {
+            "name": "queryTokenMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "query",
+            "type": "u8"
+          },
+          {
+            "name": "target",
+            "type": "u128"
+          },
+          {
             "name": "yesTokenMint",
             "type": "publicKey"
           },
@@ -395,6 +407,18 @@
           {
             "name": "expiresAt",
             "type": "u64"
+          },
+          {
+            "name": "queryTokenMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "query",
+            "type": "u8"
+          },
+          {
+            "name": "target",
+            "type": "u128"
           },
           {
             "name": "curveParamA",
@@ -507,6 +531,21 @@
         {
           "name": "expiresAt",
           "type": "u64",
+          "index": false
+        },
+        {
+          "name": "queryTokenMint",
+          "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "query",
+          "type": "u8",
+          "index": false
+        },
+        {
+          "name": "target",
+          "type": "u128",
           "index": false
         },
         {
@@ -640,6 +679,6 @@
     }
   ],
   "metadata": {
-    "address": "6YieiQdRktnHXPGDyfEczCueQQDXjPTPRhGkwoBUXeju"
+    "address": "CfFswJ23jdq9EsiXSuLPyxY83XKHwwNX1f9JUNyVdRgb"
   }
 }
