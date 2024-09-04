@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { APP_HOST } from "@/config";
 
-import "@/services/Firebase";
+import "@/services/firebase";
 
 import Provider from "@/context/provider";
 import { SpeedInsights } from "@vercel/speed-insights/next";

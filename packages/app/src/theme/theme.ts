@@ -17,7 +17,11 @@ const theme = extendTheme({
     white: "#FFFFFF",
     blue: "#2D91CD",
     green: "#2A9F63",
-    red: "#DE4D22"
+    red: "#DE4D22",
+    success: "#0F9C28",
+    warning: "#0F9C28",
+    info: "#E6E6E6",
+    error: "#E12117"
   },
   fonts: {
     body: "--font-geist-sans",

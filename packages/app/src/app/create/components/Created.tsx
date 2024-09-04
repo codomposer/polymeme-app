@@ -52,7 +52,7 @@ const Created: React.FC<Props> = ({ info }) => {
             )}
           </Text>
           <Link
-            href={`https://explorer.solana.com/tx/${info.tx}?cluster=devnet/`}
+            href={`https://explorer.solana.com/tx/${info.tx}?cluster=devnet`}
           >
             <SquareArrowOutUpRight size={16} cursor="pointer" />
           </Link>

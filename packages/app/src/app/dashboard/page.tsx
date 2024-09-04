@@ -15,8 +15,7 @@ import MarqueeSection from "./components/Marquee";
 import { TabMenu } from "@/config/menu";
 import Card from "./components/Card";
 import Container from "@/components/Container";
-import { markets } from "@/mockup";
-import { getAllMarketsAPI } from "@/services/market";
+import { getAllMarketsAPI } from "@/apis/market";
 
 const Dashboard = () => {
   const [currentTab, setCurrentTab] = useState<string>("trending");
@@ -24,7 +23,7 @@ const Dashboard = () => {
 
   const get = async () => {
     const res = await getAllMarketsAPI();
-    setAllMarkets(res);
+    setAllMarkets(res.markets);
   };
 
   useEffect(() => {

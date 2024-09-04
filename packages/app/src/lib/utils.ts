@@ -53,9 +53,7 @@ export const getMarketPda = (
 
 export const getTokenMintAddress = async (accountAddress: string, connection: Connection): Promise<string> => {
   const accountPublicKey = new PublicKey(accountAddress);
-
   const tokenAccountInfo = await getAccount(connection, accountPublicKey);
-
   const mintAddress = tokenAccountInfo.mint.toBase58();
 
   return mintAddress;

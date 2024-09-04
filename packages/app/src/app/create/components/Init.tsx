@@ -95,7 +95,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
         status: "warning",
         isClosable: true,
         containerStyle: {
-          fontWeight: "400",
+          backgroundColor: "error",
         },
       });
       return;
@@ -107,15 +107,14 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
         status: "error",
         isClosable: true,
         containerStyle: {
-          fontWeight: "400",
-          // backgroundColor: "#ff0000",
+          backgroundColor: "error",
         },
       });
       return;
     }
 
     setStatus("loading");
-    const description = `${queryToken} will reach $${usdValue} ${
+    const description = `${tokenName} will reach $${usdValue} ${
       tabIndex === 0 ? "market cap" : "price"
     }`;
     const marketName = `${new Date().getTime()}`;
@@ -134,6 +133,15 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
     );
     if (res) {
       const [market] = getMarketPda(marketName);
+      toast({
+        title: "New market was created.",
+        status: "success",
+        duration: 2000,
+        isClosable: true,
+        containerStyle: {
+          backgroundColor: "success",
+        },
+      });
       setInfo({
         description,
         marketUrl: market.toString(),
@@ -141,19 +149,16 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       });
       setReload({});
       setStatus("created");
-      toast({
-        title: "New market was created.",
-        status: "success",
-        duration: 2000,
-        isClosable: true,
-      });
     } else {
-      setStatus("init");
       toast({
         title: `Failed`,
         status: "error",
         isClosable: true,
+        containerStyle: {
+          backgroundColor: "error",
+        },
       });
+      setStatus("init");
     }
   };
 
