@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { useProgram } from "../servicecs/solana";
 import { MarketModel } from "@/models/Market";
+import { delay } from "@/lib/utils";
 
 export async function POST(req: NextRequest) {
+  await delay(5000);
   const program = useProgram();
 
   console.log("helous post api");
@@ -10,10 +12,11 @@ export async function POST(req: NextRequest) {
   try {
     const reqBody = await req.json();
     const [{ signature }] = reqBody;
-    console.log(signature);
+    console.log("signature", signature);
     const txdetails = await program.provider.connection.getParsedTransaction(
       signature
     );
+    console.log("tx", txdetails);
     if (
       txdetails?.meta?.logMessages?.some((log: any) =>
         log.includes("CreatePrediction")
@@ -33,7 +36,7 @@ export async function POST(req: NextRequest) {
         creator: market.creator.toString(),
         name: market.name,
         description: market.description,
-        createAt: Math.floor(new Date().getTime() / 1000),
+        createdAt: Math.floor(new Date().getTime() / 1000),
         expiresAt: market.expiresAt.toNumber(),
         queryTokenMint: market.queryTokenMint.toString(),
         query: market.query,
@@ -48,6 +51,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error: any) {
+    console.log("error", error);
     return NextResponse.json(
       { message: "Failed to get market" },
       { status: 500 }
