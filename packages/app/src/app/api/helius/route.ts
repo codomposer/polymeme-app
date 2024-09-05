@@ -1,19 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
-import { useProgram } from "../servicecs/solana"
-import { MarketModel } from '@/models/Market';
+import { useProgram } from "../servicecs/solana";
+import { MarketModel } from "@/models/Market";
 
 export async function POST(req: NextRequest) {
   const program = useProgram();
 
+  console.log("helous post api");
+
   try {
-    const reqBody = await req.json()
+    const reqBody = await req.json();
     const [{ signature }] = reqBody;
     console.log(signature);
-    const txdetails = await program.provider.connection.getParsedTransaction(signature);
-    if (txdetails?.meta?.logMessages?.some((log: any) => log.includes("CreatePrediction"))) {
-      const marketPda = txdetails.transaction.message.accountKeys[4];
-      const market = await program.account.market.fetch(marketPda.pubkey);
-      const pda = marketPda.pubkey.toString();
+    const txdetails = await program.provider.connection.getParsedTransaction(
+      signature
+    );
+    if (
+      txdetails?.meta?.logMessages?.some((log: any) =>
+        log.includes("CreatePrediction")
+      )
+    ) {
+      // const marketPda = txdetails.transaction.message.accountKeys[3];
+      // console.log("create prediction 1", marketPda.pubkey);
+      const ix: any = txdetails.transaction.message.instructions[0];
+      // console.log(ix.accounts[3].toString());
+      const marketPda = ix.accounts[3];
+      const market = await program.account.market.fetch(marketPda);
+      // console.log("create prediction 2");
+      const pda = marketPda.toString();
       console.log(market);
       await MarketModel.create(pda, {
         pda,
@@ -31,8 +44,11 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    return NextResponse.json({ success: true }, { status: 200 })
+    return NextResponse.json({ success: true }, { status: 200 });
   } catch (error: any) {
-    return NextResponse.json({ message: "Failed to get market" }, { status: 500 })
+    return NextResponse.json(
+      { message: "Failed to get market" },
+      { status: 500 }
+    );
   }
 }
