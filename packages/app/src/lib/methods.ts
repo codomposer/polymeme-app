@@ -98,7 +98,7 @@ export async function createPrediction(
       )
     );
 
-    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true, signers: [yesTokenKp, noTokenKp] });
+    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: false, signers: [yesTokenKp, noTokenKp] });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
     console.log(txSignature);
     return txSignature;
