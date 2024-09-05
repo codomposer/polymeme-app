@@ -62,7 +62,8 @@ declare global {
     creator: string
     name: string
     description: string
-    expiresAt: string
+    createdAt: number
+    expiresAt: number
     queryTokenMint: string
     query: number
     target: number

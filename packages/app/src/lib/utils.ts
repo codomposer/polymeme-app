@@ -1,6 +1,7 @@
+import moment from 'moment';
 import { Connection, PublicKey } from '@solana/web3.js';
-import idl from "@/idl/polymeme.json"
 import { getAccount } from "@solana/spl-token";
+import idl from "@/idl/polymeme.json"
 
 export const shortenWalletAddress = (address: string): string => {
   if (address.length < 12) {
@@ -57,4 +58,40 @@ export const getTokenMintAddress = async (accountAddress: string, connection: Co
   const mintAddress = tokenAccountInfo.mint.toBase58();
 
   return mintAddress;
+}
+
+export const getExpireTime = (timestamp: number): string => {
+  const now = moment();
+  const futureTime = moment.unix(timestamp);
+  const delta = moment.duration(futureTime.diff(now));
+
+  let timeString = '';
+
+  if (delta.asMilliseconds() < 0) {
+    timeString = 'Closed';
+  } else if (delta.asHours() <= 1) {
+    timeString = 'Closes in 1h';
+  } else if (delta.asHours() < 24) {
+    const hours = Math.ceil(delta.asHours());
+    timeString = `Closes in ${hours}h`;
+  } else {
+    const days = Math.ceil(delta.asDays());
+    timeString = `Closes in ${days} day${days > 1 ? 's' : ''}`;
+  }
+
+  return timeString
+}
+
+export const timeAgoFromTimestamp = (timestamp: number): string => {
+  const now = moment();
+  const pastTime = moment.unix(timestamp);
+  const delta = moment.duration(now.diff(pastTime));
+
+  if (delta.asHours() < 24) {
+    const hours = Math.floor(delta.asHours());
+    return `${hours} hour${hours !== 1 ? 's' : ''} ago`;
+  } else {
+    const days = Math.floor(delta.asDays());
+    return `${days} day${days !== 1 ? 's' : ''} ago`;
+  }
 }

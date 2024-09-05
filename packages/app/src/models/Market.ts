@@ -6,6 +6,7 @@ const MarketSchema = z.object({
   creator: z.string(),
   name: z.string(),
   description: z.string(),
+  createdAt: z.number(),
   expiresAt: z.number(),
   queryTokenMint: z.string(),
   query: z.number(),

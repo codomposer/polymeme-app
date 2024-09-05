@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Flex,
   HStack,
@@ -10,6 +10,10 @@ import {
 } from "@chakra-ui/react";
 import { Clock5 } from "lucide-react";
 import { PieChart, Pie, Cell } from "recharts";
+import { fetchTokenDataByMintAddress } from "@/apis/dexscreener";
+import { getExpireTime, timeAgoFromTimestamp } from "@/lib/utils";
+import useFetchMarkets from "@/hooks/useFetchMarkets";
+import useBalance from "@/hooks/useBalance";
 
 // chart option
 const cx = 27;
@@ -24,14 +28,51 @@ interface Props {
 const Card: React.FC<Props> = ({ data }) => {
   const [chartData, setChartData] = useState<Record<string, any>[]>([]);
   const [image, setImage] = useState<string>("");
-  const [title, setTitle] = useState<string>("");
+  const [mcp, setMcp] = useState<number>(0);
+  const [volume24, setVolume24] = useState<number>(0);
+  const [liquidity, setLiquidity] = useState<number>(0);
+  const [reload, setReload] = useState({});
+  const { market, markets } = useFetchMarkets(reload, data.name);
+  const { yesBalance, noBalance } = useBalance({ market });
+
+  const getTokenData = useCallback(async () => {
+    const { pairs } = await fetchTokenDataByMintAddress(data.queryTokenMint);
+    if (!pairs) return;
+    setImage(pairs[0].info.imageUrl);
+    setMcp(pairs[0].fdv);
+    setVolume24(pairs[0].priceChange.h24);
+    setLiquidity(pairs[0].liquidity.usd);
+  }, [data]);
+
+  const { yesPrice, noPrice } = useMemo(() => {
+    if (market) {
+      const yesPrice =
+        market.curveParamA.toNumber() *
+          (market.yesTokenSupply.toNumber() / 1e9) ** 2 +
+        market.curveParamB.toNumber();
+      const noPrice =
+        market.curveParamA.toNumber() *
+          (market.noTokenSupply.toNumber() / 1e9) ** 2 +
+        market.curveParamB.toNumber();
+      return { yesPrice, noPrice };
+    }
+    return { yesPrice: 0, noPrice: 0 };
+  }, [market]);
+
+  const chance = useMemo(() => {
+    const totalBalance = yesBalance + noBalance;
+    if (!totalBalance) return 0;
+    return (yesBalance / totalBalance) * 100;
+  }, [yesBalance, noBalance]);
 
   useEffect(() => {
     setChartData([
-      { value: data.chance, color: data.chance > 50 ? "#42A05D" : "#D64B1F" },
-      { value: 100 - data.chance, color: "#7B8286" },
+      { value: chance, color: chance > 50 ? "#42A05D" : "#D64B1F" },
+      { value: 100 - chance, color: "#7B8286" },
     ]);
-  }, [data]);
+
+    getTokenData();
+  }, [chance, data, getTokenData]);
 
   return (
     <VStack
@@ -44,16 +85,19 @@ const Card: React.FC<Props> = ({ data }) => {
       p={["10px", "15px"]}
       borderColor="grey.500"
     >
-      <Flex gap="5px" alignItems="center">
-        <Image
-          src={`/tokens/${image || "token-1.png"}`}
-          alt="token"
-          w="50px"
-          h="50px"
-        />
-        <Text fontWeight="semiBold" fontSize="md" ml={["5px", "10px"]}>
-          {title}
-        </Text>
+      <Flex w="100%" gap="5px" alignItems="center">
+        <HStack gap={["5px", "10px"]} flexGrow={1}>
+          <Image
+            src={`${image || "/tokens/token-1.png"}`}
+            alt="token"
+            w="50px"
+            h="50px"
+            rounded="100%"
+          />
+          <Text fontWeight="semiBold" fontSize="md">
+            {data.description}
+          </Text>
+        </HStack>
         <VStack spacing={0} position="relative">
           <PieChart width={64} height={32}>
             <Pie
@@ -78,7 +122,7 @@ const Card: React.FC<Props> = ({ data }) => {
             position="absolute"
             top="15px"
           >
-            {data.chance}%
+            {chance}%
           </Text>
           <Text fontWeight="medium" fontSize="14px" mt="5px" color="grey.300">
             chance
@@ -88,7 +132,7 @@ const Card: React.FC<Props> = ({ data }) => {
       <SimpleGrid mt={[3, 5]} columns={3} w="100%">
         <VStack spacing={0}>
           <Text fontWeight="semiBold" fontSize="17px">
-            {data.marketCap}
+            $ {mcp}
           </Text>
           <Text fontSize="sm" fontWeight="medium" color="grey.300">
             Market cap
@@ -96,7 +140,7 @@ const Card: React.FC<Props> = ({ data }) => {
         </VStack>
         <VStack spacing={0}>
           <Text fontWeight="semiBold" fontSize="17px">
-            {data.pot}
+            $ {liquidity}
           </Text>
           <Text fontSize="sm" fontWeight="medium" color="grey.300">
             Pot
@@ -104,7 +148,7 @@ const Card: React.FC<Props> = ({ data }) => {
         </VStack>
         <VStack spacing={0}>
           <Text fontWeight="semiBold" fontSize="17px">
-            {data.volume}
+            $ {volume24}
           </Text>
           <Text fontSize="sm" fontWeight="medium" color="grey.300">
             24h Volume
@@ -119,7 +163,7 @@ const Card: React.FC<Props> = ({ data }) => {
           fontWeight="semiBold"
           _hover={{ opacity: "0.9" }}
         >
-          Yes {data.yes}
+          Yes {yesPrice / 1e9}
         </Button>
         <Button
           bg="red"
@@ -128,7 +172,7 @@ const Card: React.FC<Props> = ({ data }) => {
           fontWeight="semiBold"
           _hover={{ opacity: "0.9" }}
         >
-          No {data.no}
+          No {noPrice / 1e9}
         </Button>
       </SimpleGrid>
       <HStack
@@ -139,9 +183,9 @@ const Card: React.FC<Props> = ({ data }) => {
         fontWeight="normal"
         justifyContent="space-between"
       >
-        <Text>{data.created}</Text>
+        <Text>{timeAgoFromTimestamp(data.createdAt)}</Text>
         <HStack spacing="5px">
-          <Text>{data.closed}</Text>
+          <Text>{getExpireTime(data.expiresAt)}</Text>
           <Clock5 size={16} />
         </HStack>
       </HStack>

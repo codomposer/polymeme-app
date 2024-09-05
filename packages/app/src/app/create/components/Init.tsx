@@ -32,7 +32,7 @@ import {
   waitForTwoSeconds,
 } from "@/lib/utils";
 import { createPrediction, initializeVault, updateVault } from "@/lib/methods";
-import { fetchTokenData } from "@/theme/dexscreener";
+import { fetchTokenDataByAccountAddress } from "@/apis/dexscreener";
 import Link from "next/link";
 
 interface Props {
@@ -113,6 +113,18 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       return;
     }
 
+    if (!solValue) {
+      toast({
+        title: `Please input the tarnget sol or usd amount.`,
+        status: "warning",
+        isClosable: true,
+        containerStyle: {
+          backgroundColor: "warning",
+        },
+      });
+      return;
+    }
+
     setStatus("loading");
     const description = `${tokenName} will reach $${usdValue} ${
       tabIndex === 0 ? "market cap" : "price"
@@ -179,7 +191,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
     try {
       setIsValidating(true);
 
-      const { pair } = await fetchTokenData(queryToken);
+      const { pair } = await fetchTokenDataByAccountAddress(queryToken);
       console.log("result", pair);
       setTokenUrl(pair.url);
       setTokenName(pair.baseToken.name);
