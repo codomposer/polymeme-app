@@ -20,14 +20,14 @@ export async function POST(req: NextRequest) {
       )
     ) {
       // const marketPda = txdetails.transaction.message.accountKeys[3];
-      // console.log("create prediction 1", marketPda.pubkey);
       const ix: any = txdetails.transaction.message.instructions[0];
+      console.log("create prediction 1", ix.accounts[3].toString());
       // console.log(ix.accounts[3].toString());
       const marketPda = ix.accounts[3];
       const market = await program.account.market.fetch(marketPda);
       // console.log("create prediction 2");
       const pda = marketPda.toString();
-      console.log(market);
+      console.log("market", market);
       await MarketModel.create(pda, {
         pda,
         creator: market.creator.toString(),
