@@ -3,7 +3,7 @@ import { MarketModel } from '@/models/Market';
 
 import { resolveOutcome, useProgram } from "../servicecs/solana"
 
-export async function GET(req: NextRequest) {
+export async function POST(req: NextRequest) {
   console.log("market_expiration_check")
   const program = useProgram();
 
