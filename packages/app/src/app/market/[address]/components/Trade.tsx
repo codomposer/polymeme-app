@@ -108,6 +108,22 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
     );
   };
 
+  const handleAmountInput = (value: string) => {
+    setAmount(value);
+    if (!yesPrice || !noPrice) return;
+
+    setYesAmount(
+      (
+        Math.round(((parseFloat(value) * 1e9) / yesPrice) * 10000) / 10000
+      ).toString()
+    );
+    setNoAmount(
+      (
+        Math.round(((parseFloat(value) * 1e9) / noPrice) * 10000) / 10000
+      ).toString()
+    );
+  };
+
   const handleTokenChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (yesOrNo) {
       setYesAmount(e.target.value);
@@ -417,7 +433,7 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                       _hover={{
                         opacity: 0.9,
                       }}
-                      onClick={() => setAmount("0.5")}
+                      onClick={() => handleAmountInput("0.5")}
                     >
                       <Text>0.5 SOL</Text>
                     </HStack>
@@ -432,7 +448,7 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                       _hover={{
                         opacity: 0.9,
                       }}
-                      onClick={() => setAmount("1")}
+                      onClick={() => handleAmountInput("1")}
                     >
                       <Text>1.0 SOL</Text>
                     </HStack>
@@ -447,7 +463,7 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                       _hover={{
                         opacity: 0.9,
                       }}
-                      onClick={() => setAmount("5")}
+                      onClick={() => handleAmountInput("5")}
                     >
                       <Text>5.0 SOL</Text>
                     </HStack>

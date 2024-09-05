@@ -13,6 +13,7 @@ const MarketSchema = z.object({
   target: z.number(),
   yesTokenMint: z.string(),
   noTokenMint: z.string(),
+  outcomeResolved: z.boolean(),
   curveParamA: z.number(),
   curveParamB: z.number(),
 });

@@ -40,6 +40,7 @@ export async function POST(req: NextRequest) {
         target: market.target.toNumber(),
         yesTokenMint: market.yesTokenMint.toString(),
         noTokenMint: market.noTokenMint.toString(),
+        outcomeResolved: false,
         curveParamA: market.curveParamA.toNumber(),
         curveParamB: market.curveParamB.toNumber(),
       });

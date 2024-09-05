@@ -70,6 +70,7 @@ export async function createPrediction(
   curveParamA: BN,
   curveParamB: BN,
 ) {
+  console.log("query", query)
   if (!wallet.publicKey) return;
   try {
     const transaction = new Transaction();
@@ -100,7 +101,7 @@ export async function createPrediction(
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: false, signers: [yesTokenKp, noTokenKp] });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
-    console.log(txSignature);
+    console.log("txSignature", txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);

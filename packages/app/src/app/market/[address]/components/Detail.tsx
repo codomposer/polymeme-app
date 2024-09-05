@@ -5,18 +5,10 @@ import {
   VStack,
   Text,
   Button,
-  Box,
   SimpleGrid,
   useToast,
 } from "@chakra-ui/react";
-import {
-  Clock5,
-  Copy,
-  Download,
-  Globe,
-  SquareArrowOutUpRight,
-  TwitterIcon,
-} from "lucide-react";
+import { Clock5, Copy, Globe, SquareArrowOutUpRight } from "lucide-react";
 import { getMarketAPI } from "@/apis/market";
 import { fetchTokenDataByMintAddress } from "@/apis/dexscreener";
 import {
@@ -268,7 +260,7 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
           <HStack gap="2px">
             <Text color="grey.300">Market Cap </Text>
             {change < 0 ? (
-              <Text color="red">(-{change}%)</Text>
+              <Text color="red">({change}%)</Text>
             ) : (
               <Text color="green">(+{change}%)</Text>
             )}
