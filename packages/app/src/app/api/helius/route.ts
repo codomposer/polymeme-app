@@ -33,6 +33,7 @@ export async function POST(req: NextRequest) {
         creator: market.creator.toString(),
         name: market.name,
         description: market.description,
+        createAt: Math.floor(new Date().getTime() / 1000),
         expiresAt: market.expiresAt.toNumber(),
         queryTokenMint: market.queryTokenMint.toString(),
         query: market.query,
