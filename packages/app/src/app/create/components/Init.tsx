@@ -129,6 +129,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
     const description = `${tokenName} will reach $${usdValue} ${
       tabIndex === 0 ? "market cap" : "price"
     }`;
+
     const marketName = `${new Date().getTime()}`;
 
     const res = await createPrediction(
@@ -139,7 +140,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       new BN(Math.floor(new Date(expireAt).getTime() / 1000)),
       new PublicKey(mintAccount),
       tabIndex === 0 ? 0 : 2,
-      new BN(solValue),
+      new BN(solValue * 1e9),
       new BN(1),
       new BN(100000)
     );
