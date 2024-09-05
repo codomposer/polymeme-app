@@ -6,10 +6,9 @@ import useProgram from './useProgram';
 const useFetchVault = (reload: {}) => {
   const [vault, setVault] = useState<VaultData>();
   const program = useProgram();
-  const { publicKey } = useWallet();
 
   const fetchVault = useCallback(async () => {
-    if (!program || !publicKey) return;
+    if (!program) return;
     try {
       const [vault] = getVaultPda();
       const vaultData = await program.account.vault.fetchNullable(vault);
@@ -21,7 +20,7 @@ const useFetchVault = (reload: {}) => {
     } catch (error) {
       console.log(error);
     }
-  }, [program, publicKey]);
+  }, [program]);
 
   useEffect(() => {
     fetchVault();

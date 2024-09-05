@@ -2,6 +2,10 @@ import axios from 'axios';
 
 export const fetchTokenDataByAccountAddress = async (tokenAddress: string) => {
   try {
+    if (!tokenAddress) {
+      return
+    }
+
     const response = await axios.get(`https://api.dexscreener.com/latest/dex/pairs/solana/${tokenAddress}`);
     return response.data;
   } catch (error: any) {
@@ -11,6 +15,10 @@ export const fetchTokenDataByAccountAddress = async (tokenAddress: string) => {
 
 export const fetchTokenDataByMintAddress = async (mintAddress: string) => {
   try {
+    if (!mintAddress) {
+      return
+    }
+
     const response = await axios.get(`https://api.dexscreener.com/latest/dex/tokens/${mintAddress}`);
     return response.data;
   } catch (error: any) {

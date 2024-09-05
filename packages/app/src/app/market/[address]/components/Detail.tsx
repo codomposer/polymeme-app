@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Image,
   HStack,
@@ -8,6 +7,7 @@ import {
   Button,
   Box,
   SimpleGrid,
+  useToast,
 } from "@chakra-ui/react";
 import {
   Clock5,
@@ -15,31 +15,90 @@ import {
   Download,
   Globe,
   SquareArrowOutUpRight,
+  TwitterIcon,
 } from "lucide-react";
-import { shortenWalletAddress } from "@/lib/utils";
+import { getMarketAPI } from "@/apis/market";
+import { fetchTokenDataByMintAddress } from "@/apis/dexscreener";
+import {
+  formatLocalTimeFromTimestamp,
+  getPassedHoursFromTimestamp,
+  shortenWalletAddress,
+} from "@/lib/utils";
+import useBalance from "@/hooks/useBalance";
+import useFetchMarkets from "@/hooks/useFetchMarkets";
 import TVChartContainer from "@/components/tvChartContainer/TVChartContainer";
+import Link from "next/link";
 
-const Detail = () => {
-  const params: any = useParams();
+interface Props {
+  data: IMarket | undefined;
+  reload: {};
+  setReload: ({}) => void;
+}
+
+const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
+  const toast = useToast();
   const [image, setImage] = useState<string>("");
-  const [title, setTitle] = useState<string>("");
+  const [mcp, setMcp] = useState<string>("");
+  const [volume24, setVolume24] = useState<number>(0);
+  const [liquidity, setLiquidity] = useState<number>(0);
+  const [txns, setTxns] = useState<number>(0);
+  const [change, setChange] = useState<number>(0);
+  const [siteLink, setSiteLink] = useState<string>("");
+  const [twitterLink, setTwitterLink] = useState<string>("");
+  const [telegramLink, setTelegramLink] = useState<string>("");
+  const { market, markets } = useFetchMarkets(reload, data?.name || "");
+  const { yesBalance, noBalance } = useBalance({ market });
 
   const [info, setInfo] = useState<IMarket | undefined>();
 
+  const { yesPrice, noPrice } = useMemo(() => {
+    if (market) {
+      const yesPrice =
+        market.curveParamA.toNumber() *
+          (market.yesTokenSupply.toNumber() / 1e9) ** 2 +
+        market.curveParamB.toNumber();
+      const noPrice =
+        market.curveParamA.toNumber() *
+          (market.noTokenSupply.toNumber() / 1e9) ** 2 +
+        market.curveParamB.toNumber();
+      return { yesPrice, noPrice };
+    }
+    return { yesPrice: 0, noPrice: 0 };
+  }, [market]);
+
+  const getMarket = useCallback(async () => {
+    try {
+      const { pairs } = await fetchTokenDataByMintAddress(
+        data?.queryTokenMint || ""
+      );
+      if (!pairs) return;
+      setImage(pairs[0].info.imageUrl);
+      setMcp(pairs[0].fdv);
+      setVolume24(pairs[0].priceChange.h24);
+      setLiquidity(pairs[0].liquidity.usd);
+      setTxns(pairs[0].txns.h24.buys + pairs[0].txns.h24.sells);
+      setChange(pairs[0].priceChange.h24);
+      setSiteLink(pairs[0].info.websites[0].url || "");
+      setTwitterLink(pairs[0].info.socials[0].url || "");
+      setTelegramLink(pairs[0].info.socials[1].url || "");
+    } catch (err) {
+      console.log("Error occured while fetching token information.");
+    }
+  }, [data?.queryTokenMint]);
+
   useEffect(() => {
-    console.log("params.address", params.address);
-    setInfo(undefined);
-  }, [params]);
+    getMarket();
+  }, [getMarket]);
 
   return (
     <VStack w="100%" spacing={0} alignItems="flex-start">
       <Text fontWeight="semiBold" fontSize="xl" display={["block", "none"]}>
-        {title}
+        {data?.description}
       </Text>
       <HStack w="100%" justifyContent="space-between">
         <HStack w="100%" gap="20px">
           <Image
-            src={`/tokens/${image}`}
+            src={`${image || "/tokens/token-1.png"}`}
             w="70px"
             h="70px"
             rounded="full"
@@ -47,24 +106,50 @@ const Detail = () => {
           />
           <VStack gap={3} alignItems="flex-start" display={["none", "flex"]}>
             <HStack gap={[0, 6]}>
-              <Text>{info?.pot} Pot</Text>
+              <Text>$ {liquidity.toLocaleString()} Pot</Text>
               <HStack gap="5px" color="grey.300">
                 <Clock5 size={16} />
-                <Text>14 Aug, 23:59</Text>
+                <Text>
+                  {formatLocalTimeFromTimestamp(data?.createdAt || 0)}
+                </Text>
               </HStack>
               <HStack gap="5px" color="grey.300">
                 <Copy size={16} />
-                <Text>{shortenWalletAddress(params.address as string)}</Text>
+                <Text>{shortenWalletAddress(data?.pda as string)}</Text>
                 <SquareArrowOutUpRight size={16} />
               </HStack>
               <HStack gap={3} color="grey.300">
-                <Globe size={18} />
-                <Download size={18} />
-                <Download size={18} />
+                <Link href={siteLink} target="_blank">
+                  <Globe size={18} cursor="pointer" />
+                </Link>
+                <Link href={twitterLink} target="_blank">
+                  <Image
+                    src="/icons/twitter.svg"
+                    alt="twitter"
+                    w="16px"
+                    h="16px"
+                    cursor="pointer"
+                    _hover={{
+                      opacity: 0.9,
+                    }}
+                  />
+                </Link>
+                <Link href={telegramLink} target="_blank">
+                  <Image
+                    src="/icons/telegram.svg"
+                    alt="telegram"
+                    w="18px"
+                    h="18px"
+                    cursor="pointer"
+                    _hover={{
+                      opacity: 0.9,
+                    }}
+                  />
+                </Link>
               </HStack>
             </HStack>
             <Text fontWeight="semiBold" fontSize="2xl">
-              {title}
+              {data?.description}
             </Text>
           </VStack>
 
@@ -79,13 +164,37 @@ const Detail = () => {
             <HStack w="100%" justifyContent="space-between">
               <HStack gap="5px" color="grey.300">
                 <Copy size={16} />
-                <Text>{shortenWalletAddress(params.address as string)}</Text>
+                <Text>{shortenWalletAddress(data?.queryTokenMint || "")}</Text>
                 <SquareArrowOutUpRight size={16} />
               </HStack>
               <HStack gap={3} color="grey.300">
-                <Globe size={18} />
-                <Download size={18} />
-                <Download size={18} />
+                <Link href={siteLink} target="_blank">
+                  <Globe size={18} cursor="pointer" />
+                </Link>
+                <Link href={twitterLink} target="_blank">
+                  <Image
+                    src="/icons/twitter.svg"
+                    alt="twitter"
+                    w="16px"
+                    h="16px"
+                    cursor="pointer"
+                    _hover={{
+                      opacity: 0.9,
+                    }}
+                  />
+                </Link>
+                <Link href={telegramLink} target="_blank">
+                  <Image
+                    src="/icons/telegram.svg"
+                    alt="telegram"
+                    w="18px"
+                    h="18px"
+                    cursor="pointer"
+                    _hover={{
+                      opacity: 0.9,
+                    }}
+                  />
+                </Link>
               </HStack>
             </HStack>
           </VStack>
@@ -124,46 +233,52 @@ const Detail = () => {
         Open
       </Button>
 
-      <HStack
+      <SimpleGrid
         w="100%"
         mt="34px"
         gap="5px"
+        columns={5}
         flexWrap="wrap"
         display={["none", "flex"]}
+        alignItems="flex-end"
         justifyContent="space-between"
       >
         <VStack gap="2px" alignItems="flex-start">
           <Text fontWeight="semiBold" fontSize="2xl">
-            62%
+            {yesBalance.toLocaleString()}
           </Text>
           <HStack gap="2px">
             <Text color="green">Yes</Text>
-            <Text color="grey.300">($17,242.22)</Text>
+            <Text color="grey.300">($ {yesPrice / 1e9})</Text>
           </HStack>
         </VStack>
         <VStack gap="2px" alignItems="flex-start">
           <Text fontWeight="semiBold" fontSize="2xl">
-            38%
+            {noBalance.toLocaleString()}
           </Text>
           <HStack gap="2px">
             <Text color="green">No </Text>
-            <Text color="grey.300">($6,322.05)</Text>
+            <Text color="grey.300">($ {noPrice / 1e9})</Text>
           </HStack>
         </VStack>
         <VStack gap="2px" alignItems="flex-start">
           <Text fontWeight="semiBold" fontSize="2xl">
-            {info?.marketCap}
+            $ {mcp.toLocaleString()}
           </Text>
           <HStack gap="2px">
             <Text color="grey.300">Market Cap </Text>
-            <Text color="green">(+14.2%)</Text>
+            {change < 0 ? (
+              <Text color="red">(-{change}%)</Text>
+            ) : (
+              <Text color="green">(+{change}%)</Text>
+            )}
           </HStack>
         </VStack>
-        <VStack w="130px" alignItems="flex-start">
+        <VStack alignItems="flex-start">
           <HStack w="100%" gap="23px" justifyContent="space-between">
             <Text color="grey.300">24h Vol </Text>
-            <Text fontSize="md" fontWeight="semiBold">
-              {info?.volume}
+            <Text fontSize="md" fontWeight="semiBold" whiteSpace="nowrap">
+              $ {volume24}
             </Text>
           </HStack>
           <HStack w="100%" gap="23px" justifyContent="space-between">
@@ -173,21 +288,21 @@ const Detail = () => {
             </Text>
           </HStack>
         </VStack>
-        <VStack w="130px" alignItems="flex-start">
+        <VStack alignItems="flex-start">
           <HStack w="100%" gap="23px" justifyContent="space-between">
             <Text color="grey.300">TXNs </Text>
             <Text fontSize="md" fontWeight="semiBold">
-              1,462
+              {txns.toLocaleString()}
             </Text>
           </HStack>
           <HStack w="100%" gap="23px" justifyContent="space-between">
             <Text color="grey.300">Age </Text>
             <Text fontSize="md" fontWeight="semiBold">
-              6h
+              {getPassedHoursFromTimestamp(data?.createdAt || 0)} h
             </Text>
           </HStack>
         </VStack>
-      </HStack>
+      </SimpleGrid>
 
       <VStack
         w="100%"
@@ -199,41 +314,47 @@ const Detail = () => {
         <HStack w="100%" gap="5px" justifyContent="space-between">
           <VStack gap="2px" alignItems="flex-start">
             <Text fontWeight="semiBold" fontSize="xl">
-              62%
+              {yesBalance.toLocaleString()}
             </Text>
             <HStack gap={0}>
               <Text color="green" fontSize="sm">
                 Yes
               </Text>
               <Text color="grey.300" fontSize="sm">
-                ($17,242.22)
+                ($ {yesPrice / 1e9})
               </Text>
             </HStack>
           </VStack>
           <VStack gap="2px" alignItems="flex-start">
             <Text fontWeight="semiBold" fontSize="xl">
-              38%
+              {noBalance.toLocaleString()}
             </Text>
             <HStack gap={0}>
               <Text color="green" fontSize="sm">
-                No{" "}
+                No
               </Text>
               <Text color="grey.300" fontSize="sm">
-                ($6,322.05)
+                ($ {noPrice / 1e9})
               </Text>
             </HStack>
           </VStack>
           <VStack gap="2px" alignItems="flex-start">
             <Text fontWeight="semiBold" fontSize="xl">
-              {info?.marketCap}
+              $ {mcp.toLocaleString()}
             </Text>
             <HStack gap={0}>
               <Text color="grey.300" fontSize="sm">
                 Market Cap{" "}
               </Text>
-              <Text color="green" fontSize="sm">
-                (+14.2%)
-              </Text>
+              {change < 0 ? (
+                <Text color="red" fontSize="sm">
+                  (-{change}%)
+                </Text>
+              ) : (
+                <Text color="green" fontSize="sm">
+                  (+{change}%)
+                </Text>
+              )}
             </HStack>
           </VStack>
         </HStack>
@@ -247,7 +368,7 @@ const Detail = () => {
           >
             <Text color="grey.300">24h Vol </Text>
             <Text fontSize="md" fontWeight="semiBold">
-              {info?.volume}
+              $ {volume24}
             </Text>
           </VStack>
           <VStack
@@ -269,7 +390,7 @@ const Detail = () => {
           >
             <Text color="grey.300">TXNs </Text>
             <Text fontSize="md" fontWeight="semiBold">
-              1,462
+              {txns.toLocaleString()}
             </Text>
           </VStack>
           <VStack
@@ -280,7 +401,7 @@ const Detail = () => {
           >
             <Text color="grey.300">Age </Text>
             <Text fontSize="md" fontWeight="semiBold">
-              6h
+              {getPassedHoursFromTimestamp(data?.createdAt || 0)} h
             </Text>
           </VStack>
         </HStack>
@@ -293,9 +414,15 @@ const Detail = () => {
         alignItems="flex-start"
       >
         <span>Condition: If this token hits</span>
-        <span style={{ color: "#2D91CD" }}> $10m market cap</span>
+        <span style={{ color: "#2D91CD" }}>
+          {" "}
+          ${(data?.target || 0) * 135} market cap
+        </span>
         <span> before</span>
-        <span style={{ color: "#2D91CD" }}> 14 Aug 2024, 23:59 (UTC)</span>
+        <span style={{ color: "#2D91CD" }}>
+          {" "}
+          {formatLocalTimeFromTimestamp(data?.expiresAt || 0)}
+        </span>
         <span> the market will pay to</span>
         <span style={{ color: "#2A9F63" }}> Yes</span>
       </Text>

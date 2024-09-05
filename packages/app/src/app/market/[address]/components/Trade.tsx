@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import React, { useEffect, useMemo, useState } from "react";
+import { useWallet } from "@solana/wallet-adapter-react";
 import {
   Image,
   HStack,
@@ -20,6 +21,7 @@ import {
   Divider,
   useDisclosure,
   Box,
+  useToast,
 } from "@chakra-ui/react";
 import {
   Modal,
@@ -31,20 +33,187 @@ import {
   ModalCloseButton,
 } from "@chakra-ui/react";
 import { CircleHelp, Copy, SquareArrowOutUpRight } from "lucide-react";
-import { shortenWalletAddress } from "@/lib/utils";
+import { delay, getMarketPda, shortenWalletAddress } from "@/lib/utils";
+import useFetchMarkets from "@/hooks/useFetchMarkets";
+import useFetchVault from "@/hooks/useFetchVault";
+import useProgram from "@/hooks/useProgram";
+import { buy, sell, withdraw } from "@/lib/methods";
+import { BN } from "@coral-xyz/anchor";
 
-const Trade = () => {
-  const params: any = useParams();
+interface Props {
+  data: IMarket | undefined;
+  reload: {};
+  setReload: ({}) => void;
+}
+
+const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
+  const wallet = useWallet();
+  const program = useProgram();
+  const toast = useToast();
 
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const [selectedToken, setSelectedToken] = useState<string>("yes");
   const [tabIndex, setTabIndex] = useState<number>(0);
   const [info, setInfo] = useState<IMarket | undefined>();
 
-  useEffect(() => {
-    console.log("params.address", params.address);
-    setInfo(undefined);
-  }, [params]);
+  const { vault } = useFetchVault(reload);
+  const [marketPda] = getMarketPda(data?.name || "");
+  const { market, markets } = useFetchMarkets(reload, data?.name || "");
+  const [yesOrNo, setYesOrNo] = useState(true);
+  const [amount, setAmount] = useState<string>("0");
+  const [yesAmount, setYesAmount] = useState<string>("0");
+  const [noAmount, setNoAmount] = useState<string>("0");
+
+  const isResolved = useMemo(() => {
+    if (market) {
+      if (market.winTokenMint.toString() === market.yesTokenMint.toString()) {
+        return 1;
+      }
+      if (market.winTokenMint.toString() === market.noTokenMint.toString()) {
+        return 2;
+      }
+    }
+    return 0;
+  }, [market]);
+
+  const { yesPrice, noPrice } = useMemo(() => {
+    if (market) {
+      const yesPrice =
+        market.curveParamA.toNumber() *
+          (market.yesTokenSupply.toNumber() / 1e9) ** 2 +
+        market.curveParamB.toNumber();
+      const noPrice =
+        market.curveParamA.toNumber() *
+          (market.noTokenSupply.toNumber() / 1e9) ** 2 +
+        market.curveParamB.toNumber();
+      return { yesPrice, noPrice };
+    }
+    return { yesPrice: 0, noPrice: 0 };
+  }, [market]);
+
+  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setAmount(e.target.value);
+    if (!yesPrice || !noPrice) return;
+
+    setYesAmount(
+      (
+        Math.round(((parseFloat(e.target.value) * 1e9) / yesPrice) * 10000) /
+        10000
+      ).toString()
+    );
+    setNoAmount(
+      (
+        Math.round(((parseFloat(e.target.value) * 1e9) / noPrice) * 10000) /
+        10000
+      ).toString()
+    );
+  };
+
+  const handleTokenChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (yesOrNo) {
+      setYesAmount(e.target.value);
+      setAmount(((parseFloat(yesAmount) * yesPrice) / 1e9).toString());
+    } else {
+      setNoAmount(e.target.value);
+      setAmount(((parseFloat(noAmount) * noPrice) / 1e9).toString());
+    }
+  };
+
+  const handleBuy = async () => {
+    if (!program || !vault || !market) return;
+
+    const tokeMint = yesOrNo ? market.yesTokenMint : market.noTokenMint;
+    const res = await buy(
+      wallet,
+      program,
+      marketPda,
+      vault.feeWallet,
+      tokeMint,
+      new BN(parseFloat(amount) * 1e9)
+    );
+    if (res) {
+      setReload({});
+      toast({
+        title: "Purchased successfully.",
+        status: "success",
+        duration: 2000,
+        isClosable: true,
+        containerStyle: {
+          backgroundColor: "success",
+        },
+      });
+    } else {
+      toast({
+        title: `Failed`,
+        status: "error",
+        isClosable: true,
+        containerStyle: {
+          backgroundColor: "error",
+        },
+      });
+    }
+  };
+
+  const handleSell = async () => {
+    if (!program || !vault || !market) return;
+
+    const tokeMint = yesOrNo ? market.yesTokenMint : market.noTokenMint;
+    const res = await sell(
+      wallet,
+      program,
+      marketPda,
+      vault.feeWallet,
+      tokeMint,
+      new BN(parseFloat(yesOrNo ? yesAmount : noAmount) * 1e9)
+    );
+    if (res) {
+      toast({
+        title: "Sold successfully.",
+        status: "success",
+        duration: 2000,
+        isClosable: true,
+        containerStyle: {
+          backgroundColor: "success",
+        },
+      });
+      setReload({});
+    } else {
+      toast({
+        title: `Failed`,
+        status: "error",
+        isClosable: true,
+        containerStyle: {
+          backgroundColor: "error",
+        },
+      });
+    }
+  };
+
+  const handleWithdraw = async () => {
+    if (!program || !vault || !market) return;
+
+    const res = await withdraw(wallet, program, marketPda, market.winTokenMint);
+    if (res) {
+      setReload({});
+      toast({
+        title: "Withdrew successfully.",
+        status: "success",
+        duration: 2000,
+        isClosable: true,
+        containerStyle: {
+          backgroundColor: "success",
+        },
+      });
+    } else {
+      toast({
+        title: `Withdraw Failed`,
+        status: "error",
+        isClosable: true,
+        containerStyle: {
+          backgroundColor: "error",
+        },
+      });
+    }
+  };
 
   return (
     <VStack w={["100%", "auto"]} gap={["10px", "15px"]}>
@@ -55,33 +224,33 @@ const Trade = () => {
         border="1px solid"
         borderColor="grey.500"
       >
-        {info?.status === "opened" ? (
+        {!isResolved ? (
           <>
             <VStack w="100%" p={[3, 6]} pb="5px" gap={0}>
               <SimpleGrid columns={2} w="100%" gap="15px">
                 <Button
                   size={["md", "lg"]}
-                  bg={selectedToken === "yes" ? "green" : "grey.900"}
+                  bg={yesOrNo ? "green" : "grey.900"}
                   color="white"
                   fontSize="15px"
                   fontWeight="semiBold"
                   _hover={{ opacity: "0.9" }}
-                  onClick={() => setSelectedToken("yes")}
+                  onClick={() => setYesOrNo(true)}
                 >
-                  Yes {info?.yes}
+                  Yes {yesPrice / 1e9}
                 </Button>
                 <Button
                   size={["md", "lg"]}
-                  bg={selectedToken === "no" ? "red" : "grey.900"}
+                  bg={!yesOrNo ? "red" : "grey.900"}
                   color="white"
                   fontSize="15px"
                   border="1px solid"
                   fontWeight="semiBold"
                   borderColor="grey.500"
                   _hover={{ opacity: "0.9" }}
-                  onClick={() => setSelectedToken("no")}
+                  onClick={() => setYesOrNo(false)}
                 >
-                  No {info?.no}
+                  No {noPrice / 1e9}
                 </Button>
               </SimpleGrid>
               <HStack w="100%" mt={[3, 5]} justifyContent="space-between">
@@ -177,6 +346,8 @@ const Trade = () => {
                       _hover={{
                         borderColor: "grey.400",
                       }}
+                      value={amount.toString()}
+                      onChange={handleAmountChange}
                     />
                   </InputGroup>
                   <InputGroup mt="10px">
@@ -194,7 +365,7 @@ const Trade = () => {
                       <HStack gap="6px">
                         <Image
                           src={
-                            selectedToken === "yes"
+                            yesOrNo
                               ? "/assets/thumbup.png"
                               : "/assets/thumbdown.png"
                           }
@@ -203,7 +374,7 @@ const Trade = () => {
                           h={6}
                         />
                         <Text fontWeight="medium" fontSize="17px">
-                          Yes
+                          {yesOrNo ? "Yes" : "No"}
                         </Text>
                       </HStack>
                     </InputLeftElement>
@@ -223,6 +394,10 @@ const Trade = () => {
                       _hover={{
                         borderColor: "grey.400",
                       }}
+                      value={
+                        yesOrNo ? yesAmount.toString() : noAmount.toString()
+                      }
+                      onChange={handleTokenChange}
                     />
                   </InputGroup>
                   <HStack
@@ -242,6 +417,7 @@ const Trade = () => {
                       _hover={{
                         opacity: 0.9,
                       }}
+                      onClick={() => setAmount("0.5")}
                     >
                       <Text>0.5 SOL</Text>
                     </HStack>
@@ -256,6 +432,7 @@ const Trade = () => {
                       _hover={{
                         opacity: 0.9,
                       }}
+                      onClick={() => setAmount("1")}
                     >
                       <Text>1.0 SOL</Text>
                     </HStack>
@@ -270,6 +447,7 @@ const Trade = () => {
                       _hover={{
                         opacity: 0.9,
                       }}
+                      onClick={() => setAmount("5")}
                     >
                       <Text>5.0 SOL</Text>
                     </HStack>
@@ -284,6 +462,7 @@ const Trade = () => {
                     fontWeight="semiBold"
                     mt={["15px", "34px"]}
                     _hover={{ opacity: "0.9" }}
+                    onClick={handleBuy}
                   >
                     Place Trade
                   </Button>
@@ -304,7 +483,7 @@ const Trade = () => {
                       <HStack gap="6px">
                         <Image
                           src={
-                            selectedToken === "yes"
+                            yesOrNo
                               ? "/assets/thumbup.png"
                               : "/assets/thumbdown.png"
                           }
@@ -313,7 +492,7 @@ const Trade = () => {
                           h={6}
                         />
                         <Text fontWeight="medium" fontSize="17px">
-                          Yes
+                          {yesOrNo ? "Yes" : "No"}
                         </Text>
                       </HStack>
                     </InputLeftElement>
@@ -333,6 +512,12 @@ const Trade = () => {
                       _hover={{
                         borderColor: "grey.400",
                       }}
+                      value={yesOrNo ? yesAmount : noAmount}
+                      onChange={(e) =>
+                        yesOrNo
+                          ? setYesAmount(e.target.value)
+                          : setNoAmount(e.target.value)
+                      }
                     />
                   </InputGroup>
                   <InputGroup mt="10px">
@@ -370,6 +555,8 @@ const Trade = () => {
                       _hover={{
                         borderColor: "grey.400",
                       }}
+                      value={amount}
+                      onChange={(e) => setAmount(e.target.value)}
                     />
                   </InputGroup>
                   <HStack
@@ -445,6 +632,7 @@ const Trade = () => {
                     fontSize="15px"
                     fontWeight="semiBold"
                     _hover={{ opacity: "0.9" }}
+                    onClick={handleSell}
                   >
                     Place Trade
                   </Button>
@@ -662,6 +850,7 @@ const Trade = () => {
                 _hover={{
                   opacity: 0.9,
                 }}
+                onClick={() => handleWithdraw()}
               >
                 Claim
               </Button>

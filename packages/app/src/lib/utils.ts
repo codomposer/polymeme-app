@@ -1,10 +1,10 @@
 import moment from 'moment';
-import { Connection, PublicKey } from '@solana/web3.js';
+import { clusterApiUrl, Connection, PublicKey } from '@solana/web3.js';
 import { getAccount } from "@solana/spl-token";
 import idl from "@/idl/polymeme.json"
 
 export const shortenWalletAddress = (address: string): string => {
-  if (address.length < 12) {
+  if (!address?.length || address.length < 12) {
     return ""
   }
 
@@ -94,4 +94,20 @@ export const timeAgoFromTimestamp = (timestamp: number): string => {
     const days = Math.floor(delta.asDays());
     return `${days} day${days !== 1 ? 's' : ''} ago`;
   }
+}
+
+export const formatLocalTimeFromTimestamp = (timestamp: number): string => {
+  return moment.unix(timestamp).local().format('DD MMM, YYYY, HH:mm');
+}
+
+export const getPassedHoursFromTimestamp = (timestamp: number): number => {
+  const now = moment();
+  const pastTime = moment.unix(timestamp);
+  const passedHours = now.diff(pastTime, 'h');
+
+  return passedHours;
+}
+
+export const delay = (ms: number): Promise<void> => {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }

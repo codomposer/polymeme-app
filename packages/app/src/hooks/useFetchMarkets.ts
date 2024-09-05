@@ -6,10 +6,9 @@ const useFetchMarkets = (reload: {}, name: string) => {
   const [market, setMarket] = useState<MarketData>();
   const [markets, setMarkets] = useState<MarketData[]>();
   const program = useProgram();
-  const { publicKey } = useWallet();
 
   const fetchMarkets = useCallback(async (name: string) => {
-    if (!program || !publicKey) return;
+    if (!program) return;
     try {
       const markets = (await program.account.market.all()).map(market => market.account);
       setMarkets(markets);
@@ -22,7 +21,7 @@ const useFetchMarkets = (reload: {}, name: string) => {
     } catch (error) {
       console.log(error);
     }
-  }, [program, publicKey]);
+  }, [program]);
 
   useEffect(() => {
     fetchMarkets(name);

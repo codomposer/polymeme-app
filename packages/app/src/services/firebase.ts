@@ -62,7 +62,6 @@ const envs = [
 
 export const firebaseConfig = () =>
   envs.find((env) => env.projectId == process.env.NEXT_PUBLIC_FIREBASE_PROJECT);
-console.log(firebaseConfig());
 // Initialize Firebase
 // @ts-ignore
 const app = initializeApp(firebaseConfig());
