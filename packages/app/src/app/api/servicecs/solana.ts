@@ -68,8 +68,8 @@ export const getResolveOutcomeInstruction = async (
 export async function resolveOutcome(
   program: Program<Polymeme>,
   marketName: string,
+  yesOrNo: boolean
 ) {
-  const yesOrNo = true;
   const backendWallet = loadBackendWallet();
   const market = getMarketPda(marketName);
 
@@ -84,7 +84,7 @@ export async function resolveOutcome(
       skipPreflight: true,
     });
     await program.provider.connection.confirmTransaction(txSignature, "confirmed");
-    console.log(txSignature);
+    console.log("txSignature", txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
