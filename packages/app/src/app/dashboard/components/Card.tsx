@@ -62,7 +62,7 @@ const Card: React.FC<Props> = ({ data }) => {
   const chance = useMemo(() => {
     const totalBalance = yesBalance + noBalance;
     if (!totalBalance) return 0;
-    return (yesBalance / totalBalance) * 100;
+    return Math.round((yesBalance / totalBalance) * 100);
   }, [yesBalance, noBalance]);
 
   useEffect(() => {

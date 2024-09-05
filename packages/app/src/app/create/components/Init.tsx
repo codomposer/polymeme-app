@@ -181,8 +181,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
         status: "error",
         isClosable: true,
         containerStyle: {
-          fontWeight: "400",
-          // backgroundColor: "#ff0000",
+          backgroundColor: "error",
         },
       });
       return;
