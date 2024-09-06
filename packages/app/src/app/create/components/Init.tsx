@@ -32,7 +32,7 @@ import {
   waitForTwoSeconds,
 } from "@/lib/utils";
 import { createPrediction, initializeVault, updateVault } from "@/lib/methods";
-import { fetchTokenDataByAccountAddress } from "@/apis/dexscreener";
+import { fetchTokenDataByAccountAddressAPI } from "@/apis/dexscreener";
 import Link from "next/link";
 
 interface Props {
@@ -191,7 +191,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
     try {
       setIsValidating(true);
 
-      const { pair } = await fetchTokenDataByAccountAddress(queryToken);
+      const { pair } = await fetchTokenDataByAccountAddressAPI(queryToken);
       console.log("result", pair);
       setTokenUrl(pair.url);
       setTokenName(pair.baseToken.name);

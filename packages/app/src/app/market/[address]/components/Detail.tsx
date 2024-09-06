@@ -10,7 +10,7 @@ import {
 } from "@chakra-ui/react";
 import { Clock5, Copy, Globe, SquareArrowOutUpRight } from "lucide-react";
 import { getMarketAPI } from "@/apis/market";
-import { fetchTokenDataByMintAddress } from "@/apis/dexscreener";
+import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener";
 import {
   formatLocalTimeFromTimestamp,
   getPassedHoursFromTimestamp,
@@ -20,6 +20,7 @@ import useBalance from "@/hooks/useBalance";
 import useFetchMarkets from "@/hooks/useFetchMarkets";
 import TVChartContainer from "@/components/tvChartContainer/TVChartContainer";
 import Link from "next/link";
+import useSolPrice from "@/hooks/useSolPrice";
 
 interface Props {
   data: IMarket | undefined;
@@ -40,6 +41,9 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
   const [telegramLink, setTelegramLink] = useState<string>("");
   const { market, markets } = useFetchMarkets(reload, data?.name || "");
   const { yesBalance, noBalance } = useBalance({ market });
+  const { solPrice } = useSolPrice();
+
+  console.log("solPrice", solPrice);
 
   const [info, setInfo] = useState<IMarket | undefined>();
 
@@ -58,9 +62,21 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
     return { yesPrice: 0, noPrice: 0 };
   }, [market]);
 
+  const isResolved = useMemo(() => {
+    if (market) {
+      if (market.winTokenMint.toString() === market.yesTokenMint.toString()) {
+        return 1;
+      }
+      if (market.winTokenMint.toString() === market.noTokenMint.toString()) {
+        return 2;
+      }
+    }
+    return 0;
+  }, [market]);
+
   const getMarket = useCallback(async () => {
     try {
-      const { pairs } = await fetchTokenDataByMintAddress(
+      const { pairs } = await fetchTokenDataByMintAddressAPI(
         data?.queryTokenMint || ""
       );
       if (!pairs) return;
@@ -192,20 +208,39 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
           </VStack>
         </HStack>
 
-        <Button
-          h="35px"
-          color="blue"
-          variant="outline"
-          borderColor="blue"
-          border="1px solid"
-          alignSelf="flex-start"
-          display={["none", "block"]}
-          _hover={{
-            opacity: 0.9,
-          }}
-        >
-          Open
-        </Button>
+        {!isResolved ? (
+          <Button
+            h="35px"
+            minW="75px"
+            color="blue"
+            variant="outline"
+            borderColor="blue"
+            border="1px solid"
+            alignSelf="flex-start"
+            display={["none", "block"]}
+            _hover={{
+              opacity: 0.9,
+            }}
+          >
+            <Text>Open</Text>
+          </Button>
+        ) : (
+          <Button
+            h="35px"
+            minW="90px"
+            color="grey.300"
+            variant="outline"
+            borderColor="grey.300"
+            border="1px solid"
+            alignSelf="flex-start"
+            display={["none", "block"]}
+            _hover={{
+              opacity: 0.9,
+            }}
+          >
+            Closed
+          </Button>
+        )}
       </HStack>
 
       <Button
