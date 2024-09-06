@@ -35,7 +35,7 @@ pub struct Market {
 }
 
 impl Market {
-    pub const LEN: usize = std::mem::size_of::<Market>();
+    pub const LEN: usize = std::mem::size_of::<Market>() + 200;
 }
 
 #[error_code]
