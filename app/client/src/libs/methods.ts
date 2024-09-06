@@ -99,13 +99,36 @@ export async function createPrediction(
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true, signers: [yesTokenKp, noTokenKp] });
-    await program.provider.connection.confirmTransaction(txSignature, "confirmed");
-    console.log(txSignature);
+
+    await waitForTransactionConfirmation(program, txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
     return;
   }
+}
+
+const POLLING_INTERVAL = 5000; // 5 seconds
+const TIMEOUT = 60000; // 1 minute
+
+async function waitForTransactionConfirmation(program: Program<Polymeme>, signature: string, timeout: number = TIMEOUT, pollingInterval: number = POLLING_INTERVAL) {
+  const startTime = Date.now();
+  
+  while (Date.now() - startTime < timeout) {
+    const transaction = await program.provider.connection.getTransaction(signature, {
+      commitment: "confirmed",
+    });
+
+    if (transaction) {
+      console.log("Transaction confirmed:", transaction);
+      return transaction;
+    }
+    
+    // Wait for the polling interval before checking again
+    await new Promise((resolve) => setTimeout(resolve, pollingInterval));
+  }
+  
+  throw new Error("Transaction was not confirmed within the timeout period.");
 }
 
 export async function buy(
