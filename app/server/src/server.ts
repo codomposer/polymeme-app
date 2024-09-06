@@ -1,9 +1,10 @@
 import app from './app';
 import {
     useProgram,
-    listenToMarketCreation, 
-    fetchMissedMarkets, 
-    setupMarketExpirationCheck 
+    listenToMarketCreation,
+    fetchMissedMarkets,
+    setupMarketExpirationCheck,
+    loadBackendWallet
 } from './utils/solana';
 
 const PORT = process.env.PORT || 5000;
