@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { useProgram } from "../servicecs/solana";
+import { Program } from "@coral-xyz/anchor";
+import { Polymeme } from '@/idl/polymeme';
 import { MarketModel } from "@/models/Market";
+import { useProgram } from "../servicecs/solana";
 
 export async function POST(req: NextRequest) {
   const program = useProgram();
@@ -10,6 +12,7 @@ export async function POST(req: NextRequest) {
     const reqBody = await req.json();
     const [{ signature }] = reqBody;
     console.log("signature", signature);
+    await waitForTransactionConfirmation(program, signature);
     const txdetails = await program.provider.connection.getParsedTransaction(
       signature
     );
@@ -54,4 +57,27 @@ export async function POST(req: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+
+const POLLING_INTERVAL = 5000; // 5 seconds
+const TIMEOUT = 60000; // 1 minute
+
+async function waitForTransactionConfirmation(program: Program<Polymeme>, signature: string, timeout: number = TIMEOUT, pollingInterval: number = POLLING_INTERVAL) {
+  const startTime = Date.now();
+
+  while (Date.now() - startTime < timeout) {
+    const transaction = await program.provider.connection.getTransaction(signature, {
+      commitment: "confirmed",
+    });
+
+    if (transaction) {
+      console.log("Transaction confirmed:", transaction);
+      return transaction;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, pollingInterval));
+  }
+
+  throw new Error("Transaction was not confirmed within the timeout period.");
 }

@@ -2,6 +2,7 @@ import moment from 'moment';
 import { clusterApiUrl, Connection, PublicKey } from '@solana/web3.js';
 import { getAccount } from "@solana/spl-token";
 import idl from "@/idl/polymeme.json"
+import { Program } from "@coral-xyz/anchor";
 
 export const shortenWalletAddress = (address: string): string => {
   if (!address?.length || address.length < 12) {
