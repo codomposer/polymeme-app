@@ -1,6 +1,6 @@
 env:
   - variable: NEXT_PUBLIC_RPC_URL
-    value: https://api.devnet.solana.com
+    value: https://devnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0
     availability:
       - BUILD
       - RUNTIME

@@ -83,7 +83,12 @@ export async function resolveOutcome(
     const txSignature = await program.provider.connection.sendTransaction(transaction, [backendWallet], {
       skipPreflight: true,
     });
-    await program.provider.connection.confirmTransaction(txSignature, "confirmed");
+    const bh = await program.provider.connection.getLatestBlockhash();
+    await program.provider.connection.confirmTransaction({
+      signature: txSignature,
+      blockhash: bh.blockhash,
+      lastValidBlockHeight: bh.lastValidBlockHeight,
+    }, "confirmed");
     console.log("txSignature", txSignature);
     return txSignature;
   } catch (error) {
