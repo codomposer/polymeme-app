@@ -36,7 +36,7 @@ export const getMarketPda = (
 };
 
 export const useProgram = (): Program<Polymeme> => {
-  const connection = new Connection(process.env.RPC_URL || 'https://api.devnet.solana.com'); // Use appropriate Solana RPC URL
+  const connection = new Connection(process.env.NEXT_PUBLIC_RPC_URL || 'https://api.devnet.solana.com'); // Use appropriate Solana RPC URL
   let keypair = loadBackendWallet();
   console.log("Loaded Backend Wallet: ", keypair.publicKey.toString());
   const provider = new AnchorProvider(connection, new NodeWallet(keypair), { preflightCommitment: 'processed' });

@@ -229,6 +229,8 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
         },
       });
     }
+
+    onClose();
   };
 
   return (

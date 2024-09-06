@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { MarketModel } from '@/models/Market';
 
-import { fetchTokenDataByMintAddress } from "@/apis/dexscreener";
+import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener";
 import { resolveOutcome, useProgram } from "../servicecs/solana"
 
 export async function POST(req: NextRequest) {
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
       if (market.expiresAt <= currentTime && !market.outcomeResolved) {
         console.log(`Resolving outcome for market ${market.pda}`);
         let yesOrNo = true
-        const { pairs } = await fetchTokenDataByMintAddress(market.queryTokenMint);
+        const { pairs } = await fetchTokenDataByMintAddressAPI(market.queryTokenMint);
         if (market.query === 0) {
           pairs[0].fdv * 1e9 > market.target ? yesOrNo = true : yesOrNo = false;
         } else if (market.query === 2) {

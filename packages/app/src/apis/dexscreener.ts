@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const fetchTokenDataByAccountAddress = async (tokenAddress: string) => {
+export const fetchTokenDataByAccountAddressAPI = async (tokenAddress: string) => {
   try {
     if (!tokenAddress) {
       return
@@ -13,7 +13,7 @@ export const fetchTokenDataByAccountAddress = async (tokenAddress: string) => {
   }
 };
 
-export const fetchTokenDataByMintAddress = async (mintAddress: string) => {
+export const fetchTokenDataByMintAddressAPI = async (mintAddress: string) => {
   try {
     if (!mintAddress) {
       return

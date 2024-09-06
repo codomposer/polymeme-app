@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { CSSProperties, useEffect, useState } from "react";
 import {
   Button,
   HStack,
@@ -10,20 +10,23 @@ import {
   SimpleGrid,
   Select,
 } from "@chakra-ui/react";
-import MarqueeSection from "./components/Marquee";
+import PropagateLoader from "react-spinners/PropagateLoader";
 
 import { TabMenu } from "@/config/menu";
 import Card from "./components/Card";
 import Container from "@/components/Container";
+import MarqueeSection from "./components/Marquee";
 import { getAllMarketsAPI } from "@/apis/market";
 
 const Dashboard = () => {
   const [currentTab, setCurrentTab] = useState<string>("trending");
   const [allMarkets, setAllMarkets] = useState<IMarket[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
 
   const get = async () => {
     const res = await getAllMarketsAPI();
     setAllMarkets(res.markets);
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -76,17 +79,34 @@ const Dashboard = () => {
               </option>
             ))}
           </Select>
-          <SimpleGrid
-            py={[3, 5]}
-            columns={[1, 2, 2, 3, 4]}
-            gap={["10px", "14px"]}
-          >
-            {allMarkets.map((item: IMarket, index: number) => (
-              <Link href={`/market/${item.pda}`} key={`card-${index}`}>
-                <Card data={item} />
-              </Link>
-            ))}
-          </SimpleGrid>
+          {!loading ? (
+            <SimpleGrid
+              w="100%"
+              py={[3, 5]}
+              gap={["10px", "14px"]}
+              columns={[1, 2, 2, 3, 4]}
+            >
+              {!allMarkets.length ? (
+                <Text>No markets</Text>
+              ) : (
+                allMarkets.map((item: IMarket, index: number) => (
+                  <Link href={`/market/${item.pda}`} key={`card-${index}`}>
+                    <Card data={item} />
+                  </Link>
+                ))
+              )}
+            </SimpleGrid>
+          ) : (
+            <HStack w="100%" justifyContent="center" py={[3, 5]}>
+              <PropagateLoader
+                size={15}
+                color="#ffffff"
+                loading={loading}
+                aria-label="Loading Spinner"
+                data-testid="loader"
+              />
+            </HStack>
+          )}
         </VStack>
       </Container>
     </VStack>

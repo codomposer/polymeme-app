@@ -7,10 +7,13 @@ import {
   VStack,
   SimpleGrid,
   Button,
+  SkeletonText,
+  useToast,
+  SkeletonCircle,
 } from "@chakra-ui/react";
 import { Clock5 } from "lucide-react";
 import { PieChart, Pie, Cell } from "recharts";
-import { fetchTokenDataByMintAddress } from "@/apis/dexscreener";
+import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener";
 import { getExpireTime, timeAgoFromTimestamp } from "@/lib/utils";
 import useFetchMarkets from "@/hooks/useFetchMarkets";
 import useBalance from "@/hooks/useBalance";
@@ -26,23 +29,47 @@ interface Props {
 }
 
 const Card: React.FC<Props> = ({ data }) => {
+  const toast = useToast();
   const [chartData, setChartData] = useState<Record<string, any>[]>([]);
-  const [image, setImage] = useState<string>("");
+  const [imageUrl, setImageUrl] = useState<string>("");
   const [mcp, setMcp] = useState<number>(0);
   const [volume24, setVolume24] = useState<number>(0);
   const [liquidity, setLiquidity] = useState<number>(0);
   const [reload, setReload] = useState({});
-  const { market, markets } = useFetchMarkets(reload, data.name);
+  const {
+    loading: marketLoading,
+    market,
+    markets,
+  } = useFetchMarkets(reload, data.name);
   const { yesBalance, noBalance } = useBalance({ market });
 
+  // loading state variable
+  const [tokenLoading, setTokenLoading] = useState<boolean>(true);
+
   const getTokenData = useCallback(async () => {
-    const { pairs } = await fetchTokenDataByMintAddress(data.queryTokenMint);
-    if (!pairs) return;
-    setImage(pairs[0].info.imageUrl);
-    setMcp(pairs[0].fdv);
-    setVolume24(pairs[0].priceChange.h24);
-    setLiquidity(pairs[0].liquidity.usd);
-  }, [data]);
+    try {
+      setTokenLoading(true);
+      const { pairs } = await fetchTokenDataByMintAddressAPI(
+        data.queryTokenMint
+      );
+      if (!pairs) return;
+      setImageUrl(pairs[0].info.imageUrl);
+      setMcp(pairs[0].fdv);
+      setVolume24(pairs[0].priceChange.h24);
+      setLiquidity(pairs[0].liquidity.usd);
+    } catch (err) {
+      toast({
+        title: `Error occured while fetching token information.`,
+        status: "error",
+        isClosable: true,
+        containerStyle: {
+          backgroundColor: "error",
+        },
+      });
+    } finally {
+      setTokenLoading(false);
+    }
+  }, [data.queryTokenMint, toast]);
 
   const { yesPrice, noPrice } = useMemo(() => {
     if (market) {
@@ -87,13 +114,17 @@ const Card: React.FC<Props> = ({ data }) => {
     >
       <Flex w="100%" gap="5px" alignItems="center">
         <HStack gap={["5px", "10px"]} flexGrow={1}>
-          <Image
-            src={`${image || "/tokens/token-1.png"}`}
-            alt="token"
-            w="50px"
-            h="50px"
-            rounded="100%"
-          />
+          {tokenLoading ? (
+            <SkeletonCircle minW="50px" h="50px" />
+          ) : (
+            <Image
+              src={`${imageUrl || "/tokens/token-1.png"}`}
+              alt="token"
+              w="50px"
+              h="50px"
+              rounded="100%"
+            />
+          )}
           <Text fontWeight="semiBold" fontSize="md">
             {data.description}
           </Text>
@@ -131,25 +162,62 @@ const Card: React.FC<Props> = ({ data }) => {
       </Flex>
       <SimpleGrid mt={[3, 5]} columns={3} w="100%">
         <VStack spacing={0}>
-          <Text fontWeight="semiBold" fontSize="17px">
-            $ {mcp}
-          </Text>
+          {tokenLoading ? (
+            <SkeletonText
+              w={14}
+              h="26px"
+              spacing={3}
+              noOfLines={1}
+              display="flex"
+              skeletonHeight={2}
+              alignItems="center"
+            />
+          ) : (
+            <Text fontWeight="semiBold" fontSize="17px">
+              $ {mcp}
+            </Text>
+          )}
+
           <Text fontSize="sm" fontWeight="medium" color="grey.300">
             Market cap
           </Text>
         </VStack>
         <VStack spacing={0}>
-          <Text fontWeight="semiBold" fontSize="17px">
-            $ {liquidity}
-          </Text>
+          {tokenLoading ? (
+            <SkeletonText
+              w={14}
+              h="26px"
+              spacing={3}
+              noOfLines={1}
+              display="flex"
+              skeletonHeight={2}
+              alignItems="center"
+            />
+          ) : (
+            <Text fontWeight="semiBold" fontSize="17px">
+              $ {liquidity}
+            </Text>
+          )}
           <Text fontSize="sm" fontWeight="medium" color="grey.300">
             Pot
           </Text>
         </VStack>
         <VStack spacing={0}>
-          <Text fontWeight="semiBold" fontSize="17px">
-            $ {volume24}
-          </Text>
+          {tokenLoading ? (
+            <SkeletonText
+              w={14}
+              h="26px"
+              spacing={3}
+              noOfLines={1}
+              display="flex"
+              skeletonHeight={2}
+              alignItems="center"
+            />
+          ) : (
+            <Text fontWeight="semiBold" fontSize="17px">
+              $ {volume24}
+            </Text>
+          )}
           <Text fontSize="sm" fontWeight="medium" color="grey.300">
             24h Volume
           </Text>
@@ -163,7 +231,17 @@ const Card: React.FC<Props> = ({ data }) => {
           fontWeight="semiBold"
           _hover={{ opacity: "0.9" }}
         >
-          Yes {yesPrice / 1e9}
+          Yes&nbsp;
+          {marketLoading ? (
+            <SkeletonText
+              w={20}
+              spacing={3}
+              noOfLines={1}
+              skeletonHeight={2.5}
+            />
+          ) : (
+            <>{yesPrice / 1e9}</>
+          )}
         </Button>
         <Button
           bg="red"
@@ -172,7 +250,17 @@ const Card: React.FC<Props> = ({ data }) => {
           fontWeight="semiBold"
           _hover={{ opacity: "0.9" }}
         >
-          No {noPrice / 1e9}
+          No &nbsp;
+          {marketLoading ? (
+            <SkeletonText
+              w={20}
+              spacing={3}
+              noOfLines={1}
+              skeletonHeight={2.5}
+            />
+          ) : (
+            <>{noPrice / 1e9}</>
+          )}
         </Button>
       </SimpleGrid>
       <HStack

@@ -3,6 +3,7 @@ import { useWallet } from '@solana/wallet-adapter-react';
 import useProgram from './useProgram';
 
 const useFetchMarkets = (reload: {}, name: string) => {
+  const [loading, setLoading] = useState<boolean>(true)
   const [market, setMarket] = useState<MarketData>();
   const [markets, setMarkets] = useState<MarketData[]>();
   const program = useProgram();
@@ -18,6 +19,8 @@ const useFetchMarkets = (reload: {}, name: string) => {
           setMarket(market);
         }
       });
+
+      setLoading(false)
     } catch (error) {
       console.log(error);
     }
@@ -27,7 +30,7 @@ const useFetchMarkets = (reload: {}, name: string) => {
     fetchMarkets(name);
   }, [program, fetchMarkets, reload, name]);
 
-  return { market, markets };
+  return { loading, market, markets };
 };
 
 export default useFetchMarkets;
