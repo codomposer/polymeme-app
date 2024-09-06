@@ -1,12 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { useProgram } from "../servicecs/solana";
 import { MarketModel } from "@/models/Market";
-import { delay } from "@/lib/utils";
 
 export async function POST(req: NextRequest) {
-  await delay(5000);
   const program = useProgram();
-
   console.log("helous post api");
 
   try {
