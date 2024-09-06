@@ -9,7 +9,7 @@ import fs from 'fs';
 
 export const PROGRAM_ID = new PublicKey(idl.metadata.address);
 
-const loadBackendWallet = (): Keypair => {
+export const loadBackendWallet = (): Keypair => {
     const keypairPath = path.resolve(__dirname, '../../keypair.json'); // Adjust the path as needed
     const keypairJson = fs.readFileSync(keypairPath, 'utf-8');
     const keypairData = JSON.parse(keypairJson);
@@ -67,6 +67,7 @@ export const listenToMarketCreation = (program: Program<Polymeme>) => {
                 target: event.target.toNumber(),
                 yesTokenMint: event.yesTokenMint.toString(),
                 noTokenMint: event.noTokenMint.toString(),
+                outcomeResolved: false,
                 curveParamA: event.curveParamA.toNumber(),
                 curveParamB: event.curveParamB.toNumber(),
             };
@@ -92,12 +93,14 @@ export const fetchMissedMarkets = async (program: Program<Polymeme>) => {
                 creator: market.account.creator.toString(),
                 name: market.account.name,
                 description: market.account.description,
+                createdAt: Math.floor(new Date().getTime() / 1000) - (24 * 60 * 60),
                 expiresAt: market.account.expiresAt.toNumber(),
                 queryTokenMint: market.account.queryTokenMint.toString(),
                 query: market.account.query,
                 target: market.account.target.toNumber(),
                 yesTokenMint: market.account.yesTokenMint.toString(),
                 noTokenMint: market.account.noTokenMint.toString(),
+                outcomeResolved: false,
                 curveParamA: market.account.curveParamA.toNumber(),
                 curveParamB: market.account.curveParamB.toNumber(),
             });
