@@ -29,6 +29,7 @@ import {
   getMarketPda,
   isValidPublicKey,
   shortenWalletAddress,
+  waitForNewMarketWasAdded,
   waitForTwoSeconds,
 } from "@/lib/utils";
 import { createPrediction, initializeVault, updateVault } from "@/lib/methods";
@@ -132,7 +133,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
 
     const marketName = `${new Date().getTime()}`;
 
-    const res = await createPrediction(
+    const tx = await createPrediction(
       wallet,
       program,
       marketName,
@@ -144,21 +145,34 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       new BN(1),
       new BN(100000)
     );
-    if (res) {
-      const [market] = getMarketPda(marketName);
+
+    toast({
+      title: "New market is creating now.",
+      description: "It will take some time.",
+      status: "info",
+      duration: 2000,
+      isClosable: true,
+      containerStyle: {
+        backgroundColor: "success",
+      },
+    });
+    const [market] = getMarketPda(marketName);
+    const res = await waitForNewMarketWasAdded(market.toString());
+
+    if (tx && res) {
       toast({
         title: "New market was created.",
         status: "success",
         duration: 2000,
         isClosable: true,
         containerStyle: {
-          backgroundColor: "success",
+          backgroundColor: "blue",
         },
       });
       setInfo({
         description,
         marketUrl: market.toString(),
-        tx: res,
+        tx: tx,
       });
       setReload({});
       setStatus("created");

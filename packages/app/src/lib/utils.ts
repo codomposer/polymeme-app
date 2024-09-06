@@ -1,8 +1,8 @@
 import moment from 'moment';
-import { clusterApiUrl, Connection, PublicKey } from '@solana/web3.js';
+import { Connection, PublicKey } from '@solana/web3.js';
 import { getAccount } from "@solana/spl-token";
 import idl from "@/idl/polymeme.json"
-import { Program } from "@coral-xyz/anchor";
+import { MarketModel } from "@/models/Market";
 
 export const shortenWalletAddress = (address: string): string => {
   if (!address?.length || address.length < 12) {
@@ -111,4 +111,30 @@ export const getPassedHoursFromTimestamp = (timestamp: number): number => {
 
 export const delay = (ms: number): Promise<void> => {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+const POLLING_INTERVAL = 5000; // 5 seconds
+const TIMEOUT = 60000; // 1 minute
+
+export async function waitForNewMarketWasAdded(
+  marketPda: string,
+  timeout: number = TIMEOUT,
+  pollingInterval: number = POLLING_INTERVAL
+) {
+  const startTime = Date.now();
+
+  while (Date.now() - startTime < timeout) {
+    try {
+      const market = await MarketModel.get(marketPda);
+
+      if (market) {
+        return market;
+      }
+    } catch (error) {
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, pollingInterval));
+  }
+
+  throw new Error("Transaction was not confirmed within the timeout period.");
 }
