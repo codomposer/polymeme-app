@@ -1,0 +1,31 @@
+env:
+  - variable: NEXT_PUBLIC_RPC_URL
+    value: https://devnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_NETWORK
+    value: devnet
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT
+    value: polymeme-development
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_FIREBASE_ADMIN_PRIVATE_KEY
+    value: "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCux7agQ97vamvY\neEbMKk8q9zcMWNqG3UhefD752uIkINkl9RaLmboerJCfeWwtrSLrMWzfFFDSv3/o\nq3oDtYRGjnxennGxTel8wclaTc5LEO7gW4/PpWLCdHuKhPr+BNH7N7sMkKGZ5psJ\nXZYpHPGOReYNru4vtJn/EiqtrLEbs/xNhTl0HGhDX+jBHUndeoPl6ck4Pu7iJQZX\nbKPx3jBxBCc06eO9/7dcLUaHk8OhWZPFzsIEJkDIqdwdMHZQ0OzdgSDISrjmmtfM\nNWIrZHdlU7d7jPDV27j79Ql1Fx/mcdPuPbfOc7DdQp/bJs+jMwSTqLY25RNc0ohr\nLT1RXhmjAgMBAAECggEACUenUFkU2Xy6tH1RB6lowgJAP6fpamcOCZ4/2xTzvtv+\nS5VOGM6/uBM3gTrO3e9Rvvpv1Q8HajkqucLTsVC48OTDK7mZQG2/lj/VHgtVhwd4\nzMbFGvmlWxJuNiDwu/4A3CgjBqbDPcr7CQNEDsjE9pCK3MfLSRMmE19L5CQa1I/3\nvs+capslSy+P1YdflPrs5vg1nSMifiq81wgIQEAdGHveBvWZf28YMt3yUIXvC9HR\nmQ6ck8gPF22VN62zdB4GRDrAyJAoEX7U3cothhVo50jRz4sUguLoEtGfC6zTzIK2\nx2Rt/WR9VDrUHfB+x3bPTtVYrZWcZAbFsvdwtwNAeQKBgQDZHtzNXZVnPHLqT7nj\n7fJMWRJuHV7VJ7KZ9IfPLLeZvwOIRtNdb/F20Z9I/7FFdS4GkTHLH239LRpN3+lS\n7flCaI8ty+Ob+8hwVvOV/MOgk4mrumBoMWqNXSqfIC7Z4fERBU9vdtQ/5WyygT61\nnhHS3CoqP6CdYOspIVqSGCFvJwKBgQDOE+ax6iwUGz3lLVhUeTfjDNhkWW252BQt\n6ukA/VTjT8Oqw1i6j9U8101h3uAlUVuJqKR+2M27PwJA0v/Ww4cUAu8tVBQUST6T\nKYA8VUHvN+BIGsQb6HB2UHX3d3hc34IplOXw56NcaeHrCd2/ulB9/IEPPq7SHuMA\nsjvAKGRPJQKBgFU9+q5eKYQIhY1ck7za9J/o8IVu3oaNOV+cU52RDtw71CUyuVUb\n2A8wKXs9d9mvMcy+QHBg/IvDo2ojmLVIXO4not72B3x8E6uXV7bxL9ThV9GmMKd3\njz/E7jDfL8W3IS/vh8pZOueDKXPDrl0bnB/O9Hb12Bcxr+HMCIUHGElNAoGBALHn\nSlQzhcQB1IhBgizCzPVtBG51KZ2zpZASaP5atOrb1F5Z8AJ24y537CzenIB64NxR\nQ1jiT5Ejjw1pWkYMXFNxSQvHtuHgbW3b+QGc1KPwh+WXfc9d9aCeS4jMkZMTvSmq\nimtTfZrtKYSf6th2vsBUuRHxGjj5Qx05wQ1dkWMlAoGBAI4X0gpElVe7h108p9Lq\nFXazkShbXP5oYplG8wyzNB1m39l5mSrOQYngWbl5TlzhX/mrmDfh20opVotXrs2T\nViBOALK/1DlSKZ2VwA/rMQn6ukjqYBWKK9dotwbnWKjGo2RupnC39mqgD9s4Bw7v\nKeIsR0xGXcsYkcKazIkXZYAt\n-----END PRIVATE KEY-----\n"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_ENV
+    value: dev
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_APP_URL
+    value: polymeme-nextjs--polymeme-development.us-central1.hosted.app
+    availability:
+      - BUILD
+      - RUNTIME
