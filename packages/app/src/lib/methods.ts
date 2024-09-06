@@ -23,8 +23,13 @@ export async function initializeVault(
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
-    await program.provider.connection.confirmTransaction(txSignature, "confirmed");
-    console.log(txSignature);
+    const bh = await program.provider.connection.getLatestBlockhash();
+    await program.provider.connection.confirmTransaction({
+      signature: txSignature,
+      blockhash: bh.blockhash,
+      lastValidBlockHeight: bh.lastValidBlockHeight,
+    }, "confirmed");
+    console.log("txSignature", txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -49,8 +54,13 @@ export async function updateVault(
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
-    await program.provider.connection.confirmTransaction(txSignature, "confirmed");
-    console.log(txSignature);
+    const bh = await program.provider.connection.getLatestBlockhash();
+    await program.provider.connection.confirmTransaction({
+      signature: txSignature,
+      blockhash: bh.blockhash,
+      lastValidBlockHeight: bh.lastValidBlockHeight,
+    }, "confirmed");
+    console.log("txSignature", txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -100,7 +110,12 @@ export async function createPrediction(
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: false, signers: [yesTokenKp, noTokenKp] });
-    await program.provider.connection.confirmTransaction(txSignature, "confirmed");
+    const bh = await program.provider.connection.getLatestBlockhash();
+    await program.provider.connection.confirmTransaction({
+      signature: txSignature,
+      blockhash: bh.blockhash,
+      lastValidBlockHeight: bh.lastValidBlockHeight,
+    }, "confirmed");
     console.log("txSignature", txSignature);
     return txSignature;
   } catch (error) {
@@ -133,8 +148,13 @@ export async function buy(
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
-    await program.provider.connection.confirmTransaction(txSignature, "confirmed");
-    console.log(txSignature);
+    const bh = await program.provider.connection.getLatestBlockhash();
+    await program.provider.connection.confirmTransaction({
+      signature: txSignature,
+      blockhash: bh.blockhash,
+      lastValidBlockHeight: bh.lastValidBlockHeight,
+    }, "confirmed");
+    console.log("txSignature", txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -166,8 +186,13 @@ export async function sell(
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
-    await program.provider.connection.confirmTransaction(txSignature, "confirmed");
-    console.log(txSignature);
+    const bh = await program.provider.connection.getLatestBlockhash();
+    await program.provider.connection.confirmTransaction({
+      signature: txSignature,
+      blockhash: bh.blockhash,
+      lastValidBlockHeight: bh.lastValidBlockHeight,
+    }, "confirmed");
+    console.log("txSignature", txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -198,8 +223,13 @@ export async function withdraw(
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
-    await program.provider.connection.confirmTransaction(txSignature, "confirmed");
-    console.log(txSignature);
+    const bh = await program.provider.connection.getLatestBlockhash();
+    await program.provider.connection.confirmTransaction({
+      signature: txSignature,
+      blockhash: bh.blockhash,
+      lastValidBlockHeight: bh.lastValidBlockHeight,
+    }, "confirmed");
+    console.log("txSignature", txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);
@@ -222,8 +252,13 @@ export async function resolveOutcome(
     );
 
     const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
-    await program.provider.connection.confirmTransaction(txSignature, "confirmed");
-    console.log(txSignature);
+    const bh = await program.provider.connection.getLatestBlockhash();
+    await program.provider.connection.confirmTransaction({
+      signature: txSignature,
+      blockhash: bh.blockhash,
+      lastValidBlockHeight: bh.lastValidBlockHeight,
+    }, "confirmed");
+    console.log("txSignature", txSignature);
     return txSignature;
   } catch (error) {
     console.log(error);

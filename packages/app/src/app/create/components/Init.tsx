@@ -204,6 +204,9 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
         title: `Failed`,
         status: "error",
         isClosable: true,
+        containerStyle: {
+          backgroundColor: "error",
+        },
       });
     } finally {
       setIsValidating(false);
