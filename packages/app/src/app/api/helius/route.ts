@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Program } from "@coral-xyz/anchor";
-import { Polymeme } from '@/idl/polymeme';
+import { Polymeme } from "@/idl/polymeme";
 import { MarketModel } from "@/models/Market";
 import { useProgram } from "../servicecs/solana";
+import { PublicKey } from "@solana/web3.js";
 
 export async function POST(req: NextRequest) {
   const program = useProgram();
@@ -12,23 +13,21 @@ export async function POST(req: NextRequest) {
     const reqBody = await req.json();
     const [{ signature }] = reqBody;
     console.log("signature", signature);
-    await waitForTransactionConfirmation(program, signature);
-    const txdetails = await program.provider.connection.getParsedTransaction(
-      signature
-    );
-    console.log("tx", txdetails);
+    const txdetails = await waitForTransactionConfirmation(program, signature);
+    // const txdetails = await program.provider.connection.getTransaction(
+    //   signature
+    // );
+    console.log("tx", txdetails.transaction.message.instructions[0].accounts);
+    let index = txdetails.transaction.message.instructions[0].accounts[3];
     if (
       txdetails?.meta?.logMessages?.some((log: any) =>
         log.includes("CreatePrediction")
       )
     ) {
-      // const marketPda = txdetails.transaction.message.accountKeys[3];
-      const ix: any = txdetails.transaction.message.instructions[0];
-      console.log("create prediction 1", ix.accounts[3].toString());
-      // console.log(ix.accounts[3].toString());
-      const marketPda = ix.accounts[3];
-      const market = await program.account.market.fetch(marketPda);
-      // console.log("create prediction 2");
+      const marketPda = txdetails.transaction.message.accountKeys[index];
+      console.log("marketPda", marketPda);
+      const market = await waitForFetchingMarketPda(program, marketPda);
+      // const market = await program.account.market.fetch(marketPda);
       const pda = marketPda.toString();
       console.log("market", market);
       await MarketModel.create(pda, {
@@ -59,25 +58,60 @@ export async function POST(req: NextRequest) {
   }
 }
 
-
 const POLLING_INTERVAL = 5000; // 5 seconds
 const TIMEOUT = 60000; // 1 minute
 
-async function waitForTransactionConfirmation(program: Program<Polymeme>, signature: string, timeout: number = TIMEOUT, pollingInterval: number = POLLING_INTERVAL) {
+async function waitForTransactionConfirmation(
+  program: Program<Polymeme>,
+  signature: string,
+  timeout: number = TIMEOUT,
+  pollingInterval: number = POLLING_INTERVAL
+) {
   const startTime = Date.now();
 
   while (Date.now() - startTime < timeout) {
-    const transaction = await program.provider.connection.getTransaction(signature, {
-      commitment: "confirmed",
-    });
+    try {
+      const transaction = await program.provider.connection.getTransaction(
+        signature,
+        {
+          commitment: "confirmed",
+        }
+      );
 
-    if (transaction) {
-      console.log("Transaction confirmed:", transaction);
-      return transaction;
+      if (transaction) {
+        return transaction;
+      }
+    } catch (error) {
     }
 
     await new Promise((resolve) => setTimeout(resolve, pollingInterval));
   }
 
   throw new Error("Transaction was not confirmed within the timeout period.");
+}
+
+async function waitForFetchingMarketPda(
+  program: Program<Polymeme>,
+  marketPda: PublicKey,
+  timeout: number = TIMEOUT,
+  pollingInterval: number = POLLING_INTERVAL
+) {
+  const startTime = Date.now();
+
+  while (Date.now() - startTime < timeout) {
+    try {
+      const market = await program.account.market.fetch(marketPda);
+
+      if (market) {
+        return market;
+      }
+    } catch (error) {
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, pollingInterval));
+  }
+
+  throw new Error(
+    "Fetching marketPda is not complemented within the timeout period."
+  );
 }
