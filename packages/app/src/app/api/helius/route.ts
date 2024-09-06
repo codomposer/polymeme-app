@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
     const [{ signature }] = reqBody;
     console.log("signature", signature);
     await waitForTransactionConfirmation(program, signature);
-    const txdetails = await program.provider.connection.getParsedTransaction(
+    const txdetails = await program.provider.connection.getTransaction(
       signature
     );
     console.log("tx", txdetails);
