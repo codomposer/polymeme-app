@@ -1,3 +1,4 @@
+import { BN } from "@coral-xyz/anchor";
 import { useParams } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
@@ -37,8 +38,11 @@ import { delay, getMarketPda, shortenWalletAddress } from "@/lib/utils";
 import useFetchMarkets from "@/hooks/useFetchMarkets";
 import useFetchVault from "@/hooks/useFetchVault";
 import useProgram from "@/hooks/useProgram";
+import useBalance from "@/hooks/useBalance";
 import { buy, sell, withdraw } from "@/lib/methods";
-import { BN } from "@coral-xyz/anchor";
+import useSolPrice from "@/hooks/useSolPrice";
+import Link from "next/link";
+import { ENVIRONMENT } from "@/config";
 
 interface Props {
   data: IMarket | undefined;
@@ -58,10 +62,14 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
   const { vault } = useFetchVault(reload);
   const [marketPda] = getMarketPda(data?.name || "");
   const { market, markets } = useFetchMarkets(reload, data?.name || "");
+  // Trade state variable
   const [yesOrNo, setYesOrNo] = useState(true);
   const [amount, setAmount] = useState<string>("0");
   const [yesAmount, setYesAmount] = useState<string>("0");
   const [noAmount, setNoAmount] = useState<string>("0");
+  // Claim state variable
+  const { solPrice } = useSolPrice();
+  const { yesBalance, noBalance } = useBalance({ market });
 
   const isResolved = useMemo(() => {
     if (market) {
@@ -664,18 +672,33 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
               <Text fontSize="md" color="grey.300">
                 Winner
               </Text>
-              <VStack mt={[3, 5]}>
-                <Image
-                  src="/assets/thumbup.png"
-                  alt="yes token"
-                  w={12}
-                  h={12}
-                  rounded="full"
-                />
-                <Text mt="6px" fontWeight="500" fontSize="2xl">
-                  Yes
-                </Text>
-              </VStack>
+              {isResolved === 1 ? (
+                <VStack mt={[3, 5]}>
+                  <Image
+                    src="/assets/thumbup.png"
+                    alt="yes token"
+                    w={12}
+                    h={12}
+                    rounded="full"
+                  />
+                  <Text mt="6px" fontWeight="500" fontSize="2xl">
+                    Yes
+                  </Text>
+                </VStack>
+              ) : (
+                <VStack mt={[3, 5]}>
+                  <Image
+                    src="/assets/thumbdown.png"
+                    alt="yes token"
+                    w={12}
+                    h={12}
+                    rounded="full"
+                  />
+                  <Text mt="6px" fontWeight="500" fontSize="2xl">
+                    No
+                  </Text>
+                </VStack>
+              )}
               <VStack w="100%" mt={[3, 5]} gap={[2, 3]}>
                 <HStack w="100%" justifyContent="space-between">
                   <Text color="grey.300">Pot Address</Text>
@@ -691,7 +714,7 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                 </HStack>
                 <HStack w="100%" justifyContent="space-between">
                   <Text color="grey.300">Winning Token Price</Text>
-                  <Text>$0.00238</Text>
+                  <Text>${yesPrice / 1e9}</Text>
                 </HStack>
               </VStack>
             </VStack>
@@ -728,52 +751,99 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
               >
                 <HStack gap="5px">
                   <Text color="green">Yes</Text>
-                  <Text>196.5k</Text>
+                  <Text>{yesBalance}</Text>
                 </HStack>
                 <HStack gap="15px" color="grey.300">
-                  <Text color="grey.300">$625.25</Text>
+                  <Text color="grey.300">
+                    $ {(yesBalance * yesPrice) / 1e9}
+                  </Text>
                   <SquareArrowOutUpRight size={18} />
-                  <Button
-                    w="66px"
-                    h="35px"
-                    bg="blue"
-                    color="white"
-                    rounded="6px"
-                    fontSize="15px"
-                    fontWeight="semiBold"
-                    _hover={{
-                      opacity: 0.9,
-                    }}
-                    onClick={onOpen}
-                  >
-                    Claim
-                  </Button>
+                  {isResolved === 1 ? (
+                    <Button
+                      w="66px"
+                      h="35px"
+                      bg="blue"
+                      color="white"
+                      rounded="6px"
+                      fontSize="15px"
+                      fontWeight="semiBold"
+                      cursor={`${!yesBalance && "not-allowed"}`}
+                      _hover={{
+                        opacity: 0.9,
+                      }}
+                      onClick={() => {
+                        yesBalance && onOpen();
+                      }}
+                    >
+                      Claim
+                    </Button>
+                  ) : (
+                    <Button
+                      w="66px"
+                      h="35px"
+                      bg="grey.900"
+                      rounded="6px"
+                      fontSize="15px"
+                      color="grey.400"
+                      border="1px solid"
+                      cursor="not-allowed"
+                      fontWeight="semiBold"
+                      borderColor="grey.500"
+                      _hover={{
+                        opacity: 1,
+                      }}
+                    >
+                      Claim
+                    </Button>
+                  )}
                 </HStack>
               </HStack>
               <HStack w="100%" mt="6px" justifyContent="space-between">
                 <HStack gap="5px">
                   <Text color="red">No</Text>
-                  <Text>8,500</Text>
+                  <Text>{noBalance}</Text>
                 </HStack>
                 <HStack gap="15px" color="grey.300">
-                  <Text color="grey.300">$0.00</Text>
+                  <Text color="grey.300">$ {(noBalance * noPrice) / 1e9}</Text>
                   <SquareArrowOutUpRight size={18} />
-                  <Button
-                    w="66px"
-                    h="35px"
-                    bg="grey.900"
-                    rounded="6px"
-                    fontSize="15px"
-                    color="grey.400"
-                    border="1px solid"
-                    fontWeight="semiBold"
-                    borderColor="grey.500"
-                    _hover={{
-                      opacity: 0.9,
-                    }}
-                  >
-                    Claim
-                  </Button>
+                  {isResolved === 2 ? (
+                    <Button
+                      w="66px"
+                      h="35px"
+                      bg="blue"
+                      color="white"
+                      rounded="6px"
+                      fontSize="15px"
+                      fontWeight="semiBold"
+                      cursor={`${!noBalance && "not-allowed"}`}
+                      _hover={{
+                        opacity: 0.9,
+                      }}
+                      onClick={() => {
+                        noBalance && onOpen();
+                      }}
+                    >
+                      Claim
+                    </Button>
+                  ) : (
+                    <Button
+                      w="66px"
+                      h="35px"
+                      bg="grey.900"
+                      rounded="6px"
+                      fontSize="15px"
+                      color="grey.400"
+                      border="1px solid"
+                      cursor="not-allowed"
+                      fontWeight="semiBold"
+                      borderColor="grey.500"
+                      _hover={{
+                        opacity: 1,
+                      }}
+                    >
+                      Claim
+                    </Button>
+                  )}
                 </HStack>
               </HStack>
             </VStack>
@@ -837,8 +907,17 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                 <Text color="grey.300">Token Address</Text>
                 <HStack gap="5px">
                   <Copy size={16} cursor="pointer" />
-                  <Text>{shortenWalletAddress(info?.address || "")}</Text>
-                  <SquareArrowOutUpRight size={16} cursor="pointer" />
+                  <Text>
+                    {shortenWalletAddress(
+                      market?.queryTokenMint.toString() || ""
+                    )}
+                  </Text>
+                  <Link
+                    href={`https://explorer.solana.com/address/${market?.queryTokenMint.toString()}`}
+                    target="_blank"
+                  >
+                    <SquareArrowOutUpRight size={16} cursor="pointer" />
+                  </Link>
                 </HStack>
               </HStack>
               <HStack w="100%" justifyContent="space-between">
@@ -847,11 +926,20 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
               </HStack>
               <HStack w="100%" justifyContent="space-between">
                 <Text color="grey.300">Winning Token Price</Text>
-                <Text>$0.00238 (0.311 SOL)</Text>
+                <Text>
+                  $ {isResolved === 1 ? yesPrice / 1e9 : noPrice / 1e9} (
+                  {isResolved === 1 ? yesPrice / 1e9 : noPrice / 1e9} SOL)
+                </Text>
               </HStack>
               <HStack w="100%" justifyContent="space-between">
                 <Text color="grey.300">Balance Value</Text>
-                <Text>$625.25 (4.312 SOL)</Text>
+                <Text>
+                  $625.25 (
+                  {isResolved === 1
+                    ? (yesBalance * yesPrice) / 1e9
+                    : (noBalance * noPrice) / 1e9}
+                  &nbsp;SOL)
+                </Text>
               </HStack>
             </VStack>
           </ModalBody>

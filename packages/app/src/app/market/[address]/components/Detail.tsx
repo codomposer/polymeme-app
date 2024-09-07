@@ -7,11 +7,15 @@ import {
   Button,
   SimpleGrid,
   useToast,
+  SkeletonCircle,
+  SkeletonText,
+  Skeleton,
 } from "@chakra-ui/react";
 import { Clock5, Copy, Globe, SquareArrowOutUpRight } from "lucide-react";
 import { getMarketAPI } from "@/apis/market";
 import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener";
 import {
+  delay,
   formatLocalTimeFromTimestamp,
   getPassedHoursFromTimestamp,
   shortenWalletAddress,
@@ -30,6 +34,7 @@ interface Props {
 
 const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
   const toast = useToast();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [image, setImage] = useState<string>("");
   const [mcp, setMcp] = useState<string>("");
   const [volume24, setVolume24] = useState<number>(0);
@@ -91,6 +96,9 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
       setTelegramLink(pairs[0].info.socials[1].url || "");
     } catch (err) {
       console.log("Error occured while fetching token information.");
+    } finally {
+      await delay(500);
+      setIsLoading(false);
     }
   }, [data?.queryTokenMint]);
 
@@ -105,25 +113,50 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
       </Text>
       <HStack w="100%" justifyContent="space-between">
         <HStack w="100%" gap="20px">
-          <Image
-            src={`${image || "/tokens/token-1.png"}`}
-            w="70px"
-            h="70px"
-            rounded="full"
-            alt="token"
-          />
+          {isLoading ? (
+            <SkeletonCircle size="70" />
+          ) : (
+            <Image
+              src={`${image || "/tokens/token-1.png"}`}
+              w="70px"
+              h="70px"
+              rounded="full"
+              alt="token"
+            />
+          )}
           <VStack gap={3} alignItems="flex-start" display={["none", "flex"]}>
             <HStack gap={[0, 6]}>
-              <Text>$ {liquidity.toLocaleString()} Pot</Text>
+              {isLoading ? (
+                <HStack alignItems="center">
+                  <Text>$&nbsp;</Text>
+                  <SkeletonText width={14} noOfLines={1} skeletonHeight="2" />
+                </HStack>
+              ) : (
+                <Text>$ {liquidity.toLocaleString()} Pot</Text>
+              )}
               <HStack gap="5px" color="grey.300">
                 <Clock5 size={16} />
-                <Text>
-                  {formatLocalTimeFromTimestamp(data?.createdAt || 0)}
-                </Text>
+                {isLoading ? (
+                  <SkeletonText
+                    width="130px"
+                    noOfLines={1}
+                    skeletonHeight="2"
+                  />
+                ) : (
+                  <Text>
+                    {formatLocalTimeFromTimestamp(data?.createdAt || 0)}
+                  </Text>
+                )}
               </HStack>
               <HStack gap="5px" color="grey.300">
                 <Copy size={16} />
-                <Text>{shortenWalletAddress(data?.pda as string)}</Text>
+                {isLoading ? (
+                  <SkeletonText width="75px" noOfLines={1} skeletonHeight="2" />
+                ) : (
+                  <Text>
+                    {shortenWalletAddress(data?.queryTokenMint as string)}
+                  </Text>
+                )}
                 <SquareArrowOutUpRight size={16} />
               </HStack>
               <HStack gap={3} color="grey.300">
@@ -156,23 +189,54 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
                 </Link>
               </HStack>
             </HStack>
-            <Text fontWeight="semiBold" fontSize="2xl">
-              {data?.description}
-            </Text>
+            {isLoading ? (
+              <Skeleton>
+                <Text w="350px" fontWeight="semiBold" fontSize="2xl">
+                  Test description
+                </Text>
+              </Skeleton>
+            ) : (
+              <Text fontWeight="semiBold" fontSize="2xl">
+                {data?.description}
+              </Text>
+            )}
           </VStack>
 
           <VStack w="100%" gap={2} display={["flex", "none"]}>
             <HStack w="100%" justifyContent="space-between">
-              <Text>{info?.pot} Pot</Text>
+              {isLoading ? (
+                <HStack alignItems="center">
+                  <Text>$&nbsp;</Text>
+                  <SkeletonText width={14} noOfLines={1} skeletonHeight="2" />
+                </HStack>
+              ) : (
+                <Text>$ {liquidity.toLocaleString()} Pot</Text>
+              )}
               <HStack gap="5px" color="grey.300">
                 <Clock5 size={16} />
-                <Text>14 Aug, 23:59</Text>
+                {isLoading ? (
+                  <SkeletonText
+                    width="130px"
+                    noOfLines={1}
+                    skeletonHeight="2"
+                  />
+                ) : (
+                  <Text>
+                    {formatLocalTimeFromTimestamp(data?.createdAt || 0)}
+                  </Text>
+                )}
               </HStack>
             </HStack>
             <HStack w="100%" justifyContent="space-between">
               <HStack gap="5px" color="grey.300">
                 <Copy size={16} />
-                <Text>{shortenWalletAddress(data?.queryTokenMint || "")}</Text>
+                {isLoading ? (
+                  <SkeletonText width="75px" noOfLines={1} skeletonHeight="2" />
+                ) : (
+                  <Text>
+                    {shortenWalletAddress(data?.queryTokenMint as string)}
+                  </Text>
+                )}
                 <SquareArrowOutUpRight size={16} />
               </HStack>
               <HStack gap={3} color="grey.300">

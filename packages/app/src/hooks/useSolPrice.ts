@@ -18,13 +18,7 @@ export default function useSolPrice() {
   }
 
   useEffect(() => {
-    let intervalId = setInterval(() => {
-      getSolPrice()
-    }, 5000)
-
     getSolPrice()
-
-    return () => clearInterval(intervalId)
   }, [])
 
   return { loading, solPrice }
