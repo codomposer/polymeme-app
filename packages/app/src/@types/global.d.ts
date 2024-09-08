@@ -118,4 +118,23 @@ declare global {
     targetUSD: number
     targetSol: number
   }
+
+  interface ToastOptions {
+    title?: string
+    description?: string
+    duration?: number
+    position?: ToastPositionWithLogical
+    variant?: ToastVariant
+    isClosable?: boolean
+    icon?: ReactNode
+    backgroundColor?: string
+    fontWeight?: string
+    fontSize?: string
+    lineHeight?: string
+    color?: string
+    border?: string
+    borderColor?: string
+    borderRadius?: string
+    containerStyle?: StyleProps
+  }
 }

@@ -11,6 +11,7 @@ import {
   useToast,
   SkeletonCircle,
 } from "@chakra-ui/react";
+import numeral from "numeral";
 import { Clock5 } from "lucide-react";
 import { PieChart, Pie, Cell } from "recharts";
 import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener";
@@ -174,7 +175,7 @@ const Card: React.FC<Props> = ({ data }) => {
             />
           ) : (
             <Text fontWeight="semiBold" fontSize="17px">
-              $ {mcp}
+              {numeral(mcp).format("($ 0.00 a)")}
             </Text>
           )}
 
@@ -195,7 +196,7 @@ const Card: React.FC<Props> = ({ data }) => {
             />
           ) : (
             <Text fontWeight="semiBold" fontSize="17px">
-              $ {liquidity}
+              {numeral(liquidity).format("($ 0.00 a)")}
             </Text>
           )}
           <Text fontSize="sm" fontWeight="medium" color="grey.300">
@@ -215,7 +216,7 @@ const Card: React.FC<Props> = ({ data }) => {
             />
           ) : (
             <Text fontWeight="semiBold" fontSize="17px">
-              $ {volume24}
+              {numeral(volume24).format("$ 0.00 a")}
             </Text>
           )}
           <Text fontSize="sm" fontWeight="medium" color="grey.300">
