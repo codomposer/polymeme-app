@@ -126,7 +126,11 @@ const Card: React.FC<Props> = ({ data }) => {
               rounded="100%"
             />
           )}
-          <Text fontWeight="semiBold" fontSize="md">
+          <Text
+            fontWeight="semiBold"
+            fontSize="md"
+            className="ellipsis-two-lines"
+          >
             {data.description}
           </Text>
         </HStack>

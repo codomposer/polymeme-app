@@ -71,18 +71,6 @@ declare global {
     noTokenMint: string
     curveParamA: number
     curveParamB: number
-    address: string
-    title: string
-    id: number
-    chance: number
-    marketCap: string
-    pot: string
-    volume: string
-    yes: number
-    no: number
-    created: string
-    closed: string
-    status: string
   }
 
   interface IActivity {

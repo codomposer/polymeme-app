@@ -94,6 +94,8 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
     return 0;
   }, [market]);
 
+  console.log("isResolved", isResolved);
+
   const { yesPrice, noPrice } = useMemo(() => {
     if (market) {
       const yesPrice =
@@ -731,7 +733,11 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                       <Text color="grey.300">Pot Address</Text>
                       <HStack gap="5px">
                         <Copy size={16} />
-                        <Text>{shortenWalletAddress(info?.address || "")}</Text>
+                        <Text>
+                          {shortenWalletAddress(
+                            info?.queryTokenMint.toString() || ""
+                          )}
+                        </Text>
                         <SquareArrowOutUpRight size={16} />
                       </HStack>
                     </HStack>
@@ -891,7 +897,7 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
               <Text>Creator: 0Fds..34Og</Text>
               <SquareArrowOutUpRight size={16} />
             </HStack>
-            {info?.status === "closed" && (
+            {!!isResolved && (
               <HStack
                 gap="5px"
                 cursor="pointer"
@@ -928,7 +934,11 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                     <Text color="grey.300">Pot Address</Text>
                     <HStack gap="5px">
                       <Copy size={16} cursor="pointer" />
-                      <Text>{shortenWalletAddress(info?.address || "")}</Text>
+                      <Text>
+                        {shortenWalletAddress(
+                          info?.queryTokenMint.toString() || ""
+                        )}
+                      </Text>
                       <SquareArrowOutUpRight size={16} cursor="pointer" />
                     </HStack>
                   </HStack>

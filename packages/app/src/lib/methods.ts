@@ -80,7 +80,6 @@ export async function createPrediction(
   curveParamA: BN,
   curveParamB: BN,
 ) {
-  console.log("query", query)
   if (!wallet.publicKey) return;
   try {
     const transaction = new Transaction();

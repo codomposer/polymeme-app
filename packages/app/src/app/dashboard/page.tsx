@@ -35,7 +35,7 @@ const Dashboard = () => {
 
   return (
     <VStack spacing={0}>
-      <MarqueeSection />
+      <MarqueeSection loading={loading} data={allMarkets} />
       <Container>
         <VStack pt={[3, 5]} gap={0}>
           <HStack

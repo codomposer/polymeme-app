@@ -1,159 +1,120 @@
-import React from "react";
+import numeral from "numeral";
+import React, { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
+import SyncLoader from "react-spinners/SyncLoader";
 import { Box, Flex, HStack, Image, Text } from "@chakra-ui/react";
+import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener";
+import Link from "next/link";
 
-const MarqueeSection = () => {
+interface AdItemProps {
+  index: number;
+  data: IMarket;
+}
+
+const AdItem: React.FC<AdItemProps> = ({ data, index }) => {
+  const [tokenInfo, setTokenInfo] = useState<any>({});
+
+  const getMarket = async () => {
+    const { pairs } = await fetchTokenDataByMintAddressAPI(
+      data?.queryTokenMint || ""
+    );
+
+    if (!pairs) return;
+    setTokenInfo(pairs[0]);
+  };
+
+  useEffect(() => {
+    getMarket();
+  }, []);
+
+  return (
+    <HStack
+      px="4px"
+      py="2px"
+      rounded="6px"
+      spacing="10px"
+      cursor="pointer"
+      border="1px solid"
+      borderColor="transparent"
+      _hover={{
+        borderColor: "grey.300",
+      }}
+    >
+      <Text fontSize="sm" fontWeight="semiBold">
+        # {index}
+      </Text>
+      <Image
+        src={`${tokenInfo.info?.imageUrl || "/tokens/token-1.png"}`}
+        alt="token logo"
+        w={6}
+        h={6}
+        rounded="100%"
+      />
+      <HStack spacing="5px">
+        <Flex fontSize="sm" fontWeight="semiBold">
+          {tokenInfo.baseToken?.symbol} &nbsp;
+          <Text color="green">
+            {numeral(tokenInfo?.fdv || "0").format("($0.00 a)")}
+          </Text>
+        </Flex>
+        <Text fontSize="sm" fontWeight="normal" color="grey.300">
+          {numeral(tokenInfo.liquidity?.usd || "0").format("($0.00 a)")}
+        </Text>
+        {tokenInfo.priceChange?.h24 > 0 ? (
+          <Text fontSize="sm" fontWeight="normal" color="green">
+            $+{tokenInfo.priceChange?.h24}
+          </Text>
+        ) : (
+          <Text fontSize="sm" fontWeight="normal" color="red">
+            ${tokenInfo.priceChange?.h24}
+          </Text>
+        )}
+      </HStack>
+    </HStack>
+  );
+};
+
+interface MarqueeProps {
+  loading: boolean;
+  data: IMarket[];
+}
+
+const MarqueeSection: React.FC<MarqueeProps> = ({ loading, data }) => {
   return (
     <Box borderBottom="1px solid" borderBottomColor="grey.500" w="100%">
       <HStack
+        h="54px"
+        mx="auto"
+        spacing={0}
         alignItems="center"
         position="relative"
-        h="54px"
-        spacing={0}
-        mx="auto"
       >
-        <Marquee>
-          <HStack spacing="5" w="max-content" px={"30px"}>
-            <HStack spacing="10px">
-              <Text fontSize="sm" fontWeight="semiBold">
-                #1
-              </Text>
-              <Image
-                src="/tokens/token-1.png"
-                alt="token logo"
-                w={6}
-                h={6}
-              ></Image>
-              <HStack spacing="5px">
-                <Flex fontSize="sm" fontWeight="semiBold">
-                  KEN &nbsp;
-                  <Text color="green">$10m</Text>
-                </Flex>
-                <Text fontSize="sm" fontWeight="normal" color="grey.300">
-                  $23.2k
-                </Text>
-                <Text fontSize="sm" fontWeight="normal" color="green">
-                  +122.5%
-                </Text>
-              </HStack>
-            </HStack>
-            <HStack spacing="10px">
-              <Text fontSize="sm" fontWeight="semiBold">
-                #2
-              </Text>
-              <Image
-                src="/tokens/token-2.png"
-                alt="token logo"
-                w={6}
-                h={6}
-              ></Image>
-              <HStack spacing="5px">
-                <Flex fontSize="sm" fontWeight="semiBold">
-                  Neiro &nbsp;
-                  <Text color="green">$20m</Text>
-                </Flex>
-                <Text fontSize="sm" fontWeight="normal" color="grey.300">
-                  $21.2k
-                </Text>
-                <Text fontSize="sm" fontWeight="normal" color="green">
-                  +21.32%
-                </Text>
-              </HStack>
-            </HStack>
-            <HStack spacing="10px">
-              <Text fontSize="sm" fontWeight="semiBold">
-                #3
-              </Text>
-              <Image
-                src="/tokens/token-3.png"
-                alt="token logo"
-                w={6}
-                h={6}
-              ></Image>
-              <HStack spacing="5px">
-                <Flex fontSize="sm" fontWeight="semiBold">
-                  Matt &nbsp;
-                  <Text color="green">$1m</Text>
-                </Flex>
-                <Text fontSize="sm" fontWeight="normal" color="grey.300">
-                  $19.2k
-                </Text>
-                <Text fontSize="sm" fontWeight="normal" color="red">
-                  -12.4%
-                </Text>
-              </HStack>
-            </HStack>
-            <HStack spacing="10px">
-              <Text fontSize="sm" fontWeight="semiBold">
-                #4
-              </Text>
-              <Image
-                src="/tokens/token-4.png"
-                alt="token logo"
-                w={6}
-                h={6}
-              ></Image>
-              <HStack spacing="5px">
-                <Flex fontSize="sm" fontWeight="semiBold">
-                  GROK2 &nbsp;
-                  <Text color="green">$42m</Text>
-                </Flex>
-                <Text fontSize="sm" fontWeight="normal" color="grey.300">
-                  $18.2k
-                </Text>
-                <Text fontSize="sm" fontWeight="normal" color="green">
-                  +45.22%
-                </Text>
-              </HStack>
-            </HStack>
-            <HStack spacing="10px">
-              <Text fontSize="sm" fontWeight="semiBold">
-                #5
-              </Text>
-              <Image
-                src="/tokens/token-5.png"
-                alt="token logo"
-                w={6}
-                h={6}
-              ></Image>
-              <HStack spacing="5px">
-                <Flex fontSize="sm" fontWeight="semiBold">
-                  PONKEI &nbsp;
-                  <Text color="green">$800k</Text>
-                </Flex>
-                <Text fontSize="sm" fontWeight="normal" color="grey.300">
-                  $17.2k
-                </Text>
-                <Text fontSize="sm" fontWeight="normal" color="green">
-                  +10.5%
-                </Text>
-              </HStack>
-            </HStack>
-            <HStack spacing="10px">
-              <Text fontSize="sm" fontWeight="semiBold">
-                #6
-              </Text>
-              <Image
-                src="/tokens/token-6.png"
-                alt="token logo"
-                w={6}
-                h={6}
-              ></Image>
-              <HStack spacing="5px">
-                <Flex fontSize="sm" fontWeight="semiBold">
-                  Neiro &nbsp;
-                  <Text color="green">$20m</Text>
-                </Flex>
-                <Text fontSize="sm" fontWeight="normal" color="grey.300">
-                  $155.2k
-                </Text>
-                <Text fontSize="sm" fontWeight="normal" color="green">
-                  +21.32%
-                </Text>
-              </HStack>
-            </HStack>
+        {loading ? (
+          <HStack w="100%" mx="auto" spacing="5" maxWidth="1440px" px={"30px"}>
+            <SyncLoader
+              size={8}
+              margin={5}
+              loading={true}
+              color="#ffffff"
+              aria-label="Loading Spinner"
+              data-testid="loader"
+            />
           </HStack>
-        </Marquee>
+        ) : (
+          <Marquee>
+            <HStack spacing="5" w="max-content" px={"30px"}>
+              {!data.length ? (
+                <Text>No markets</Text>
+              ) : (
+                data.map((item: IMarket, index: number) => (
+                  <Link href={`/market/${item.pda}`} key={`ad-${item.pda}`}>
+                    <AdItem data={item} index={index + 1} />
+                  </Link>
+                ))
+              )}
+            </HStack>
+          </Marquee>
+        )}
       </HStack>
     </Box>
   );

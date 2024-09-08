@@ -1,3 +1,5 @@
+import Link from "next/link";
+import numeral from "numeral";
 import React, { useEffect, useState } from "react";
 import {
   Box,
@@ -25,6 +27,7 @@ import { BN } from "@coral-xyz/anchor";
 import { useWallet } from "@solana/wallet-adapter-react";
 import useProgram from "@/hooks/useProgram";
 import useFetchVault from "@/hooks/useFetchVault";
+import useCustomToast from "@/hooks/useCustomToast";
 import {
   getMarketPda,
   isValidPublicKey,
@@ -34,7 +37,7 @@ import {
 } from "@/lib/utils";
 import { createPrediction, initializeVault, updateVault } from "@/lib/methods";
 import { fetchTokenDataByAccountAddressAPI } from "@/apis/dexscreener";
-import Link from "next/link";
+import useSolPrice from "@/hooks/useSolPrice";
 
 interface Props {
   setStatus: (status: string) => void;
@@ -43,7 +46,7 @@ interface Props {
 
 const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
   const [tabIndex, setTabIndex] = useState(0);
-  const toast = useToast();
+  const { showToast } = useCustomToast();
   const [isValidated, setIsValidated] = useState<boolean>(false);
   const [isValidating, setIsValidating] = useState<boolean>(false);
   const [tokenUrl, setTokenUrl] = useState<string>("");
@@ -51,7 +54,8 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
   const [tokenName, setTokenName] = useState<string>("");
   const [mintAccount, setMintAccount] = useState<string>("");
   const [mcp, setMcp] = useState<number>(0);
-  const [exchangeRate, setExchangeRate] = useState<number>(132);
+  const { solPrice } = useSolPrice();
+  // web3 part
   const wallet = useWallet();
   const program = useProgram();
   const [reload, setReload] = useState({});
@@ -79,57 +83,45 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
 
   useEffect(() => {
     if (usdValue !== undefined) {
-      setValue("targetSol", usdValue / exchangeRate);
+      setValue("targetSol", usdValue / solPrice);
     }
-  }, [usdValue, exchangeRate, setValue]);
+  }, [usdValue, solPrice, setValue]);
 
   useEffect(() => {
     if (solValue !== undefined) {
-      setValue("targetUSD", solValue * exchangeRate);
+      setValue("targetUSD", solValue * solPrice);
     }
-  }, [solValue, exchangeRate, setValue]);
+  }, [solValue, solPrice, setValue]);
 
   const onSubmit: SubmitHandler<ICreateMarketInput> = async (data) => {
     if (!program || !vault) {
-      toast({
-        title: `Connect your wallet accont.`,
-        status: "warning",
-        isClosable: true,
-        containerStyle: {
-          backgroundColor: "error",
-        },
+      showToast("info", {
+        title: "Connect your wallet accont",
+        description: "",
       });
       return;
     }
 
     if (!isValidated) {
-      toast({
-        title: `Please validate the token to create the market.`,
-        status: "error",
-        isClosable: true,
-        containerStyle: {
-          backgroundColor: "error",
-        },
+      showToast("error", {
+        title: "Please validate the token to create the market.",
+        description: "",
       });
       return;
     }
 
     if (!solValue) {
-      toast({
-        title: `Please input the tarnget sol or usd amount.`,
-        status: "warning",
-        isClosable: true,
-        containerStyle: {
-          backgroundColor: "warning",
-        },
+      showToast("error", {
+        title: "Please input the tarnget sol or usd amount.",
+        description: "",
       });
       return;
     }
 
     setStatus("loading");
-    const description = `${tokenName} will reach $${usdValue} ${
-      tabIndex === 0 ? "market cap" : "price"
-    }`;
+    const description = `${tokenName} will reach $${numeral(usdValue).format(
+      "($0.00 a)"
+    )} ${tabIndex === 0 ? "market cap" : "price"}`;
 
     const marketName = `${new Date().getTime()}`;
 
@@ -146,28 +138,18 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       new BN(100000)
     );
 
-    toast({
+    showToast("info", {
       title: "New market is creating now.",
       description: "It will take some time.",
-      status: "info",
-      duration: 2000,
-      isClosable: true,
-      containerStyle: {
-        backgroundColor: "success",
-      },
     });
+
     const [market] = getMarketPda(marketName);
     const res = await waitForNewMarketWasAdded(market.toString());
 
     if (tx && res) {
-      toast({
+      showToast("success", {
         title: "New market was created.",
-        status: "success",
-        duration: 2000,
-        isClosable: true,
-        containerStyle: {
-          backgroundColor: "blue",
-        },
+        description: "",
       });
       setInfo({
         description,
@@ -177,13 +159,9 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       setReload({});
       setStatus("created");
     } else {
-      toast({
-        title: `Failed`,
-        status: "error",
-        isClosable: true,
-        containerStyle: {
-          backgroundColor: "error",
-        },
+      showToast("error", {
+        title: "Market creation was failed.",
+        description: "",
       });
       setStatus("init");
     }
@@ -191,13 +169,9 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
 
   const handleValidate = async () => {
     if (!queryToken) {
-      toast({
-        title: `Please input the correct token address`,
-        status: "error",
-        isClosable: true,
-        containerStyle: {
-          backgroundColor: "error",
-        },
+      showToast("error", {
+        title: "Please input the correct token address.",
+        description: "",
       });
       return;
     }
@@ -214,13 +188,9 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       setMcp(pair.fdv);
       setIsValidated(true);
     } catch (err) {
-      toast({
-        title: `Failed`,
-        status: "error",
-        isClosable: true,
-        containerStyle: {
-          backgroundColor: "error",
-        },
+      showToast("error", {
+        title: "Adress validation was failed.",
+        description: "",
       });
     } finally {
       setIsValidating(false);
