@@ -27,9 +27,10 @@ const oR = 32;
 
 interface Props {
   data: IMarket;
+  innerRef: React.Ref<HTMLDivElement>;
 }
 
-const Card: React.FC<Props> = ({ data }) => {
+const Card: React.FC<Props> = ({ data, innerRef }) => {
   const toast = useToast();
   const [chartData, setChartData] = useState<Record<string, any>[]>([]);
   const [imageUrl, setImageUrl] = useState<string>("");
@@ -112,6 +113,7 @@ const Card: React.FC<Props> = ({ data }) => {
       border="1px solid"
       p={["10px", "15px"]}
       borderColor="grey.500"
+      ref={innerRef}
     >
       <Flex w="100%" gap="5px" alignItems="center">
         <HStack gap={["5px", "10px"]} flexGrow={1}>

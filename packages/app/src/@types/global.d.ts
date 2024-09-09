@@ -58,6 +58,7 @@ declare global {
   }
 
   interface IMarket {
+    id?: string
     pda: string
     creator: string
     name: string
@@ -101,7 +102,7 @@ declare global {
 
   interface ICreateMarketInput {
     queryToken: string,
-    expireAt: string
+    expireAt: Date | null
     expireTimeZone: string
     targetUSD: number
     targetSol: number

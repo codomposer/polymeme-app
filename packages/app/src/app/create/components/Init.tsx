@@ -1,6 +1,7 @@
 import Link from "next/link";
 import numeral from "numeral";
 import React, { useEffect, useState } from "react";
+import DatePicker from "react-datepicker";
 import {
   Box,
   Button,
@@ -29,15 +30,18 @@ import useProgram from "@/hooks/useProgram";
 import useFetchVault from "@/hooks/useFetchVault";
 import useCustomToast from "@/hooks/useCustomToast";
 import {
+  addDays,
+  addMinutes,
   getMarketPda,
-  isValidPublicKey,
+  isObjectEmpty,
   shortenWalletAddress,
   waitForNewMarketWasAdded,
-  waitForTwoSeconds,
 } from "@/lib/utils";
 import { createPrediction, initializeVault, updateVault } from "@/lib/methods";
 import { fetchTokenDataByAccountAddressAPI } from "@/apis/dexscreener";
 import useSolPrice from "@/hooks/useSolPrice";
+
+import "react-datepicker/dist/react-datepicker.css";
 
 interface Props {
   setStatus: (status: string) => void;
@@ -49,11 +53,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
   const { showToast } = useCustomToast();
   const [isValidated, setIsValidated] = useState<boolean>(false);
   const [isValidating, setIsValidating] = useState<boolean>(false);
-  const [tokenUrl, setTokenUrl] = useState<string>("");
-  const [imgUrl, setImgUrl] = useState<string>("");
-  const [tokenName, setTokenName] = useState<string>("");
-  const [mintAccount, setMintAccount] = useState<string>("");
-  const [mcp, setMcp] = useState<number>(0);
+  const [tokenInfo, setTokenInfo] = useState<Record<string, string>>({});
   const { solPrice } = useSolPrice();
   // web3 part
   const wallet = useWallet();
@@ -68,30 +68,20 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
     formState: { errors },
   } = useForm<ICreateMarketInput>({
     defaultValues: {
-      queryToken: "9xwl2kwsrgskduocchzidzeycbdrqqhtmsx9kxkcpjsi",
-      targetUSD: 0,
-      targetSol: 0,
-      expireAt: moment().format("YYYY-MM-DDTHH:mm"),
+      queryToken: "",
+      targetUSD: 0.0,
+      targetSol: 0.0,
+      expireAt: addMinutes(new Date(), 15),
       expireTimeZone: "Time (UTC)",
     },
   });
+
+  const maxDate = addDays(new Date(), 90);
 
   const usdValue = watch("targetUSD");
   const solValue = watch("targetSol");
   const expireAt = watch("expireAt");
   const queryToken = watch("queryToken");
-
-  useEffect(() => {
-    if (usdValue !== undefined) {
-      setValue("targetSol", usdValue / solPrice);
-    }
-  }, [usdValue, solPrice, setValue]);
-
-  useEffect(() => {
-    if (solValue !== undefined) {
-      setValue("targetUSD", solValue * solPrice);
-    }
-  }, [solValue, solPrice, setValue]);
 
   const onSubmit: SubmitHandler<ICreateMarketInput> = async (data) => {
     if (!program || !vault) {
@@ -118,10 +108,18 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       return;
     }
 
+    if (!expireAt) {
+      showToast("error", {
+        title: "Please select deadline time.",
+        description: "",
+      });
+      return;
+    }
+
     setStatus("loading");
-    const description = `${tokenName} will reach $${numeral(usdValue).format(
-      "($0.00 a)"
-    )} ${tabIndex === 0 ? "market cap" : "price"}`;
+    const description = `${tokenInfo.name} will reach $${numeral(
+      usdValue
+    ).format("($0.00 a)")} ${tabIndex === 0 ? "market cap" : "price"}`;
 
     const marketName = `${new Date().getTime()}`;
 
@@ -130,8 +128,8 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       program,
       marketName,
       description,
-      new BN(Math.floor(new Date(expireAt).getTime() / 1000)),
-      new PublicKey(mintAccount),
+      new BN(Math.floor(expireAt.getTime() / 1000)),
+      new PublicKey(tokenInfo.address),
       tabIndex === 0 ? 0 : 2,
       new BN(solValue * 1e9),
       new BN(1),
@@ -180,12 +178,13 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       setIsValidating(true);
 
       const { pair } = await fetchTokenDataByAccountAddressAPI(queryToken);
-      console.log("result", pair);
-      setTokenUrl(pair.url);
-      setTokenName(pair.baseToken.name);
-      setImgUrl(pair.info.imageUrl);
-      setMintAccount(pair.baseToken.address);
-      setMcp(pair.fdv);
+      setTokenInfo({
+        name: pair.baseToken.name,
+        url: pair.url,
+        imageUrl: pair.info.imageUrl,
+        address: pair.baseToken.address,
+        mcp: pair.fdv,
+      });
       setIsValidated(true);
     } catch (err) {
       showToast("error", {
@@ -253,84 +252,87 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
                 </Button>
               </InputRightElement>
             </InputGroup>
-            <HStack w="100%" spacing={2} justifyContent="space-between">
-              <HStack spacing="10px">
-                {isValidating ? (
-                  <SkeletonCircle size="50px" />
-                ) : (
-                  <Image
-                    src={imgUrl || "/tokens/token-1.png"}
-                    alt="token"
-                    w="50px"
-                    h="50px"
-                    rounded="full"
-                  />
-                )}
-                <VStack spacing="3px" alignItems="flex-start">
+            {!isObjectEmpty(tokenInfo) && (
+              <HStack w="100%" spacing={2} justifyContent="space-between">
+                <HStack spacing="10px">
                   {isValidating ? (
-                    <SkeletonText
-                      w={20}
-                      spacing={3}
-                      noOfLines={2}
-                      skeletonHeight={2}
-                    />
+                    <SkeletonCircle size="50px" />
                   ) : (
-                    <>
-                      <Text fontWeight="semiBold" fontSize="md">
-                        {tokenName || "token"}
-                      </Text>
-                      <HStack gap="5px" color="grey.300">
-                        <Copy size={16} />
-                        <Text fontSize="sm">
-                          {shortenWalletAddress(mintAccount) ||
-                            "mint token url"}
+                    <Image
+                      src={tokenInfo.imageUrl}
+                      alt="token"
+                      w="50px"
+                      h="50px"
+                      rounded="full"
+                    />
+                  )}
+                  <VStack spacing="3px" alignItems="flex-start">
+                    {isValidating ? (
+                      <SkeletonText
+                        w={20}
+                        spacing={3}
+                        noOfLines={2}
+                        skeletonHeight={2}
+                      />
+                    ) : (
+                      <>
+                        <Text fontWeight="semiBold" fontSize="md">
+                          {tokenInfo.name}
                         </Text>
-                        <Link href={tokenUrl} target="_blank">
-                          <SquareArrowOutUpRight size={16} />
-                        </Link>
-                      </HStack>
-                    </>
-                  )}
-                </VStack>
-              </HStack>
-              <HStack gap={6}>
-                <VStack spacing={0}>
-                  {isValidating ? (
-                    <SkeletonText
-                      w={10}
-                      spacing={2}
-                      noOfLines={2}
-                      skeletonHeight={2}
-                    />
-                  ) : (
-                    <>
-                      <Text fontSize="17px" fontWeight="semiBold">
-                        ${mcp}
-                      </Text>
+                        <HStack gap="5px" color="grey.300">
+                          <Copy size={16} />
+                          <Text fontSize="sm">
+                            {shortenWalletAddress(tokenInfo.address) ||
+                              "mint token url"}
+                          </Text>
+                          <Link href={tokenInfo.url || ""} target="_blank">
+                            <SquareArrowOutUpRight size={16} />
+                          </Link>
+                        </HStack>
+                      </>
+                    )}
+                  </VStack>
+                </HStack>
+                <HStack gap={6}>
+                  <VStack spacing={0}>
+                    {isValidating ? (
+                      <SkeletonText
+                        w={10}
+                        spacing={2}
+                        noOfLines={2}
+                        skeletonHeight={2}
+                      />
+                    ) : (
+                      <>
+                        <Text fontSize="17px" fontWeight="semiBold">
+                          ${tokenInfo.mcp}
+                        </Text>
 
-                      <Text fontSize="sm" color="grey.300">
-                        Market cap
-                      </Text>
-                    </>
-                  )}
-                </VStack>
-                <HStack
-                  w="29px"
-                  h="29px"
-                  bg="grey.900"
-                  rounded="6px"
-                  cursor="pointer"
-                  border="1px solid"
-                  borderColor="grey.500"
-                  justifyContent="center"
-                  _hover={{
-                    opacity: 0.9,
-                  }}
-                >
-                  <X size={20} stroke="#7B8286" />
+                        <Text fontSize="sm" color="grey.300">
+                          Market cap
+                        </Text>
+                      </>
+                    )}
+                  </VStack>
+                  <HStack
+                    w="29px"
+                    h="29px"
+                    bg="grey.900"
+                    rounded="6px"
+                    cursor="pointer"
+                    border="1px solid"
+                    borderColor="grey.500"
+                    justifyContent="center"
+                    _hover={{
+                      opacity: 0.9,
+                    }}
+                    onClick={() => setTokenInfo({})}
+                  >
+                    <X size={20} stroke="#7B8286" />
+                  </HStack>
                 </HStack>
               </HStack>
-            </HStack>
+            )}
           </VStack>
         </VStack>
 
@@ -399,6 +401,11 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
                       }}
                       type="number"
                       {...field}
+                      onChange={(e) => {
+                        const value = parseFloat(e.target.value || "0");
+                        setValue("targetUSD", value);
+                        setValue("targetSol", value / solPrice);
+                      }}
                     />
                   )}
                 />
@@ -444,63 +451,73 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
                         borderColor: "grey.500",
                       }}
                       {...field}
+                      type="number"
+                      onChange={(e) => {
+                        const value = parseFloat(e.target.value || "0");
+                        setValue("targetSol", value);
+                        setValue("targetUSD", value * solPrice);
+                      }}
                     />
                   )}
                 />
               </InputGroup>
 
               <VStack gap="10px" mt={["15px", "23px"]} alignItems="flex-start">
-                <Text>Deadline</Text>
-                <SimpleGrid columns={2} w="100%" gap="10px">
-                  <Controller
-                    name="expireAt"
-                    control={control}
-                    rules={{ required: true }}
-                    render={({ field }) => (
-                      <Input
-                        placeholder="Select Date and Time"
-                        size={["md", "lg"]}
-                        color="grey.400"
-                        border="1px solid"
-                        borderColor="grey.500"
-                        _focus={{
-                          borderColor: "grey.300",
-                        }}
-                        _hover={{
-                          borderColor: "grey.400",
-                        }}
-                        type="datetime-local"
-                        {...field}
-                      />
-                    )}
-                  />
-
-                  <Controller
-                    name="expireTimeZone"
-                    control={control}
-                    rules={{ required: true }}
-                    render={({ field }) => (
-                      <Select
-                        placeholder="Time (UTC)"
-                        size={["md", "lg"]}
-                        color="grey.400"
-                        border="1px solid"
-                        borderColor="grey.500"
-                        _focus={{
-                          borderColor: "grey.300",
-                        }}
-                        _hover={{
-                          borderColor: "grey.400",
-                        }}
-                        {...field}
-                      >
-                        <option value="Time (GMT)">Time (GMT)</option>
-                        <option value="Time (EST)">Time (EST)</option>
-                        <option value="Time (MST)">Time (MST)</option>
-                      </Select>
-                    )}
-                  />
-                </SimpleGrid>
+                <Text>
+                  Deadline{" "}
+                  <span
+                    style={{
+                      color: "#7B8286",
+                      fontSize: "13px",
+                    }}
+                  >
+                    (in your local time)
+                  </span>
+                </Text>
+                <Controller
+                  name="expireAt"
+                  control={control}
+                  rules={{ required: true }}
+                  render={({ field }) => (
+                    <DatePicker
+                      selected={field.value}
+                      onChange={field.onChange}
+                      showTimeSelect
+                      timeFormat="HH:mm"
+                      timeIntervals={15}
+                      dateFormat="MMMM d, yyyy h:mm aa"
+                      minDate={new Date()}
+                      maxDate={
+                        new Date(new Date().setDate(new Date().getDate() + 90))
+                      }
+                      customInput={
+                        <Input
+                          onClick={(e) => e.preventDefault()}
+                          value={
+                            field.value
+                              ? moment(field.value).format(
+                                  "MMMM D, YYYY h:mm A"
+                                )
+                              : ""
+                          }
+                          readOnly
+                          w="100%"
+                          placeholder="Select Date & Time"
+                          size={["md", "lg"]}
+                          color="grey.400"
+                          border="1px solid"
+                          borderColor="grey.500"
+                          _focus={{
+                            borderColor: "grey.300",
+                          }}
+                          _hover={{
+                            borderColor: "grey.400",
+                          }}
+                        />
+                      }
+                    />
+                  )}
+                />
                 <Box w="100%" mt={["15px", "23px"]}>
                   <Box as="span" fontSize="md" color="grey.300">
                     Condition: If this token hits{" "}
@@ -630,57 +647,62 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
                 />
               </InputGroup>
               <VStack gap="10px" mt={["15px", "23px"]} alignItems="flex-start">
-                <Text>Deadline</Text>
-                <SimpleGrid columns={2} w="100%" gap="10px">
-                  <Controller
-                    name="expireAt"
-                    control={control}
-                    rules={{ required: true }}
-                    render={({ field }) => (
-                      <Input
-                        placeholder="Select Date and Time"
-                        size={["md", "lg"]}
-                        color="grey.400"
-                        border="1px solid"
-                        borderColor="grey.500"
-                        _focus={{
-                          borderColor: "grey.300",
-                        }}
-                        _hover={{
-                          borderColor: "grey.400",
-                        }}
-                        type="datetime-local"
-                        {...field}
-                      />
-                    )}
-                  />
+                <Text>
+                  Deadline{" "}
+                  <span
+                    style={{
+                      color: "#7B8286",
+                      fontSize: "13px",
+                    }}
+                  >
+                    (in your local time)
+                  </span>
+                </Text>
+                <Controller
+                  name="expireAt"
+                  control={control}
+                  rules={{ required: true }}
+                  render={({ field }) => (
+                    <DatePicker
+                      selected={field.value}
+                      onChange={field.onChange}
+                      showTimeSelect
+                      timeFormat="HH:mm"
+                      timeIntervals={15}
+                      dateFormat="MMMM d, yyyy h:mm aa"
+                      minDate={new Date()}
+                      maxDate={
+                        new Date(new Date().setDate(new Date().getDate() + 90))
+                      }
+                      customInput={
+                        <Input
+                          onClick={(e) => e.preventDefault()}
+                          value={
+                            field.value
+                              ? moment(field.value).format(
+                                  "MMMM D, YYYY h:mm A"
+                                )
+                              : ""
+                          }
+                          readOnly
+                          w="100%"
+                          placeholder="Select Date & Time"
+                          size={["md", "lg"]}
+                          color="grey.400"
+                          border="1px solid"
+                          borderColor="grey.500"
+                          _focus={{
+                            borderColor: "grey.300",
+                          }}
+                          _hover={{
+                            borderColor: "grey.400",
+                          }}
+                        />
+                      }
+                    />
+                  )}
+                />
 
-                  <Controller
-                    name="expireTimeZone"
-                    control={control}
-                    rules={{ required: true }}
-                    render={({ field }) => (
-                      <Select
-                        placeholder="Time (UTC)"
-                        size={["md", "lg"]}
-                        color="grey.400"
-                        border="1px solid"
-                        borderColor="grey.500"
-                        _focus={{
-                          borderColor: "grey.300",
-                        }}
-                        _hover={{
-                          borderColor: "grey.400",
-                        }}
-                        {...field}
-                      >
-                        <option value="Time (GMT)">Time (GMT)</option>
-                        <option value="Time (EST)">Time (EST)</option>
-                        <option value="Time (MST)">Time (MST)</option>
-                      </Select>
-                    )}
-                  />
-                </SimpleGrid>
                 <Box w="100%" mt={["15px", "23px"]}>
                   <Box as="span" fontSize="md" color="grey.300">
                     Condition: If this token hits{" "}

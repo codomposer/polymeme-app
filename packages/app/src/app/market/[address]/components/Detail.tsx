@@ -51,8 +51,6 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
 
   console.log("solPrice", solPrice);
 
-  const [info, setInfo] = useState<IMarket | undefined>();
-
   const { yesPrice, noPrice } = useMemo(() => {
     if (market) {
       const yesPrice =
