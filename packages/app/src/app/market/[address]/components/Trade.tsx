@@ -94,8 +94,6 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
     return 0;
   }, [market]);
 
-  console.log("isResolved", isResolved);
-
   const { yesPrice, noPrice } = useMemo(() => {
     if (market) {
       const yesPrice =
@@ -112,19 +110,18 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
   }, [market]);
 
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setAmount(e.target.value);
+    const value = e.target.value;
+    setAmount(value);
     if (!yesPrice || !noPrice) return;
 
     setYesAmount(
       (
-        Math.round(((parseFloat(e.target.value) * 1e9) / yesPrice) * 10000) /
-        10000
+        Math.round(((parseFloat(value) * 1e9) / yesPrice) * 10000) / 10000
       ).toString()
     );
     setNoAmount(
       (
-        Math.round(((parseFloat(e.target.value) * 1e9) / noPrice) * 10000) /
-        10000
+        Math.round(((parseFloat(value) * 1e9) / noPrice) * 10000) / 10000
       ).toString()
     );
   };
@@ -146,12 +143,13 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
   };
 
   const handleTokenChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
     if (yesOrNo) {
-      setYesAmount(e.target.value);
-      setAmount(((parseFloat(yesAmount) * yesPrice) / 1e9).toString());
+      setYesAmount(value);
+      setAmount(((parseFloat(value) * yesPrice) / 1e9).toString());
     } else {
-      setNoAmount(e.target.value);
-      setAmount(((parseFloat(noAmount) * noPrice) / 1e9).toString());
+      setNoAmount(value);
+      setAmount(((parseFloat(value) * noPrice) / 1e9).toString());
     }
   };
 
