@@ -17,6 +17,8 @@ const Market = () => {
   const getMarket = useCallback(async () => {
     const { market } = await getMarketAPI(params.address);
 
+    console.log("market", market);
+
     setData(market);
   }, [params]);
 

@@ -117,7 +117,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
     }
 
     setStatus("loading");
-    const description = `${tokenInfo.name} will reach $${numeral(
+    const description = `${tokenInfo.name} will reach ${numeral(
       usdValue
     ).format("($0.00 a)")} ${tabIndex === 0 ? "market cap" : "price"}`;
 
