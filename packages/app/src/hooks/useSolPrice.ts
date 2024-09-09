@@ -9,7 +9,7 @@ export default function useSolPrice() {
     try {
       const res = await getSolPriceAPI()
 
-      setSolPrice(res.solana.usd)
+      setSolPrice(res.price)
     } catch (err) {
       console.log(err)
     } finally {
