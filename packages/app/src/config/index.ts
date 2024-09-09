@@ -8,3 +8,5 @@ export const ROOT_DOMAIN =
 export const APP_HOST = ROOT_DOMAIN.includes("localhost")
   ? `http://${ROOT_DOMAIN}`
   : `https://${ROOT_DOMAIN}`;
+
+export const ENVIRONMENT = process.env.NEXT_PUBLIC_ENV || "dev"

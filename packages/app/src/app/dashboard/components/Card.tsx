@@ -11,6 +11,7 @@ import {
   useToast,
   SkeletonCircle,
 } from "@chakra-ui/react";
+import numeral from "numeral";
 import { Clock5 } from "lucide-react";
 import { PieChart, Pie, Cell } from "recharts";
 import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener";
@@ -26,9 +27,10 @@ const oR = 32;
 
 interface Props {
   data: IMarket;
+  innerRef: React.Ref<HTMLDivElement>;
 }
 
-const Card: React.FC<Props> = ({ data }) => {
+const Card: React.FC<Props> = ({ data, innerRef }) => {
   const toast = useToast();
   const [chartData, setChartData] = useState<Record<string, any>[]>([]);
   const [imageUrl, setImageUrl] = useState<string>("");
@@ -111,6 +113,7 @@ const Card: React.FC<Props> = ({ data }) => {
       border="1px solid"
       p={["10px", "15px"]}
       borderColor="grey.500"
+      ref={innerRef}
     >
       <Flex w="100%" gap="5px" alignItems="center">
         <HStack gap={["5px", "10px"]} flexGrow={1}>
@@ -125,7 +128,11 @@ const Card: React.FC<Props> = ({ data }) => {
               rounded="100%"
             />
           )}
-          <Text fontWeight="semiBold" fontSize="md">
+          <Text
+            fontWeight="semiBold"
+            fontSize="md"
+            className="ellipsis-two-lines"
+          >
             {data.description}
           </Text>
         </HStack>
@@ -174,7 +181,7 @@ const Card: React.FC<Props> = ({ data }) => {
             />
           ) : (
             <Text fontWeight="semiBold" fontSize="17px">
-              $ {mcp}
+              {numeral(mcp).format("($ 0.00 a)")}
             </Text>
           )}
 
@@ -195,7 +202,7 @@ const Card: React.FC<Props> = ({ data }) => {
             />
           ) : (
             <Text fontWeight="semiBold" fontSize="17px">
-              $ {liquidity}
+              {numeral(liquidity).format("($ 0.00 a)")}
             </Text>
           )}
           <Text fontSize="sm" fontWeight="medium" color="grey.300">
@@ -215,7 +222,7 @@ const Card: React.FC<Props> = ({ data }) => {
             />
           ) : (
             <Text fontWeight="semiBold" fontSize="17px">
-              $ {volume24}
+              {numeral(volume24).format("$ 0.00 a")}
             </Text>
           )}
           <Text fontSize="sm" fontWeight="medium" color="grey.300">

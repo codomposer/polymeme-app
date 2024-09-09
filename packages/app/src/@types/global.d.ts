@@ -58,6 +58,7 @@ declare global {
   }
 
   interface IMarket {
+    id?: string
     pda: string
     creator: string
     name: string
@@ -71,18 +72,6 @@ declare global {
     noTokenMint: string
     curveParamA: number
     curveParamB: number
-    address: string
-    title: string
-    id: number
-    chance: number
-    marketCap: string
-    pot: string
-    volume: string
-    yes: number
-    no: number
-    created: string
-    closed: string
-    status: string
   }
 
   interface IActivity {
@@ -113,9 +102,28 @@ declare global {
 
   interface ICreateMarketInput {
     queryToken: string,
-    expireAt: string
+    expireAt: Date | null
     expireTimeZone: string
     targetUSD: number
     targetSol: number
+  }
+
+  interface ToastOptions {
+    title?: string
+    description?: string
+    duration?: number
+    position?: ToastPositionWithLogical
+    variant?: ToastVariant
+    isClosable?: boolean
+    icon?: ReactNode
+    backgroundColor?: string
+    fontWeight?: string
+    fontSize?: string
+    lineHeight?: string
+    color?: string
+    border?: string
+    borderColor?: string
+    borderRadius?: string
+    containerStyle?: StyleProps
   }
 }

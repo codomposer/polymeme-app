@@ -1,8 +1,8 @@
-import { useAnchorWallet, useConnection } from '@solana/wallet-adapter-react';
-import { AnchorProvider, Program } from '@coral-xyz/anchor';
 import { useState, useEffect } from 'react';
-import { IDL, Polymeme } from '@/idl/polymeme';
+import { AnchorProvider, Program } from '@coral-xyz/anchor';
+import { useAnchorWallet, useConnection } from '@solana/wallet-adapter-react';
 import idl from '@/idl/polymeme.json';
+import { IDL, Polymeme } from '@/idl/polymeme';
 
 const useProgram = () => {
     const anchorWallet = useAnchorWallet();

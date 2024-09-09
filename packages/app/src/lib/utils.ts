@@ -138,3 +138,15 @@ export async function waitForNewMarketWasAdded(
 
   throw new Error("Transaction was not confirmed within the timeout period.");
 }
+
+export const isObjectEmpty = (obj: Record<string, unknown>): boolean => {
+  return Object.keys(obj).length === 0 && obj.constructor === Object;
+}
+
+export const addMinutes = (date: Date, minutes: number) => {
+  return new Date(date.getTime() + minutes * 60000);
+};
+
+export const addDays = (date: Date, days: number) => {
+  return new Date(date.getTime() + days * 24 * 60 * 60 * 1000);
+};

@@ -1,9 +1,10 @@
 import { AnchorProvider, Program } from '@coral-xyz/anchor';
 import { Connection, Keypair, PublicKey, Transaction } from '@solana/web3.js';
-import { Polymeme } from '@/idl/polymeme'; // Adjust path as necessary
-import idl from '@/idl/polymeme.json';
-import keypairArray from "./keypair.json"
 import NodeWallet from "@coral-xyz/anchor/dist/cjs/nodewallet";
+import idl from '@/idl/polymeme.json';
+import { Polymeme } from '@/idl/polymeme'; // Adjust path as necessary
+import keypairArray from "./keypair.json"
+import { SOLANA_RPC_URL } from "@/config";
 
 export const PROGRAM_ID = new PublicKey(idl.metadata.address);
 
@@ -36,7 +37,7 @@ export const getMarketPda = (
 };
 
 export const useProgram = (): Program<Polymeme> => {
-  const connection = new Connection(process.env.NEXT_PUBLIC_RPC_URL || 'https://api.devnet.solana.com'); // Use appropriate Solana RPC URL
+  const connection = new Connection(SOLANA_RPC_URL); // Use appropriate Solana RPC URL
   let keypair = loadBackendWallet();
   console.log("Loaded Backend Wallet: ", keypair.publicKey.toString());
   const provider = new AnchorProvider(connection, new NodeWallet(keypair), { preflightCommitment: 'processed' });

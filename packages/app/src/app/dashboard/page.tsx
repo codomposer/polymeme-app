@@ -9,33 +9,98 @@ import {
   VStack,
   SimpleGrid,
   Select,
+  Box,
 } from "@chakra-ui/react";
+import { useInView } from "react-intersection-observer";
 import PropagateLoader from "react-spinners/PropagateLoader";
+import {
+  QueryFunctionContext,
+  useInfiniteQuery,
+  useQuery,
+} from "@tanstack/react-query";
 
 import { TabMenu } from "@/config/menu";
 import Card from "./components/Card";
 import Container from "@/components/Container";
 import MarqueeSection from "./components/Marquee";
-import { getAllMarketsAPI } from "@/apis/market";
+import { getMarketsByPage, getTopMarkets } from "@/services/markets";
+import useCustomToast from "@/hooks/useCustomToast";
+import { title } from "process";
+
+const PAGE_LIMIT = 20;
 
 const Dashboard = () => {
-  const [currentTab, setCurrentTab] = useState<string>("trending");
-  const [allMarkets, setAllMarkets] = useState<IMarket[]>([]);
+  const { ref, inView } = useInView();
+  const { showToast } = useCustomToast();
+  const [selectedTab, setSelectedTab] = useState<string>("trending");
+  const [topMarkets, topAllMarkets] = useState<IMarket[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
-  const get = async () => {
-    const res = await getAllMarketsAPI();
-    setAllMarkets(res.markets);
-    setLoading(false);
+  const fetchTopMarkets = async () => {
+    try {
+      const data = await getTopMarkets();
+      topAllMarkets(data);
+    } catch (err) {
+      showToast("error", {
+        title: "Top market fetching issue.",
+        description: "",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    get();
+    fetchTopMarkets();
   }, []);
+
+  const fetchData = async ({ pageParam = 0 }: QueryFunctionContext) => {
+    try {
+      const data: any = await getMarketsByPage(
+        selectedTab,
+        pageParam as string,
+        PAGE_LIMIT
+      );
+      return data;
+    } catch (err) {
+      showToast("error", {
+        title: "Market fetching issue.",
+        description: "",
+      });
+    }
+  };
+
+  const {
+    data,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isInitialLoading,
+    status,
+    isFetching,
+    refetch,
+    fetchStatus,
+  } = useInfiniteQuery({
+    queryKey: ["data", selectedTab],
+    queryFn: fetchData,
+    initialPageParam: 0,
+    getNextPageParam: (lastPage: any, allPages) => {
+      const lastDocument = lastPage[lastPage?.length - 1];
+      return lastDocument?.pda;
+    },
+    refetchInterval: 5000,
+    refetchIntervalInBackground: false,
+  });
+
+  useEffect(() => {
+    if (inView && hasNextPage) {
+      fetchNextPage();
+    }
+  }, [inView, fetchNextPage, hasNextPage]);
 
   return (
     <VStack spacing={0}>
-      <MarqueeSection />
+      <MarqueeSection loading={loading} data={topMarkets} />
       <Container>
         <VStack pt={[3, 5]} gap={0}>
           <HStack
@@ -46,12 +111,12 @@ const Dashboard = () => {
             {TabMenu.map((item: ITabMenu) => (
               <Button
                 gap="5px"
-                bg={currentTab === item.href ? "blue" : "grey.900"}
+                bg={selectedTab === item.href ? "blue" : "grey.900"}
                 color="white"
                 _hover={{ opacity: "0.9" }}
                 h="39px"
                 key={`tab-menu-${item.id}`}
-                onClick={() => setCurrentTab(item.href)}
+                onClick={() => setSelectedTab(item.href)}
               >
                 <Text fontSize="15px" fontWeight="medium">
                   {item.title}
@@ -79,27 +144,31 @@ const Dashboard = () => {
               </option>
             ))}
           </Select>
-          {!loading ? (
-            <SimpleGrid
-              w="100%"
-              py={[3, 5]}
-              gap={["10px", "14px"]}
-              columns={[1, 2, 2, 3, 4]}
-            >
-              {!allMarkets.length ? (
+          {!isInitialLoading ? (
+            <VStack w="100%" alignItems="flex-start" py={[3, 5]}>
+              {data?.pages[0].length === 0 ? (
                 <Text>No markets</Text>
               ) : (
-                allMarkets.map((item: IMarket, index: number) => (
-                  <Link href={`/market/${item.pda}`} key={`card-${index}`}>
-                    <Card data={item} />
-                  </Link>
+                data?.pages.map((page, index) => (
+                  <SimpleGrid
+                    w="100%"
+                    gap={["10px", "14px"]}
+                    columns={[1, 2, 2, 3, 4]}
+                    key={`page-${index}`}
+                  >
+                    {page.map((item: IMarket, index: number) => (
+                      <Link href={`/market/${item.pda}`} key={`card-${index}`}>
+                        <Card data={item} innerRef={ref} />
+                      </Link>
+                    ))}
+                  </SimpleGrid>
                 ))
               )}
-            </SimpleGrid>
+            </VStack>
           ) : (
             <HStack w="100%" justifyContent="center" py={[3, 5]}>
               <PropagateLoader
-                size={15}
+                size={12}
                 color="#ffffff"
                 loading={loading}
                 aria-label="Loading Spinner"

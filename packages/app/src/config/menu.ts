@@ -37,7 +37,7 @@ export const TabMenu: ITabMenu[] = [
   {
     id: 8,
     title: "Recently Closed",
-    href: "closed"
+    href: "recent-closed"
   },
 
 ]

@@ -41,6 +41,32 @@ html {
   scrollbar-color: #888 #f1f1f1; /* thumb color and track color */
 }
 
+.ellipsis-two-lines {
+  display: -webkit-box; /* Use box layout to allow clamping */
+  -webkit-line-clamp: 2; /* Limit the text to 2 lines */
+  -webkit-box-orient: vertical; /* Define the box's orientation */
+  overflow: hidden; /* Hide the overflowing text */
+  text-overflow: ellipsis; /* Add ellipsis when the text overflows */
+  word-wrap: break-word; /* Break words to fit within the lines */
+  line-height: 1.5; /* Adjust line height as needed */
+  max-height: 3em; /* Set the max height for 2 lines (2 * line-height) */
+}
+
+.chakra-alert {
+  background: none !important;
+}
+
 .chakra-alert__title {
-  font-weight: 400 !important;
+  font-weight: 600 !important;
+  line-height: 19px !important;
+}
+
+.chakra-alert__icon {
+  margin-right: 5px !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+.react-datepicker-wrapper {
+  width: 100% !important;
 }
