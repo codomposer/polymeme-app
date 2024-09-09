@@ -2,7 +2,7 @@ import axios from "axios"
 
 export const getSolPriceAPI = async () => {
   try {
-    const res = await axios.get("https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd")
+    const res = await axios.get("/api/sol_price")
 
     return res.data
   } catch (err) {

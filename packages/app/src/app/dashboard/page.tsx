@@ -25,9 +25,8 @@ import Container from "@/components/Container";
 import MarqueeSection from "./components/Marquee";
 import { getMarketsByPage, getTopMarkets } from "@/services/markets";
 import useCustomToast from "@/hooks/useCustomToast";
-import { title } from "process";
 
-const PAGE_LIMIT = 20;
+const PAGE_LIMIT = 24;
 
 const Dashboard = () => {
   const { ref, inView } = useInView();

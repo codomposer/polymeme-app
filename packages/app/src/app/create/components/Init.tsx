@@ -11,9 +11,6 @@ import {
   InputGroup,
   InputLeftElement,
   InputRightElement,
-  useToast,
-  Select,
-  SimpleGrid,
   Text,
   VStack,
   SkeletonCircle,
@@ -37,7 +34,7 @@ import {
   shortenWalletAddress,
   waitForNewMarketWasAdded,
 } from "@/lib/utils";
-import { createPrediction, initializeVault, updateVault } from "@/lib/methods";
+import { createPrediction } from "@/lib/methods";
 import { fetchTokenDataByAccountAddressAPI } from "@/apis/dexscreener";
 import useSolPrice from "@/hooks/useSolPrice";
 
@@ -75,8 +72,6 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       expireTimeZone: "Time (UTC)",
     },
   });
-
-  const maxDate = addDays(new Date(), 90);
 
   const usdValue = watch("targetUSD");
   const solValue = watch("targetSol");
@@ -119,7 +114,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
     setStatus("loading");
     const description = `${tokenInfo.name} will reach ${numeral(
       usdValue
-    ).format("($0.00 a)")} ${tabIndex === 0 ? "market cap" : "price"}`;
+    ).format("($0.00a)")} ${tabIndex === 0 ? "market cap" : "price"}`;
 
     const marketName = `${new Date().getTime()}`;
 
