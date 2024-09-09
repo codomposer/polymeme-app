@@ -1,7 +1,9 @@
 import moment from 'moment';
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Program } from "@coral-xyz/anchor";
 import { getAccount } from "@solana/spl-token";
+import { Connection, PublicKey } from '@solana/web3.js';
 import idl from "@/idl/polymeme.json"
+import { Polymeme } from '@/idl/polymeme';
 import { MarketModel } from "@/models/Market";
 
 export const shortenWalletAddress = (address: string): string => {
@@ -115,6 +117,24 @@ export const delay = (ms: number): Promise<void> => {
 
 const POLLING_INTERVAL = 5000; // 5 seconds
 const TIMEOUT = 60000; // 1 minute
+
+export const waitForTransactionConfirmation = async (program: Program<Polymeme>, signature: string, timeout: number = TIMEOUT, pollingInterval: number = POLLING_INTERVAL) => {
+  const startTime = Date.now();
+
+  while (Date.now() - startTime < timeout) {
+    const transaction = await program.provider.connection.getTransaction(signature, {
+      commitment: "confirmed",
+    });
+
+    if (transaction) {
+      return transaction;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, pollingInterval));
+  }
+
+  throw new Error("Transaction was not confirmed within the timeout period.");
+}
 
 export async function waitForNewMarketWasAdded(
   marketPda: string,

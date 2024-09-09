@@ -49,8 +49,6 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
   const { yesBalance, noBalance } = useBalance({ market });
   const { solPrice } = useSolPrice();
 
-  console.log("solPrice", solPrice);
-
   const { yesPrice, noPrice } = useMemo(() => {
     if (market) {
       const yesPrice =
@@ -65,6 +63,17 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
     }
     return { yesPrice: 0, noPrice: 0 };
   }, [market]);
+
+  const { yesProbability, noProbability } = useMemo(() => {
+    if (!yesPrice && !noPrice) {
+      return { yesProbability: 0, noProbability: 0 };
+    }
+
+    const yesProbability = Math.round((yesPrice * 100) / (yesPrice + noPrice));
+    const noProbability = 100 - yesProbability;
+
+    return { yesProbability, noProbability };
+  }, [yesPrice, noPrice]);
 
   const isResolved = useMemo(() => {
     if (market) {
@@ -340,7 +349,7 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
             </HStack>
           ) : (
             <Text fontWeight="semiBold" fontSize="2xl">
-              {numeral(market?.yesTokenSupply / 1e9).format("0,0")}
+              {yesProbability} %
             </Text>
           )}
           <HStack gap="2px">
@@ -354,23 +363,19 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
               />
             ) : (
               <Text color="grey.300">
-                (
-                {numeral(
-                  (yesPrice * market?.yesTokenSupply) / 1e9 / 1e9
-                ).format("($0.0000)")}
-                )
+                ({numeral((yesPrice * solPrice) / 1e9).format("($0.0000)")})
               </Text>
             )}
           </HStack>
         </VStack>
         <VStack gap="2px" alignItems="flex-start">
-          {!market?.noTokenSupply ? (
+          {!noProbability ? (
             <HStack alignItems="center" h="36px">
               <SkeletonText width="50px" noOfLines={1} skeletonHeight="2" />
             </HStack>
           ) : (
             <Text fontWeight="semiBold" fontSize="2xl">
-              {numeral(market?.noTokenSupply / 1e9).format("0,0")}
+              {noProbability} %
             </Text>
           )}
           <HStack gap="2px">
@@ -384,11 +389,7 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
               />
             ) : (
               <Text color="grey.300">
-                (
-                {numeral((noPrice * market?.noTokenSupply) / 1e9 / 1e9).format(
-                  "($0.0000)"
-                )}
-                )
+                ({numeral((noPrice * solPrice) / 1e9).format("($0.0000)")})
               </Text>
             )}
           </HStack>
@@ -406,11 +407,11 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
 
           <HStack gap="2px">
             <Text color="grey.300">Market Cap </Text>
-            {change < 0 ? (
+            {/* {change < 0 ? (
               <Text color="red">({change}%)</Text>
             ) : (
               <Text color="green">(+{change}%)</Text>
-            )}
+            )} */}
           </HStack>
         </VStack>
         <VStack alignItems="flex-start">
@@ -461,7 +462,7 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
               </HStack>
             ) : (
               <Text fontWeight="semiBold" fontSize="xl">
-                {numeral(market?.yesTokenSupply / 1e9).format("0,0")}
+                {yesProbability} %
               </Text>
             )}
             <HStack gap={0}>
@@ -477,23 +478,19 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
                 />
               ) : (
                 <Text color="grey.300" fontSize="sm">
-                  (
-                  {numeral(
-                    (yesPrice * market?.yesTokenSupply) / 1e9 / 1e9
-                  ).format("($0.0000)")}
-                  )
+                  ({numeral((yesPrice * solPrice) / 1e9).format("($0.0000)")})
                 </Text>
               )}
             </HStack>
           </VStack>
           <VStack gap="2px" alignItems="flex-start">
-            {!market?.noTokenSupply ? (
+            {!noProbability ? (
               <HStack alignItems="center" h="30px">
                 <SkeletonText width="50px" noOfLines={1} skeletonHeight="2" />
               </HStack>
             ) : (
               <Text fontWeight="semiBold" fontSize="xl">
-                {numeral(market?.noTokenSupply / 1e9).format("0,0")}
+                {noProbability} %
               </Text>
             )}
             <HStack gap={0}>
@@ -509,11 +506,7 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
                 />
               ) : (
                 <Text color="grey.300" fontSize="sm">
-                  (
-                  {numeral(
-                    (noPrice * market?.noTokenSupply) / 1e9 / 1e9
-                  ).format("($0.0000)")}
-                  )
+                  ({numeral((noPrice * solPrice) / 1e9).format("($0.0000)")})
                 </Text>
               )}
             </HStack>
@@ -532,15 +525,15 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
               <Text color="grey.300" fontSize="sm">
                 Market Cap{" "}
               </Text>
-              {change < 0 ? (
+              {/* {change < 0 ? (
                 <Text color="red" fontSize="sm">
-                  (-{change}%)
+                  ({change}%)
                 </Text>
               ) : (
                 <Text color="green" fontSize="sm">
                   (+{change}%)
                 </Text>
-              )}
+              )} */}
             </HStack>
           </VStack>
         </HStack>
