@@ -1,11 +1,18 @@
 import axios from "axios";
-import cron from 'node-cron';
+import cron from "node-cron";
 
-const startServer = () => {
-  cron.schedule('* * * * *', async () => {
-    console.log('Checking for expired markets...');
-    axios.post('http://localhost:3000/api/market_expiration_check')
+const startServer = async () => {
+  cron.schedule("* * * * *", async () => {
+    try {
+      console.log("Checking for expired markets...");
+      const res = await axios.post(
+        "https://dev--polymeme-development.us-central1.hosted.app/api/market_expiration_check"
+      );
+      console.log("result", res.data);
+    } catch (err) {
+      console.log("error:", err);
+    }
   });
-}
+};
 
-startServer()
+startServer();
