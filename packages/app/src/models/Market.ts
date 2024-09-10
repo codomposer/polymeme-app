@@ -16,9 +16,13 @@ const MarketSchema = z.object({
   outcomeResolved: z.boolean(),
   curveParamA: z.number(),
   curveParamB: z.number(),
+  pot: z.number(),
+  holders: z.array(z.string()),
+  activityId: z.string(),
+  commentId: z.string(),
 });
 
 export type Market = z.infer<typeof MarketSchema>;
 export const modelName = "markets";
 
-export const MarketModel = new FirestoreCRUD(modelName, MarketSchema);
+export const MarketModel = new FirestoreCRUD(modelName, MarketSchema); 

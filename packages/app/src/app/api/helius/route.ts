@@ -45,6 +45,9 @@ export async function POST(req: NextRequest) {
         outcomeResolved: false,
         curveParamA: market.curveParamA.toNumber(),
         curveParamB: market.curveParamB.toNumber(),
+        pot: market.solLiquidityPool.toNumber(),
+        holders: 0,
+        activities: 0
       });
     }
 
