@@ -103,6 +103,9 @@ export const fetchMissedMarkets = async (program: Program<Polymeme>) => {
                 outcomeResolved: false,
                 curveParamA: market.account.curveParamA.toNumber(),
                 curveParamB: market.account.curveParamB.toNumber(),
+                pot: market.account.solLiquidityPool.toNumber(),
+                holders: 0,
+                activities: 0
             });
             console.log('Missed market stored in Firestore:', market.account.name);
         }
