@@ -17,9 +17,6 @@ const MarketSchema = z.object({
   curveParamA: z.number(),
   curveParamB: z.number(),
   pot: z.number(),
-  holders: z.array(z.string()),
-  activityId: z.string(),
-  commentId: z.string(),
 });
 
 export type Market = z.infer<typeof MarketSchema>;
