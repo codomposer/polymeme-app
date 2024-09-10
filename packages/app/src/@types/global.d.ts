@@ -1,5 +1,5 @@
-import { PublicKey } from '@solana/web3.js'
-import { BN } from '@coral-xyz/anchor'
+import { PublicKey } from "@solana/web3.js"
+import { BN } from "@coral-xyz/anchor"
 declare global {
   interface VaultData {
     authority: PublicKey
@@ -101,7 +101,7 @@ declare global {
   }
 
   interface ICreateMarketInput {
-    queryToken: string,
+    queryToken: string
     expireAt: Date | null
     expireTimeZone: string
     targetUSD: number

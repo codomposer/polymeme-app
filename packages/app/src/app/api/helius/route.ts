@@ -1,35 +1,37 @@
-import { NextRequest, NextResponse } from "next/server";
-import { Program } from "@coral-xyz/anchor";
-import { Polymeme } from "@/idl/polymeme";
-import { MarketModel } from "@/models/Market";
-import { useProgram } from "../servicecs/solana";
-import { PublicKey } from "@solana/web3.js";
+import { NextRequest, NextResponse } from "next/server"
+import { PublicKey } from "@solana/web3.js"
+import { Program } from "@coral-xyz/anchor"
+import { Polymeme } from "@/idl/polymeme"
+import { useProgram } from "../servicecs/solana"
+import { MarketModel } from "@/models/Market"
+import { ActivityModel } from "@/models/Activity"
+import { HolderModel } from "@/models/Holder"
 
 export async function POST(req: NextRequest) {
-  const program = useProgram();
-  console.log("helous post api");
+  const program = useProgram()
+  console.log("helous post api")
 
   try {
-    const reqBody = await req.json();
-    const [{ signature }] = reqBody;
-    console.log("signature", signature);
-    const txdetails = await waitForTransactionConfirmation(program, signature);
+    const reqBody = await req.json()
+    const [{ signature }] = reqBody
+    console.log("signature", signature)
+    const txdetails = await waitForTransactionConfirmation(program, signature)
     // const txdetails = await program.provider.connection.getTransaction(
     //   signature
     // );
-    console.log("tx", txdetails.transaction.message.instructions[0].accounts);
-    let index = txdetails.transaction.message.instructions[0].accounts[3];
+    console.log("tx", txdetails.transaction.message.instructions[0].accounts)
+    let index = txdetails.transaction.message.instructions[0].accounts[3]
     if (
       txdetails?.meta?.logMessages?.some((log: any) =>
         log.includes("CreatePrediction")
       )
     ) {
-      const marketPda = txdetails.transaction.message.accountKeys[index];
-      console.log("marketPda", marketPda);
-      const market = await waitForFetchingMarketPda(program, marketPda);
+      const marketPda = txdetails.transaction.message.accountKeys[index]
+      console.log("marketPda", marketPda)
+      const market = await waitForFetchingMarketPda(program, marketPda)
       // const market = await program.account.market.fetch(marketPda);
-      const pda = marketPda.toString();
-      console.log("market", market);
+      const pda = marketPda.toString()
+      console.log("market", market)
       await MarketModel.create(pda, {
         pda,
         creator: market.creator.toString(),
@@ -45,21 +47,147 @@ export async function POST(req: NextRequest) {
         outcomeResolved: false,
         curveParamA: market.curveParamA.toNumber(),
         curveParamB: market.curveParamB.toNumber(),
-      });
+        pot: market.solLiquidityPool.toNumber(),
+        holders: 0,
+        activities: 0,
+      })
     }
 
-    return NextResponse.json({ success: true }, { status: 200 });
+    if (txdetails?.meta?.logMessages?.some((log: any) => log.includes("Buy"))) {
+      const logs = txdetails.meta.logMessages
+
+      let buyer = ""
+      let market = ""
+      let tokenMint = ""
+      let amountSOL = 0
+      let tokensMinted = 0
+
+      logs.forEach((log) => {
+        if (log.includes("Buyer:")) {
+          buyer = log.split("Buyer: ")[1]
+        }
+        if (log.includes("Market:")) {
+          market = log.split("Market: ")[1]
+        }
+        if (log.includes("Token Mint:")) {
+          tokenMint = log.split("Token Mint: ")[1]
+        }
+        if (log.includes("Amount SOL:")) {
+          amountSOL = parseInt(log.split("Amount SOL: ")[1], 10)
+        }
+        if (log.includes("Tokens Minted:")) {
+          tokensMinted = parseInt(log.split("Tokens Minted: ")[1], 10)
+        }
+      })
+
+      console.log("buy", {
+        buyer,
+        market,
+        tokenMint,
+        amountSOL,
+        tokensMinted,
+      })
+
+      await ActivityModel.create(signature, {
+        type: "buy",
+        userId: buyer.toString(),
+        marketId: market.toString(),
+        queryTokenMint: tokenMint.toString(),
+        solAmount: amountSOL,
+        amount: tokensMinted,
+        timestamp: Math.floor(new Date().getTime() / 1000),
+      })
+
+      const userId = buyer.toString()
+
+      const holder = await HolderModel.get(userId)
+      if (!holder) {
+        await HolderModel.create(userId, {
+          marketId: market.toString(),
+          userId: userId,
+          amount: tokensMinted,
+          timestamp: Math.floor(new Date().getTime() / 1000),
+        })
+      } else {
+        await HolderModel.update(userId, {
+          amount: holder.amount + tokensMinted,
+        })
+      }
+    }
+
+    if (
+      txdetails?.meta?.logMessages?.some((log: any) => log.includes("Sell"))
+    ) {
+      const logs = txdetails.meta.logMessages
+
+      let seller = ""
+      let market = ""
+      let tokenMint = ""
+      let amountToken = 0
+      let amountSOL = 0
+
+      logs.forEach((log) => {
+        if (log.includes("Seller:")) {
+          seller = log.split("Seller: ")[1]
+        }
+        if (log.includes("Market:")) {
+          market = log.split("Market: ")[1]
+        }
+        if (log.includes("Token Mint:")) {
+          tokenMint = log.split("Token Mint: ")[1]
+        }
+        if (log.includes("Amount Token:")) {
+          amountToken = parseInt(log.split("Amount Token: ")[1], 10)
+        }
+        if (log.includes("SOL Returned:")) {
+          amountSOL = parseInt(log.split("SOL Returned: ")[1], 10)
+        }
+      })
+
+      console.log("Sell", {
+        seller,
+        market,
+        tokenMint,
+        amountToken,
+        amountSOL,
+      })
+
+      await ActivityModel.create(signature, {
+        type: "sell",
+        userId: seller.toString(),
+        marketId: market.toString(),
+        queryTokenMint: tokenMint.toString(),
+        solAmount: amountSOL,
+        amount: amountToken,
+        timestamp: Math.floor(new Date().getTime() / 1000),
+      })
+
+      const userId = seller.toString()
+
+      const holder = await HolderModel.get(userId)
+      if (!!holder) {
+        if (holder.amount - amountToken <= 0) {
+          await HolderModel.delete(userId)
+        } else {
+          await HolderModel.update(userId, {
+            amount: holder.amount - amountToken,
+          })
+        }
+      }
+    }
+
+    return NextResponse.json({ success: true }, { status: 200 })
   } catch (error: any) {
-    console.log("error", error);
+    console.log("error", error)
     return NextResponse.json(
       { message: "Failed to get market" },
       { status: 500 }
-    );
+    )
   }
 }
 
-const POLLING_INTERVAL = 5000; // 5 seconds
-const TIMEOUT = 60000; // 1 minute
+const POLLING_INTERVAL = 5000 // 5 seconds
+const TIMEOUT = 60000 // 1 minute
 
 async function waitForTransactionConfirmation(
   program: Program<Polymeme>,
@@ -67,7 +195,7 @@ async function waitForTransactionConfirmation(
   timeout: number = TIMEOUT,
   pollingInterval: number = POLLING_INTERVAL
 ) {
-  const startTime = Date.now();
+  const startTime = Date.now()
 
   while (Date.now() - startTime < timeout) {
     try {
@@ -76,18 +204,17 @@ async function waitForTransactionConfirmation(
         {
           commitment: "confirmed",
         }
-      );
+      )
 
       if (transaction) {
-        return transaction;
+        return transaction
       }
-    } catch (error) {
-    }
+    } catch (error) {}
 
-    await new Promise((resolve) => setTimeout(resolve, pollingInterval));
+    await new Promise((resolve) => setTimeout(resolve, pollingInterval))
   }
 
-  throw new Error("Transaction was not confirmed within the timeout period.");
+  throw new Error("Transaction was not confirmed within the timeout period.")
 }
 
 async function waitForFetchingMarketPda(
@@ -96,22 +223,21 @@ async function waitForFetchingMarketPda(
   timeout: number = TIMEOUT,
   pollingInterval: number = POLLING_INTERVAL
 ) {
-  const startTime = Date.now();
+  const startTime = Date.now()
 
   while (Date.now() - startTime < timeout) {
     try {
-      const market = await program.account.market.fetch(marketPda);
+      const market = await program.account.market.fetch(marketPda)
 
       if (market) {
-        return market;
+        return market
       }
-    } catch (error) {
-    }
+    } catch (error) {}
 
-    await new Promise((resolve) => setTimeout(resolve, pollingInterval));
+    await new Promise((resolve) => setTimeout(resolve, pollingInterval))
   }
 
   throw new Error(
     "Fetching marketPda is not complemented within the timeout period."
-  );
+  )
 }
