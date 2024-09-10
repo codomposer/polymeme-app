@@ -5,6 +5,7 @@ import { Polymeme } from "@/idl/polymeme"
 import { useProgram } from "../servicecs/solana"
 import { MarketModel } from "@/models/Market"
 import { ActivityModel } from "@/models/Activity"
+import { HolderModel } from "@/models/Holder"
 
 export async function POST(req: NextRequest) {
   const program = useProgram()
@@ -96,6 +97,22 @@ export async function POST(req: NextRequest) {
         amount: tokensMinted,
         timestamp: Math.floor(new Date().getTime() / 1000),
       })
+
+      const userId = buyer.toString()
+
+      const holder = await HolderModel.get(userId)
+      if (!holder) {
+        await HolderModel.create(userId, {
+          marketId: market.toString(),
+          userId: userId,
+          amount: tokensMinted,
+          timestamp: Math.floor(new Date().getTime() / 1000),
+        })
+      } else {
+        await HolderModel.update(userId, {
+          amount: holder.amount + tokensMinted,
+        })
+      }
     }
 
     if (
@@ -144,6 +161,19 @@ export async function POST(req: NextRequest) {
         amount: amountToken,
         timestamp: Math.floor(new Date().getTime() / 1000),
       })
+
+      const userId = seller.toString()
+
+      const holder = await HolderModel.get(userId)
+      if (!!holder) {
+        if (holder.amount - amountToken <= 0) {
+          await HolderModel.delete(userId)
+        } else {
+          await HolderModel.update(userId, {
+            amount: holder.amount - amountToken,
+          })
+        }
+      }
     }
 
     return NextResponse.json({ success: true }, { status: 200 })
