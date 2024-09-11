@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import React, { CSSProperties, useEffect, useState } from "react";
+import Link from "next/link"
+import React, { CSSProperties, useEffect, useState } from "react"
 import {
   Button,
   HStack,
@@ -10,48 +10,48 @@ import {
   SimpleGrid,
   Select,
   Box,
-} from "@chakra-ui/react";
-import { useInView } from "react-intersection-observer";
-import PropagateLoader from "react-spinners/PropagateLoader";
+} from "@chakra-ui/react"
+import { useInView } from "react-intersection-observer"
+import PropagateLoader from "react-spinners/PropagateLoader"
 import {
   QueryFunctionContext,
   useInfiniteQuery,
   useQuery,
-} from "@tanstack/react-query";
+} from "@tanstack/react-query"
 
-import { TabMenu } from "@/config/menu";
-import Card from "./components/Card";
-import Container from "@/components/Container";
-import MarqueeSection from "./components/Marquee";
-import { getMarketsByPage, getTopMarkets } from "@/services/markets";
-import useCustomToast from "@/hooks/useCustomToast";
+import { TabMenu } from "@/config/menu"
+import Card from "./components/Card"
+import Container from "@/components/Container"
+import MarqueeSection from "./components/Marquee"
+import { getMarketsByPage, getTopMarkets } from "@/services/markets"
+import useCustomToast from "@/hooks/useCustomToast"
 
-const PAGE_LIMIT = 24;
+const PAGE_LIMIT = 24
 
 const Dashboard = () => {
-  const { ref, inView } = useInView();
-  const { showToast } = useCustomToast();
-  const [selectedTab, setSelectedTab] = useState<string>("trending");
-  const [topMarkets, topAllMarkets] = useState<IMarket[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const { ref, inView } = useInView()
+  const { showToast } = useCustomToast()
+  const [selectedTab, setSelectedTab] = useState<string>("trending")
+  const [topMarkets, topAllMarkets] = useState<IMarket[]>([])
+  const [loading, setLoading] = useState<boolean>(true)
 
   const fetchTopMarkets = async () => {
     try {
-      const data = await getTopMarkets();
-      topAllMarkets(data);
+      const data = await getTopMarkets()
+      topAllMarkets(data)
     } catch (err) {
       showToast("error", {
         title: "Top market fetching issue.",
         description: "",
-      });
+      })
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   useEffect(() => {
-    fetchTopMarkets();
-  }, []);
+    fetchTopMarkets()
+  }, [])
 
   const fetchData = async ({ pageParam = 0 }: QueryFunctionContext) => {
     try {
@@ -59,15 +59,15 @@ const Dashboard = () => {
         selectedTab,
         pageParam as string,
         PAGE_LIMIT
-      );
-      return data;
+      )
+      return data
     } catch (err) {
       showToast("error", {
         title: "Market fetching issue.",
         description: "",
-      });
+      })
     }
-  };
+  }
 
   const {
     data,
@@ -84,18 +84,18 @@ const Dashboard = () => {
     queryFn: fetchData,
     initialPageParam: 0,
     getNextPageParam: (lastPage: any, allPages) => {
-      const lastDocument = lastPage[lastPage?.length - 1];
-      return lastDocument?.pda;
+      const lastDocument = lastPage[lastPage?.length - 1]
+      return lastDocument?.pda
     },
     refetchInterval: 5000,
     refetchIntervalInBackground: false,
-  });
+  })
 
   useEffect(() => {
     if (inView && hasNextPage) {
-      fetchNextPage();
+      fetchNextPage()
     }
-  }, [inView, fetchNextPage, hasNextPage]);
+  }, [inView, fetchNextPage, hasNextPage])
 
   return (
     <VStack spacing={0}>
@@ -178,7 +178,7 @@ const Dashboard = () => {
         </VStack>
       </Container>
     </VStack>
-  );
-};
+  )
+}
 
-export default Dashboard;
+export default Dashboard
