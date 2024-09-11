@@ -64,6 +64,13 @@ export const getMarketsByPage = async (filter: string, pageParam: string, lim: n
       queryConstraints.push(where("createdAt", ">=", twentyFourHoursAgo.seconds));
     }
 
+    if (filter === "largest") {
+      const currentTime = Timestamp.now();
+      const twentyFourHoursAgo = new Timestamp(currentTime.seconds - 24 * 60 * 60, currentTime.nanoseconds);
+
+      queryConstraints.push(where("createdAt", ">=", twentyFourHoursAgo.seconds));
+    }
+
     if (filter === "recent-closed") {
       const currentTime = Timestamp.now();
       const twentyFourHoursAgo = new Timestamp(currentTime.seconds - 24 * 60 * 60, currentTime.nanoseconds);

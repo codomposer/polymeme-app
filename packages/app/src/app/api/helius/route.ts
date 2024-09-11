@@ -54,10 +54,11 @@ export async function POST(req: NextRequest) {
     }
 
     if (txdetails?.meta?.logMessages?.some((log: any) => log.includes("Buy"))) {
+      // Fetch buy log information
       const logs = txdetails.meta.logMessages
 
       let buyer = ""
-      let market = ""
+      let marketPda = ""
       let tokenMint = ""
       let amountSOL = 0
       let tokensMinted = 0
@@ -67,7 +68,7 @@ export async function POST(req: NextRequest) {
           buyer = log.split("Buyer: ")[1]
         }
         if (log.includes("Market:")) {
-          market = log.split("Market: ")[1]
+          marketPda = log.split("Market: ")[1]
         }
         if (log.includes("Token Mint:")) {
           tokenMint = log.split("Token Mint: ")[1]
@@ -82,28 +83,30 @@ export async function POST(req: NextRequest) {
 
       console.log("buy", {
         buyer,
-        market,
+        marketPda,
         tokenMint,
         amountSOL,
         tokensMinted,
       })
 
+      // Update Activity Model
       await ActivityModel.create(signature, {
         type: "buy",
         userId: buyer.toString(),
-        marketId: market.toString(),
+        marketId: marketPda.toString(),
         queryTokenMint: tokenMint.toString(),
         solAmount: amountSOL,
         amount: tokensMinted,
         timestamp: Math.floor(new Date().getTime() / 1000),
       })
 
+      // Update holder model
       const userId = buyer.toString()
 
       const holder = await HolderModel.get(userId)
       if (!holder) {
         await HolderModel.create(userId, {
-          marketId: market.toString(),
+          marketId: marketPda.toString(),
           userId: userId,
           amount: tokensMinted,
           timestamp: Math.floor(new Date().getTime() / 1000),
@@ -113,15 +116,23 @@ export async function POST(req: NextRequest) {
           amount: holder.amount + tokensMinted,
         })
       }
+
+      // Fetch market info to update sol_liquidity_pool 
+      const market = await waitForFetchingMarketPda(program, new PublicKey(marketPda))
+      console.log("market", market)
+      await MarketModel.update(marketPda, {
+        pot: market.solLiquidityPool.toNumber()
+      })
     }
 
     if (
       txdetails?.meta?.logMessages?.some((log: any) => log.includes("Sell"))
     ) {
+      // Fetch buy log information
       const logs = txdetails.meta.logMessages
 
       let seller = ""
-      let market = ""
+      let marketPda = ""
       let tokenMint = ""
       let amountToken = 0
       let amountSOL = 0
@@ -131,7 +142,7 @@ export async function POST(req: NextRequest) {
           seller = log.split("Seller: ")[1]
         }
         if (log.includes("Market:")) {
-          market = log.split("Market: ")[1]
+          marketPda = log.split("Market: ")[1]
         }
         if (log.includes("Token Mint:")) {
           tokenMint = log.split("Token Mint: ")[1]
@@ -146,22 +157,24 @@ export async function POST(req: NextRequest) {
 
       console.log("Sell", {
         seller,
-        market,
+        marketPda,
         tokenMint,
         amountToken,
         amountSOL,
       })
 
+      // Update Activity Model
       await ActivityModel.create(signature, {
         type: "sell",
         userId: seller.toString(),
-        marketId: market.toString(),
+        marketId: marketPda.toString(),
         queryTokenMint: tokenMint.toString(),
         solAmount: amountSOL,
         amount: amountToken,
         timestamp: Math.floor(new Date().getTime() / 1000),
       })
 
+      // Update holder model
       const userId = seller.toString()
 
       const holder = await HolderModel.get(userId)
@@ -174,6 +187,13 @@ export async function POST(req: NextRequest) {
           })
         }
       }
+
+      // Fetch market info to update sol_liquidity_pool 
+      const market = await waitForFetchingMarketPda(program, new PublicKey(marketPda))
+      console.log("market", market)
+      await MarketModel.update(marketPda, {
+        pot: market.solLiquidityPool.toNumber()
+      })
     }
 
     return NextResponse.json({ success: true }, { status: 200 })
@@ -209,7 +229,7 @@ async function waitForTransactionConfirmation(
       if (transaction) {
         return transaction
       }
-    } catch (error) {}
+    } catch (error) { }
 
     await new Promise((resolve) => setTimeout(resolve, pollingInterval))
   }
@@ -232,7 +252,7 @@ async function waitForFetchingMarketPda(
       if (market) {
         return market
       }
-    } catch (error) {}
+    } catch (error) { }
 
     await new Promise((resolve) => setTimeout(resolve, pollingInterval))
   }
