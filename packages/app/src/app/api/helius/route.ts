@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { PublicKey } from "@solana/web3.js";
 import { Program } from "@coral-xyz/anchor";
 import { createHash } from "crypto";
-import { Polymeme } from "@/idl/idl.devnet";
+import { PolymemeIdlType } from "@/idl";
 import { useProgram } from "../servicecs/solana";
 import { MarketModel } from "@/models/Market";
 import { ActivityModel } from "@/models/Activity";
@@ -237,7 +237,7 @@ const POLLING_INTERVAL = 5000; // 5 seconds
 const TIMEOUT = 60000; // 1 minute
 
 async function waitForTransactionConfirmation(
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   signature: string,
   timeout: number = TIMEOUT,
   pollingInterval: number = POLLING_INTERVAL
@@ -265,7 +265,7 @@ async function waitForTransactionConfirmation(
 }
 
 async function waitForFetchingMarketPda(
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   marketPda: PublicKey,
   timeout: number = TIMEOUT,
   pollingInterval: number = POLLING_INTERVAL

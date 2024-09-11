@@ -1,7 +1,7 @@
 import { BN, Program } from "@coral-xyz/anchor";
 import { WalletContextState } from "@solana/wallet-adapter-react";
 import { Keypair, PublicKey, Transaction } from "@solana/web3.js";
-import { Polymeme } from "@/idl/idl.devnet";
+import { PolymemeIdlType } from "@/idl";
 import {
   getBuyInstruction,
   getCreatePredictionInstruction,
@@ -19,7 +19,7 @@ import { getVaultPda, waitForTransactionConfirmation } from "./utils";
 
 export async function initializeVault(
   wallet: WalletContextState,
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   feeWallet: PublicKey,
   backendWallet: PublicKey,
   creationFee: BN,
@@ -56,7 +56,7 @@ export async function initializeVault(
 
 export async function updateVault(
   wallet: WalletContextState,
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   feeWallet: PublicKey,
   backendWallet: PublicKey,
   creationFee: BN,
@@ -93,7 +93,7 @@ export async function updateVault(
 
 export async function createPrediction(
   wallet: WalletContextState,
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   marketName: string,
   description: string,
   expiresAt: BN,
@@ -149,7 +149,7 @@ export async function createPrediction(
 
 export async function buy(
   wallet: WalletContextState,
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   market: PublicKey,
   feeWallet: PublicKey,
   tokenMint: PublicKey,
@@ -200,7 +200,7 @@ export async function buy(
 
 export async function sell(
   wallet: WalletContextState,
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   market: PublicKey,
   feeWallet: PublicKey,
   tokenMint: PublicKey,
@@ -254,7 +254,7 @@ export async function sell(
 
 export async function withdraw(
   wallet: WalletContextState,
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   market: PublicKey,
   winTokenMint: PublicKey
 ) {
@@ -305,7 +305,7 @@ export async function withdraw(
 
 export async function resolveOutcome(
   wallet: WalletContextState,
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   market: PublicKey,
   yesOrNo: boolean
 ) {
@@ -340,7 +340,7 @@ export async function resolveOutcome(
 
 // export async function callClosePdas(
 //   wallet: WalletContextState,
-//   program: Program<Polymeme>,
+//   program: Program<PolymemeIdlType>,
 //   pdas: Array<PublicKey>,
 // ) {
 //   if (!wallet.publicKey || !wallet.signAllTransactions) return;

@@ -1,6 +1,6 @@
 import { BN, Program } from "@coral-xyz/anchor";
 import { PublicKey, SystemProgram } from "@solana/web3.js";
-import { Polymeme } from "@/idl/idl.devnet";
+import { PolymemeIdlType } from "@/idl";
 import { getMarketPda, getVaultPda } from "./utils";
 import {
   TOKEN_PROGRAM_ID,
@@ -8,7 +8,7 @@ import {
 } from "@solana/spl-token";
 
 export const getInitializeVaultInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   authority: PublicKey,
   feeWallet: PublicKey,
   backendWallet: PublicKey,
@@ -33,7 +33,7 @@ export const getInitializeVaultInstruction = async (
 };
 
 export const getUpdateVaultInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   authority: PublicKey,
   feeWallet: PublicKey,
   backendWallet: PublicKey,
@@ -57,7 +57,7 @@ export const getUpdateVaultInstruction = async (
 };
 
 export const getCreatePredictionInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   creator: PublicKey,
   name: string,
   description: string,
@@ -99,7 +99,7 @@ export const getCreatePredictionInstruction = async (
 };
 
 export const getBuyInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   buyer: PublicKey,
   market: PublicKey,
   feeWallet: PublicKey,
@@ -126,7 +126,7 @@ export const getBuyInstruction = async (
 };
 
 export const getSellInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   seller: PublicKey,
   market: PublicKey,
   feeWallet: PublicKey,
@@ -153,7 +153,7 @@ export const getSellInstruction = async (
 };
 
 export const getWithdrawInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   winner: PublicKey,
   market: PublicKey,
   winTokenMint: PublicKey
@@ -172,7 +172,7 @@ export const getWithdrawInstruction = async (
 };
 
 export const getResolveOutcomeInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   backend: PublicKey,
   market: PublicKey,
   yesOrNo: boolean
@@ -191,7 +191,7 @@ export const getResolveOutcomeInstruction = async (
 };
 
 // export const getClosePdaInstruction = async (
-//   program: Program<Polymeme>,
+//   program: Program<PolymemeIdlType>,
 //   authority: PublicKey,
 //   pda: PublicKey,
 // ) => {
