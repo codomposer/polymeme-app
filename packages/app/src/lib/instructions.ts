@@ -1,16 +1,19 @@
-import { BN, Program } from '@coral-xyz/anchor';
-import { PublicKey, SystemProgram } from '@solana/web3.js';
-import { Polymeme } from '@/idl/polymeme';
-import { getMarketPda, getVaultPda } from './utils';
-import { TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync } from '@solana/spl-token';
+import { BN, Program } from "@coral-xyz/anchor";
+import { PublicKey, SystemProgram } from "@solana/web3.js";
+import { PolymemeIdlType } from "@/idl";
+import { getMarketPda, getVaultPda } from "./utils";
+import {
+  TOKEN_PROGRAM_ID,
+  getAssociatedTokenAddressSync
+} from "@solana/spl-token";
 
 export const getInitializeVaultInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   authority: PublicKey,
   feeWallet: PublicKey,
   backendWallet: PublicKey,
   creationFee: BN,
-  swapFeePercent: number,
+  swapFeePercent: number
 ) => {
   const [vault] = getVaultPda();
 
@@ -19,23 +22,23 @@ export const getInitializeVaultInstruction = async (
       feeWallet,
       creationFee,
       swapFeePercent,
-      backendWallet,
+      backendWallet
     })
     .accounts({
       authority,
       vault,
-      systemProgram: SystemProgram.programId,
+      systemProgram: SystemProgram.programId
     })
     .instruction();
-}
+};
 
 export const getUpdateVaultInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   authority: PublicKey,
   feeWallet: PublicKey,
   backendWallet: PublicKey,
   creationFee: BN,
-  swapFeePercent: number,
+  swapFeePercent: number
 ) => {
   const [vault] = getVaultPda();
 
@@ -44,17 +47,17 @@ export const getUpdateVaultInstruction = async (
       feeWallet,
       creationFee,
       swapFeePercent,
-      backendWallet,
+      backendWallet
     })
     .accounts({
       authority,
-      vault,
+      vault
     })
     .instruction();
-}
+};
 
 export const getCreatePredictionInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   creator: PublicKey,
   name: string,
   description: string,
@@ -66,7 +69,7 @@ export const getCreatePredictionInstruction = async (
   noTokenMint: PublicKey,
   expiresAt: BN,
   curveParamA: BN,
-  curveParamB: BN,
+  curveParamB: BN
 ) => {
   const [vault] = getVaultPda();
   const [market] = getMarketPda(name);
@@ -80,7 +83,7 @@ export const getCreatePredictionInstruction = async (
       query,
       target,
       curveParamA,
-      curveParamB,
+      curveParamB
     })
     .accounts({
       creator,
@@ -90,18 +93,18 @@ export const getCreatePredictionInstruction = async (
       yesTokenMint,
       noTokenMint,
       tokenProgram: TOKEN_PROGRAM_ID,
-      systemProgram: SystemProgram.programId,
+      systemProgram: SystemProgram.programId
     })
     .instruction();
-}
+};
 
 export const getBuyInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   buyer: PublicKey,
   market: PublicKey,
   feeWallet: PublicKey,
   tokenMint: PublicKey,
-  amountSol: BN,
+  amountSol: BN
 ) => {
   const [vault] = getVaultPda();
   const buyerAta = getAssociatedTokenAddressSync(tokenMint, buyer);
@@ -117,18 +120,18 @@ export const getBuyInstruction = async (
       tokenMint,
       buyerAta,
       tokenProgram: TOKEN_PROGRAM_ID,
-      systemProgram: SystemProgram.programId,
+      systemProgram: SystemProgram.programId
     })
     .instruction();
-}
+};
 
 export const getSellInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   seller: PublicKey,
   market: PublicKey,
   feeWallet: PublicKey,
   tokenMint: PublicKey,
-  amountToken: BN,
+  amountToken: BN
 ) => {
   const [vault] = getVaultPda();
   const sellerAta = getAssociatedTokenAddressSync(tokenMint, seller);
@@ -144,16 +147,16 @@ export const getSellInstruction = async (
       tokenMint,
       sellerAta,
       tokenProgram: TOKEN_PROGRAM_ID,
-      systemProgram: SystemProgram.programId,
+      systemProgram: SystemProgram.programId
     })
     .instruction();
-}
+};
 
 export const getWithdrawInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   winner: PublicKey,
   market: PublicKey,
-  winTokenMint: PublicKey,
+  winTokenMint: PublicKey
 ) => {
   const winnerAta = getAssociatedTokenAddressSync(winTokenMint, winner);
   return await program.methods
@@ -163,16 +166,16 @@ export const getWithdrawInstruction = async (
       market,
       winTokenMint,
       winnerAta,
-      tokenProgram: TOKEN_PROGRAM_ID,
+      tokenProgram: TOKEN_PROGRAM_ID
     })
     .instruction();
-}
+};
 
 export const getResolveOutcomeInstruction = async (
-  program: Program<Polymeme>,
+  program: Program<PolymemeIdlType>,
   backend: PublicKey,
   market: PublicKey,
-  yesOrNo: boolean,
+  yesOrNo: boolean
 ) => {
   const [vault] = getVaultPda();
   return await program.methods
@@ -182,13 +185,13 @@ export const getResolveOutcomeInstruction = async (
     .accounts({
       backend,
       vault,
-      market,
+      market
     })
     .instruction();
-}
+};
 
 // export const getClosePdaInstruction = async (
-//   program: Program<Polymeme>,
+//   program: Program<PolymemeIdlType>,
 //   authority: PublicKey,
 //   pda: PublicKey,
 // ) => {
