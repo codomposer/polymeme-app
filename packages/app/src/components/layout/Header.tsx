@@ -50,7 +50,7 @@ const Header = () => {
             mx="auto"
           >
             <Link href="/">
-              <Image src="/icons/logo.png" alt="logo" h="36px" />
+              <Image src="/icons/logo.svg" alt="logo" h="26px" />
             </Link>
             <HStack spacing={5} display={{ base: "none", lg: "flex" }}>
               <HStack spacing={0}>

@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import { APP_HOST } from "@/config";
+import type { Metadata } from "next"
+import "./globals.css"
+import { APP_HOST } from "@/config"
 
-import "@/services/firebase";
+import "@/services/firebase"
 
-import Provider from "@/context/provider";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next";
-import { GeistSans } from "geist/font/sans";
+import Provider from "@/context/provider"
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next"
+import { GeistSans } from "geist/font/sans"
 
-const APP_NAME = "Polymeme – Solana Prediction";
-const APP_DEFAULT_TITLE = "Polymeme APP – Solana Prediction";
-const APP_TITLE_TEMPLATE = "%s - App";
-const APP_DESCRIPTION = "Polymeme Prediction APP";
-const APP_IMAGE_URL = `${APP_HOST}/about.png`;
-const APP_URL = `${APP_HOST}`;
+const APP_NAME = "Mammoth | Solana’s #1 Prediction Market"
+const APP_DEFAULT_TITLE = "Mammoth | Solana’s #1 Prediction Market"
+const APP_TITLE_TEMPLATE = "%s - App"
+const APP_DESCRIPTION = "Mammoth Prediction APP"
+const APP_IMAGE_URL = `${APP_HOST}/about.png`
+const APP_URL = `${APP_HOST}`
 
 export const metadata: Metadata = {
   title: APP_NAME,
@@ -60,12 +60,12 @@ export const metadata: Metadata = {
       },
     ],
   },
-};
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="en">
@@ -75,5 +75,5 @@ export default function RootLayout({
         <Analytics />
       </body>
     </html>
-  );
+  )
 }
