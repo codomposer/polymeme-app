@@ -123,8 +123,13 @@ export async function POST(req: NextRequest) {
       // Fetch market info to update sol_liquidity_pool 
       const market = await waitForFetchingMarketPda(program, new PublicKey(marketPda))
       console.log("market", market)
-      await MarketModel.update(marketPda, {
-        pot: market.solLiquidityPool.toNumber()
+
+      // Update Market Model
+      const currentMarket = await MarketModel.get(marketPda.toString())
+      await MarketModel.update(marketPda.toString(), {
+        pot: market.solLiquidityPool.toNumber(),
+        holders: currentMarket ? (!holder && currentMarket.holders + 1) : 0,
+        activities: currentMarket ? (currentMarket.activities + 1) : 0,
       })
     }
 
@@ -183,9 +188,11 @@ export async function POST(req: NextRequest) {
       const holderId = generateUniqueId(userId, marketPda.toString());
 
       const holder = await HolderModel.get(holderId)
+      let removeHolderFlag = false
       if (!!holder) {
         if (holder.amount - amountToken <= 0) {
           await HolderModel.delete(holderId)
+          removeHolderFlag = true
         } else {
           await HolderModel.update(holderId, {
             amount: holder.amount - amountToken,
@@ -196,8 +203,13 @@ export async function POST(req: NextRequest) {
       // Fetch market info to update sol_liquidity_pool 
       const market = await waitForFetchingMarketPda(program, new PublicKey(marketPda))
       console.log("market", market)
-      await MarketModel.update(marketPda, {
-        pot: market.solLiquidityPool.toNumber()
+
+      // Update Market Model
+      const currentMarket = await MarketModel.get(marketPda.toString())
+      await MarketModel.update(marketPda.toString(), {
+        pot: market.solLiquidityPool.toNumber(),
+        holders: currentMarket ? (removeHolderFlag && currentMarket.holders - 1) : 0,
+        activities: currentMarket ? (currentMarket.activities + 1) : 0,
       })
     }
 

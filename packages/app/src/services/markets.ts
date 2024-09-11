@@ -72,6 +72,7 @@ export const getMarketsByPage = async (filter: string, pageParam: string, lim: n
       queryConstraints.push(orderBy("pot", "desc"));
     }
 
+    // Handle the 'holders' filter
     if (filter === "holders") {
       // Fetch all holder documents to sum amounts per marketId
       const holdersRef = collection(db, "holders");
@@ -96,6 +97,8 @@ export const getMarketsByPage = async (filter: string, pageParam: string, lim: n
         .sort((a, b) => marketHolderSumMap[b] - marketHolderSumMap[a])
         .slice(0, lim); // Limit to the requested number of markets
 
+      console.log("sortedMarketIds", sortedMarketIds)
+
       // Fetch markets by sorted marketIds
       const marketsPromises = sortedMarketIds.map((marketId) => getDoc(doc(marketsRef, marketId)));
       const marketDocs = await Promise.all(marketsPromises);
@@ -107,6 +110,14 @@ export const getMarketsByPage = async (filter: string, pageParam: string, lim: n
           id: doc.id,
           totalHolderAmount: marketHolderSumMap[doc.id], // Include total holder amount in the result
         }));
+
+      // Handle pagination for holders
+      if (pageParam) {
+        const docSnap = await getDoc(doc(marketsRef, pageParam));
+        if (docSnap.exists()) {
+          queryConstraints.push(startAfter(docSnap));
+        }
+      }
 
       return markets;
     }
