@@ -44,7 +44,6 @@ const Card: React.FC<Props> = ({ data, innerRef }) => {
     market,
     markets,
   } = useFetchMarkets(reload, data.name)
-  const { yesBalance, noBalance } = useBalance({ market })
   const { solPrice } = useSolPrice()
 
   // loading state variable
@@ -91,10 +90,10 @@ const Card: React.FC<Props> = ({ data, innerRef }) => {
   }, [market])
 
   const chance = useMemo(() => {
-    const totalBalance = yesBalance + noBalance
-    if (!totalBalance) return 0
-    return Math.round((yesBalance / totalBalance) * 100)
-  }, [yesBalance, noBalance])
+    const totalPrice = yesPrice + noPrice
+    if (!totalPrice) return 0
+    return Math.round((yesPrice / totalPrice) * 100)
+  }, [yesPrice, noPrice])
 
   useEffect(() => {
     setChartData([
@@ -249,7 +248,7 @@ const Card: React.FC<Props> = ({ data, innerRef }) => {
               skeletonHeight={2.5}
             />
           ) : (
-            <>{yesPrice / 1e9}</>
+            <>{numeral(yesPrice / 1e9).format("0.[000000000]")}</>
           )}
         </Button>
         <Button
@@ -268,7 +267,7 @@ const Card: React.FC<Props> = ({ data, innerRef }) => {
               skeletonHeight={2.5}
             />
           ) : (
-            <>{noPrice / 1e9}</>
+            <>{numeral(noPrice / 1e9).format("0.[000000000]")}</>
           )}
         </Button>
       </SimpleGrid>
