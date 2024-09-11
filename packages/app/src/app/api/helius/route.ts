@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { PublicKey } from "@solana/web3.js"
 import { Program } from "@coral-xyz/anchor"
+import { createHash } from "crypto"
 import { Polymeme } from "@/idl/polymeme"
 import { useProgram } from "../servicecs/solana"
 import { MarketModel } from "@/models/Market"
@@ -103,16 +104,18 @@ export async function POST(req: NextRequest) {
       // Update holder model
       const userId = buyer.toString()
 
-      const holder = await HolderModel.get(userId)
+      const holderId = generateUniqueId(userId, marketPda.toString());
+
+      const holder = await HolderModel.get(holderId)
       if (!holder) {
-        await HolderModel.create(userId, {
+        await HolderModel.create(holderId, {
           marketId: marketPda.toString(),
-          userId: userId,
+          userId: buyer.toString(),
           amount: tokensMinted,
           timestamp: Math.floor(new Date().getTime() / 1000),
         })
       } else {
-        await HolderModel.update(userId, {
+        await HolderModel.update(holderId, {
           amount: holder.amount + tokensMinted,
         })
       }
@@ -177,12 +180,14 @@ export async function POST(req: NextRequest) {
       // Update holder model
       const userId = seller.toString()
 
-      const holder = await HolderModel.get(userId)
+      const holderId = generateUniqueId(userId, marketPda.toString());
+
+      const holder = await HolderModel.get(holderId)
       if (!!holder) {
         if (holder.amount - amountToken <= 0) {
-          await HolderModel.delete(userId)
+          await HolderModel.delete(holderId)
         } else {
-          await HolderModel.update(userId, {
+          await HolderModel.update(holderId, {
             amount: holder.amount - amountToken,
           })
         }
@@ -261,3 +266,14 @@ async function waitForFetchingMarketPda(
     "Fetching marketPda is not complemented within the timeout period."
   )
 }
+
+const generateUniqueId = (userId: string, marketId: string): string => {
+  const data = userId + marketId;
+
+  // Create a SHA-256 hash
+  const hash = createHash('sha256');
+  hash.update(data);
+
+  // Return the hash as a hex string (or you can use base64 if you prefer)
+  return hash.digest('hex');
+};

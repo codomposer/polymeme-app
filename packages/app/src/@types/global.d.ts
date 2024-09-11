@@ -72,6 +72,7 @@ declare global {
     noTokenMint: string
     curveParamA: number
     curveParamB: number
+    pot: number
   }
 
   interface IActivity {
