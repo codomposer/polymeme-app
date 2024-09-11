@@ -91,8 +91,13 @@ export const timeAgoFromTimestamp = (timestamp: number): string => {
   const delta = moment.duration(now.diff(pastTime));
 
   if (delta.asHours() < 24) {
-    const hours = Math.floor(delta.asHours());
-    return `${hours} hour${hours !== 1 ? 's' : ''} ago`;
+    if (delta.asHours() < 1) {
+      const mins = Math.floor(delta.asMinutes());
+      return `${mins} m${mins !== 1 ? 's' : ''} ago`;
+    } else {
+      const hours = Math.floor(delta.asHours());
+      return `${hours} hr${hours !== 1 ? 's' : ''} ago`;
+    }
   } else {
     const days = Math.floor(delta.asDays());
     return `${days} day${days !== 1 ? 's' : ''} ago`;
