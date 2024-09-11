@@ -73,6 +73,8 @@ declare global {
     curveParamA: number
     curveParamB: number
     pot: number
+    holders?: number
+    activities?: number
   }
 
   interface IActivity {

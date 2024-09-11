@@ -27,7 +27,7 @@ export const TabMenu: ITabMenu[] = [
   {
     id: 6,
     title: "Most Activity",
-    href: "activity"
+    href: "activities"
   },
   {
     id: 7,
