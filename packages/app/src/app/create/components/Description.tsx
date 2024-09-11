@@ -1,4 +1,4 @@
-import React from "react";
+import React from "react"
 import {
   Accordion,
   AccordionItem,
@@ -10,9 +10,9 @@ import {
   HStack,
   Text,
   VStack,
-} from "@chakra-ui/react";
+} from "@chakra-ui/react"
 
-import { guides, rules } from "@/config/create";
+import { guides, rules } from "@/config/create"
 
 const Description = () => {
   return (
@@ -23,7 +23,7 @@ const Description = () => {
         fontSize={["2xl", "4xl"]}
         mt={["5px", "15px"]}
       >
-        Create a Polymeme Market
+        Create a Mammoth Market
       </Text>
       <VStack
         mt={["10px", "30px"]}
@@ -89,7 +89,7 @@ const Description = () => {
         ))}
       </Accordion>
     </VStack>
-  );
-};
+  )
+}
 
-export default Description;
+export default Description

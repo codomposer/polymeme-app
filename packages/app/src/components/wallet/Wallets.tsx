@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 import {
   VStack,
@@ -10,13 +10,13 @@ import {
   HStack,
   Flex,
   Input,
-} from "@chakra-ui/react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
-import { useWalletModal } from "@solana/wallet-adapter-react-ui";
-import { Check, ChevronDown, Download } from "lucide-react";
-import { shortenWalletAddress } from "@/lib/utils";
-import Link from "next/link";
+} from "@chakra-ui/react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { useWallet } from "@solana/wallet-adapter-react"
+import { useWalletModal } from "@solana/wallet-adapter-react-ui"
+import { Check, ChevronDown, Download } from "lucide-react"
+import { shortenWalletAddress } from "@/lib/utils"
+import Link from "next/link"
 
 const Wallets = () => {
   const {
@@ -27,43 +27,43 @@ const Wallets = () => {
     connecting,
     connected,
     autoConnect,
-  } = useWallet();
-  const { setVisible } = useWalletModal();
+  } = useWallet()
+  const { setVisible } = useWalletModal()
 
-  const [isClient, setIsClient] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [userName, setUserName] = useState<string>("");
-  const [userNameChange, setUserNameChange] = useState<boolean>(false);
+  const [isClient, setIsClient] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [userName, setUserName] = useState<string>("")
+  const [userNameChange, setUserNameChange] = useState<boolean>(false)
 
-  const ref: any = useRef();
+  const ref: any = useRef()
 
   useEffect(() => {
-    setIsClient(true);
-  }, []);
+    setIsClient(true)
+  }, [])
 
   const handleClick = useCallback(async () => {
-    setVisible(true);
-  }, [setVisible]);
+    setVisible(true)
+  }, [setVisible])
 
   const userNameChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setUserNameChange(true);
-    setUserName(e.target.value);
-  };
+    setUserNameChange(true)
+    setUserName(e.target.value)
+  }
 
   useOutsideClick({
     ref: ref,
     handler: () => setIsModalOpen(false),
-  });
+  })
 
   useEffect(() => {
-    setUserName(shortenWalletAddress(publicKey?.toString() || ""));
-  }, [publicKey]);
+    setUserName(shortenWalletAddress(publicKey?.toString() || ""))
+  }, [publicKey])
 
   useEffect(() => {
     if (!connected && autoConnect) {
-      connect();
+      connect()
     }
-  }, [connected, autoConnect, connect]);
+  }, [connected, autoConnect, connect])
 
   return (
     <>
@@ -188,7 +188,7 @@ const Wallets = () => {
                     </HStack>
                     <HStack mt="15px" justifyContent="space-between" w="100%">
                       <Text color="grey.300" decoration="underline">
-                        PolyPoints
+                        MammothPoints
                       </Text>
                       <Text>53</Text>
                     </HStack>
@@ -301,7 +301,7 @@ const Wallets = () => {
               </HStack>
               <HStack mt="15px" justifyContent="space-between" w="100%">
                 <Text color="grey.300" decoration="underline">
-                  PolyPoints
+                  MammothPoints
                 </Text>
                 <Text>53</Text>
               </HStack>
@@ -327,7 +327,7 @@ const Wallets = () => {
         ""
       )}
     </>
-  );
-};
+  )
+}
 
-export default Wallets;
+export default Wallets
