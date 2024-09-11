@@ -1,4 +1,4 @@
-import React from "react";
+import React from "react"
 import {
   Button,
   HStack,
@@ -11,9 +11,9 @@ import {
   Tabs,
   Text,
   VStack,
-} from "@chakra-ui/react";
-import { shortenWalletAddress } from "@/lib/utils";
-import { allLogs, last7Dayslog, tasks } from "@/mockup";
+} from "@chakra-ui/react"
+import { shortenWalletAddress } from "@/lib/utils"
+import { allLogs, last7Dayslog, tasks } from "@/mockup"
 
 const page = () => {
   return (
@@ -31,11 +31,11 @@ const page = () => {
           fontWeight="semiBold"
           fontSize={["xl", "2xl"]}
         >
-          PolyPoints Leaderboard
+          MammothPoints Leaderboard
         </Text>
         <Text fontSize={["md", "lg"]}>
-          Earn weekly PolyPoints by completing tasks, then redeem them for rev
-          share rewards in Solana!
+          Earn weekly MammothPoints by completing tasks, then redeem them for
+          rev share rewards in Solana!
         </Text>
         <VStack
           w="100%"
@@ -209,7 +209,7 @@ const page = () => {
         </TabPanels>
       </Tabs>
     </SimpleGrid>
-  );
-};
+  )
+}
 
-export default page;
+export default page

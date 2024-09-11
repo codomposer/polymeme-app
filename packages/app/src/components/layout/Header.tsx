@@ -1,7 +1,7 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import Link from "next/link"
+import React, { useEffect, useState } from "react"
 import {
   Box,
   Button,
@@ -12,21 +12,21 @@ import {
   Text,
   useMediaQuery,
   VStack,
-} from "@chakra-ui/react";
-import { Menu, SquarePen } from "lucide-react";
-import Container from "../Container";
-import Wallets from "../wallet/Wallets";
+} from "@chakra-ui/react"
+import { Menu, SquarePen } from "lucide-react"
+import Container from "../Container"
+import Wallets from "../wallet/Wallets"
 
 const Header = () => {
-  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
-  const [toggle, setToggle] = useState<boolean>(false);
-  const handleToggle = () => setToggle((prev) => !prev);
+  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)")
+  const [toggle, setToggle] = useState<boolean>(false)
+  const handleToggle = () => setToggle((prev) => !prev)
 
   useEffect(() => {
     if (isLargerThan1024) {
-      setToggle(false);
+      setToggle(false)
     }
-  }, [isLargerThan1024]);
+  }, [isLargerThan1024])
 
   return (
     <>
@@ -50,7 +50,7 @@ const Header = () => {
             mx="auto"
           >
             <Link href="/">
-              <Image src="/icons/logo.png" alt="logo" w={160} h="36px" />
+              <Image src="/icons/logo.png" alt="logo" h="36px" />
             </Link>
             <HStack spacing={5} display={{ base: "none", lg: "flex" }}>
               <HStack spacing={0}>
@@ -168,7 +168,7 @@ const Header = () => {
         </VStack>
       )}
     </>
-  );
-};
+  )
+}
 
-export default Header;
+export default Header

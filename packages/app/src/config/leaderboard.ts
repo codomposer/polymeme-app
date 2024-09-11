@@ -2,32 +2,32 @@ export const tasks: ITask[] = [
   {
     id: 1,
     title: "🚀 Create a market",
-    content: "50 PolyPoints"
+    content: "50 MammothPoints"
   },
   {
     id: 2,
     title: "🤑 Bet 3.0 SOL or more",
-    content: "50 PolyPoints"
+    content: "50 MammothPoints"
   },
   {
     id: 3,
     title: "💸 Bet 1.0-3.0 SOL",
-    content: "30 PolyPoints"
+    content: "30 MammothPoints"
   },
   {
     id: 4,
     title: "💰 Bet 0.5-1.0 SOL",
-    content: "10 PolyPoints"
+    content: "10 MammothPoints"
   },
   {
     id: 5,
     title: "🪙 Bet 0.1-0.5 SOL",
-    content: "5 PolyPoints"
+    content: "5 MammothPoints"
   },
   {
     id: 6,
     title: "😋 Post a comment",
-    content: "1 PolyPoints"
+    content: "1 MammothPoints"
   },
 ]
 
