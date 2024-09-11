@@ -78,14 +78,13 @@ declare global {
   }
 
   interface IActivity {
-    id: number
-    address: string
-    type: string // "bought", "sold"
-    token: string // "yes", "no"
-    tokenAmount: number
-    solAmount: string
-    totalSol: string
-    time: string
+    id?: string
+    userId: string
+    amount: number
+    type: string // "buy", "sell"
+    queryTokenMint: string
+    solAmount: number
+    timestamp: number
   }
 
   interface IReply {

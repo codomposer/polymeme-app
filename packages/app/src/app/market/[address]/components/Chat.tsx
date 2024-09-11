@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from "react"
 import {
   Box,
   Button,
@@ -11,29 +11,66 @@ import {
   Text,
   Textarea,
   VStack,
-} from "@chakra-ui/react";
-import { SquareArrowOutUpRight } from "lucide-react";
-import { activities, comments } from "@/mockup";
-import { shortenWalletAddress } from "@/lib/utils";
+} from "@chakra-ui/react"
+import numeral from "numeral"
+import { SquareArrowOutUpRight } from "lucide-react"
+import { comments } from "@/mockup"
+import { shortenWalletAddress, timeAgoFromTimestamp } from "@/lib/utils"
+import { useQuery } from "@tanstack/react-query"
+import useCustomToast from "@/hooks/useCustomToast"
+import { getActivities } from "@/services/activites"
+import Link from "next/link"
+import { ENVIRONMENT } from "@/config"
 
-const Chat = () => {
-  const [tabIndex, setTabIndex] = useState<number>(0);
-  const [value, setValue] = useState<string>("");
-  const [showReply, setShowReply] = useState<number[]>([]);
+interface Props {
+  address: string
+  market: IMarket | undefined
+}
+
+const Chat: React.FC<Props> = ({ address, market }) => {
+  const [tabIndex, setTabIndex] = useState<number>(0)
+  const [value, setValue] = useState<string>("")
+  const [showReply, setShowReply] = useState<number[]>([])
+  const { showToast } = useCustomToast()
 
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    let inputValue = e.target.value;
-    setValue(inputValue);
-  };
+    let inputValue = e.target.value
+    setValue(inputValue)
+  }
 
   const handleReply = (id: number) => {
     if (showReply.find((num) => num === id)) {
-      const newArray = [...showReply].filter((item) => item !== id);
-      setShowReply(newArray);
+      const newArray = [...showReply].filter((item) => item !== id)
+      setShowReply(newArray)
     } else {
-      setShowReply((prev) => [...prev, id]);
+      setShowReply((prev) => [...prev, id])
     }
-  };
+  }
+
+  const loadingActivities = async () => {
+    try {
+      if (!address) return
+      const res = await getActivities(address)
+      return res
+    } catch (err) {
+      showToast("error", {
+        title: "Activities fetching issue.",
+        description: "",
+      })
+    }
+  }
+
+  const {
+    data: activitiesData,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["activities"],
+    queryFn: loadingActivities,
+    refetchInterval: 5000,
+  })
+
+  console.log("activitiesData", activitiesData)
 
   return (
     <Tabs w="100%" onChange={(index: number) => setTabIndex(index)}>
@@ -62,60 +99,88 @@ const Chat = () => {
 
       <TabPanels>
         <TabPanel py={[3, 5]} px={0}>
-          {activities.map((item: IActivity) => (
-            <>
-              <HStack
-                h="60px"
-                borderBottom="1px solid"
-                display={["none", "flex"]}
-                key={`activity-${item.id}`}
-                borderBottomColor="grey.500"
-                justifyContent="space-between"
-              >
-                <HStack gap={1} fontWeight="500">
-                  <Text>
-                    {shortenWalletAddress(item.address)} {item.type}
-                  </Text>
-                  <Text color={item.token === "yes" ? "green" : "red"}>
-                    {item.tokenAmount} {item.token}
-                  </Text>
-                  <Text>at {item.solAmount} SOL</Text>
-                  <Text color="grey.300">({item.totalSol} SOL)</Text>
-                </HStack>
-                <HStack gap="15px" color="grey.300">
-                  <Text>{item.time}</Text>
-                  <SquareArrowOutUpRight size={18} cursor="pointer" />
-                </HStack>
-              </HStack>
-
-              <VStack
-                w="100%"
-                py="5px"
-                gap="3px"
-                borderBottom="1px solid"
-                display={["flex", "none"]}
-                key={`activity-${item.id}`}
-                borderBottomColor="grey.500"
-              >
-                <HStack w="100%" gap={1}>
-                  <Text>
-                    {shortenWalletAddress(item.address)} {item.type}
-                  </Text>
-                  <Text color={item.token === "yes" ? "green" : "red"}>
-                    {item.tokenAmount} {item.token}
-                  </Text>
-                </HStack>
-                <HStack w="100%" gap={1} justifyContent="space-between">
-                  <Text>at {item.solAmount} SOL</Text>
-                  <Text color="grey.300">({item.totalSol} SOL)</Text>
+          {!!activitiesData &&
+            activitiesData.map((item: IActivity) => (
+              <>
+                <HStack
+                  h="60px"
+                  borderBottom="1px solid"
+                  display={["none", "flex"]}
+                  key={`activity-${item.id}`}
+                  borderBottomColor="grey.500"
+                  justifyContent="space-between"
+                >
+                  <HStack gap={1} fontWeight="500">
+                    <Text>
+                      {shortenWalletAddress(item.userId)}{" "}
+                      {item.type == "buy" ? "bought" : "Sold"}
+                    </Text>
+                    <Text
+                      color={
+                        item.queryTokenMint === market?.yesTokenMint
+                          ? "green"
+                          : "red"
+                      }
+                    >
+                      {numeral(item.amount / 1e9).format("0,0")}{" "}
+                      {item.queryTokenMint === market?.yesTokenMint
+                        ? "Yes"
+                        : "No"}
+                    </Text>
+                    <Text>at {item.solAmount / item.amount} SOL</Text>
+                    <Text color="grey.300">({item.solAmount / 1e9} SOL)</Text>
+                  </HStack>
                   <HStack gap="15px" color="grey.300">
-                    <Text>{item.time}</Text>
-                    <SquareArrowOutUpRight size={18} cursor="pointer" />
+                    <Text>{timeAgoFromTimestamp(item.timestamp)}</Text>
+                    <Link
+                      href={`https://explorer.solana.com/tx/${item.id || ""}${
+                        ENVIRONMENT === "dev" && "?cluster=devnet"
+                      }`}
+                      target="_blank"
+                    >
+                      <SquareArrowOutUpRight size={18} cursor="pointer" />
+                    </Link>
                   </HStack>
                 </HStack>
-              </VStack>
-            </>
-          ))}
+
+                <VStack
+                  w="100%"
+                  py="5px"
+                  gap="3px"
+                  borderBottom="1px solid"
+                  display={["flex", "none"]}
+                  key={`activity-${item.id}`}
+                  borderBottomColor="grey.500"
+                >
+                  <HStack w="100%" gap={1}>
+                    <Text>
+                      {shortenWalletAddress(item.userId)}{" "}
+                      {item.type == "buy" ? "bought" : "Sold"}
+                    </Text>
+                    <Text
+                      color={
+                        item.queryTokenMint === market?.yesTokenMint
+                          ? "green"
+                          : "red"
+                      }
+                    >
+                      {numeral(item.amount / 1e9).format("0,0")}{" "}
+                      {item.queryTokenMint === market?.yesTokenMint
+                        ? "Yes"
+                        : "No"}
+                    </Text>
+                  </HStack>
+                  <HStack w="100%" gap={1} justifyContent="space-between">
+                    <Text>at {item.solAmount / item.amount} SOL</Text>
+                    <Text color="grey.300">({item.solAmount / 1e9} SOL)</Text>
+                    <HStack gap="15px" color="grey.300">
+                      <Text>{timeAgoFromTimestamp(item.timestamp)}</Text>
+                      <SquareArrowOutUpRight size={18} cursor="pointer" />
+                    </HStack>
+                  </HStack>
+                </VStack>
+              </>
+            ))}
         </TabPanel>
 
         <TabPanel py={[3, 5]} px={0}>
@@ -244,7 +309,7 @@ const Chat = () => {
         </TabPanel>
       </TabPanels>
     </Tabs>
-  );
-};
+  )
+}
 
-export default Chat;
+export default Chat
