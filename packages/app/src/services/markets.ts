@@ -24,6 +24,7 @@ export const getTopMarkets = async () => {
 
     const queryConstraints: QueryConstraint[] = [];
 
+    queryConstraints.push(orderBy("outcomeResolved", "asc"));
     queryConstraints.push(limit(6));
 
     const marketsQuery = query(marketsRef, ...queryConstraints);
