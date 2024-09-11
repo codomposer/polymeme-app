@@ -183,7 +183,7 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
       setIsValidated(true);
     } catch (err) {
       showToast("error", {
-        title: "Adress validation was failed.",
+        title: "Address validation was failed.",
         description: "",
       });
     } finally {
