@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { PublicKey } from "@solana/web3.js"
 import { Program } from "@coral-xyz/anchor"
+import { createHash } from "crypto"
 import { Polymeme } from "@/idl/polymeme"
 import { useProgram } from "../servicecs/solana"
 import { MarketModel } from "@/models/Market"
@@ -54,10 +55,11 @@ export async function POST(req: NextRequest) {
     }
 
     if (txdetails?.meta?.logMessages?.some((log: any) => log.includes("Buy"))) {
+      // Fetch buy log information
       const logs = txdetails.meta.logMessages
 
       let buyer = ""
-      let market = ""
+      let marketPda = ""
       let tokenMint = ""
       let amountSOL = 0
       let tokensMinted = 0
@@ -67,7 +69,7 @@ export async function POST(req: NextRequest) {
           buyer = log.split("Buyer: ")[1]
         }
         if (log.includes("Market:")) {
-          market = log.split("Market: ")[1]
+          marketPda = log.split("Market: ")[1]
         }
         if (log.includes("Token Mint:")) {
           tokenMint = log.split("Token Mint: ")[1]
@@ -82,46 +84,67 @@ export async function POST(req: NextRequest) {
 
       console.log("buy", {
         buyer,
-        market,
+        marketPda,
         tokenMint,
         amountSOL,
         tokensMinted,
       })
 
+      // Update Activity Model
       await ActivityModel.create(signature, {
         type: "buy",
         userId: buyer.toString(),
-        marketId: market.toString(),
+        marketId: marketPda.toString(),
         queryTokenMint: tokenMint.toString(),
         solAmount: amountSOL,
         amount: tokensMinted,
         timestamp: Math.floor(new Date().getTime() / 1000),
       })
 
+      // Update holder model
       const userId = buyer.toString()
 
-      const holder = await HolderModel.get(userId)
+      const holderId = generateUniqueId(userId, marketPda.toString())
+
+      const holder = await HolderModel.get(holderId)
       if (!holder) {
-        await HolderModel.create(userId, {
-          marketId: market.toString(),
-          userId: userId,
+        await HolderModel.create(holderId, {
+          marketId: marketPda.toString(),
+          userId: buyer.toString(),
           amount: tokensMinted,
           timestamp: Math.floor(new Date().getTime() / 1000),
         })
       } else {
-        await HolderModel.update(userId, {
+        await HolderModel.update(holderId, {
           amount: holder.amount + tokensMinted,
         })
       }
+
+      // Fetch market info to update sol_liquidity_pool
+      const market = await waitForFetchingMarketPda(
+        program,
+        new PublicKey(marketPda)
+      )
+      console.log("market", market)
+
+      // Update Market Model
+      const currentMarket = await MarketModel.get(marketPda.toString())
+      await MarketModel.update(marketPda.toString(), {
+        pot: market.solLiquidityPool.toNumber(),
+        holders:
+          !!currentMarket && !holder ? (currentMarket.holders || 0) + 1 : 0,
+        activities: !!currentMarket ? (currentMarket.activities || 0) + 1 : 0,
+      })
     }
 
     if (
       txdetails?.meta?.logMessages?.some((log: any) => log.includes("Sell"))
     ) {
+      // Fetch buy log information
       const logs = txdetails.meta.logMessages
 
       let seller = ""
-      let market = ""
+      let marketPda = ""
       let tokenMint = ""
       let amountToken = 0
       let amountSOL = 0
@@ -131,7 +154,7 @@ export async function POST(req: NextRequest) {
           seller = log.split("Seller: ")[1]
         }
         if (log.includes("Market:")) {
-          market = log.split("Market: ")[1]
+          marketPda = log.split("Market: ")[1]
         }
         if (log.includes("Token Mint:")) {
           tokenMint = log.split("Token Mint: ")[1]
@@ -146,34 +169,58 @@ export async function POST(req: NextRequest) {
 
       console.log("Sell", {
         seller,
-        market,
+        marketPda,
         tokenMint,
         amountToken,
         amountSOL,
       })
 
+      // Update Activity Model
       await ActivityModel.create(signature, {
         type: "sell",
         userId: seller.toString(),
-        marketId: market.toString(),
+        marketId: marketPda.toString(),
         queryTokenMint: tokenMint.toString(),
         solAmount: amountSOL,
         amount: amountToken,
         timestamp: Math.floor(new Date().getTime() / 1000),
       })
 
+      // Update holder model
       const userId = seller.toString()
 
-      const holder = await HolderModel.get(userId)
+      const holderId = generateUniqueId(userId, marketPda.toString())
+
+      const holder = await HolderModel.get(holderId)
+      let removeHolderFlag = false
       if (!!holder) {
         if (holder.amount - amountToken <= 0) {
-          await HolderModel.delete(userId)
+          await HolderModel.delete(holderId)
+          removeHolderFlag = true
         } else {
-          await HolderModel.update(userId, {
+          await HolderModel.update(holderId, {
             amount: holder.amount - amountToken,
           })
         }
       }
+
+      // Fetch market info to update sol_liquidity_pool
+      const market = await waitForFetchingMarketPda(
+        program,
+        new PublicKey(marketPda)
+      )
+      console.log("market", market)
+
+      // Update Market Model
+      const currentMarket = await MarketModel.get(marketPda.toString())
+      await MarketModel.update(marketPda.toString(), {
+        pot: market.solLiquidityPool.toNumber(),
+        holders:
+          !!currentMarket && !!removeHolderFlag
+            ? (currentMarket.holders || 0) - 1
+            : 0,
+        activities: !!currentMarket ? (currentMarket.activities || 0) + 1 : 0,
+      })
     }
 
     return NextResponse.json({ success: true }, { status: 200 })
@@ -240,4 +287,15 @@ async function waitForFetchingMarketPda(
   throw new Error(
     "Fetching marketPda is not complemented within the timeout period."
   )
+}
+
+const generateUniqueId = (userId: string, marketId: string): string => {
+  const data = userId + marketId
+
+  // Create a SHA-256 hash
+  const hash = createHash("sha256")
+  hash.update(data)
+
+  // Return the hash as a hex string (or you can use base64 if you prefer)
+  return hash.digest("hex")
 }

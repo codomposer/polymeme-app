@@ -17,7 +17,7 @@ export const TabMenu: ITabMenu[] = [
   {
     id: 4,
     title: "Largest Pot",
-    href: "largest"
+    href: "pot"
   },
   {
     id: 5,
