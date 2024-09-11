@@ -1,11 +1,21 @@
-import { BN, Program } from '@coral-xyz/anchor';
-import { WalletContextState } from '@solana/wallet-adapter-react';
-import { Keypair, PublicKey, Transaction } from '@solana/web3.js';
-import { Polymeme } from '@/idl/polymeme';
-import { getBuyInstruction, getCreatePredictionInstruction, getInitializeVaultInstruction, getResolveOutcomeInstruction, getSellInstruction, getUpdateVaultInstruction, getWithdrawInstruction } from './instructions';
-import { createAssociatedTokenAccountInstruction, getAssociatedTokenAddressSync } from '@solana/spl-token';
-import { getVaultPda, waitForTransactionConfirmation } from './utils';
-
+import { BN, Program } from "@coral-xyz/anchor";
+import { WalletContextState } from "@solana/wallet-adapter-react";
+import { Keypair, PublicKey, Transaction } from "@solana/web3.js";
+import { Polymeme } from "@/idl/idl.devnet";
+import {
+  getBuyInstruction,
+  getCreatePredictionInstruction,
+  getInitializeVaultInstruction,
+  getResolveOutcomeInstruction,
+  getSellInstruction,
+  getUpdateVaultInstruction,
+  getWithdrawInstruction
+} from "./instructions";
+import {
+  createAssociatedTokenAccountInstruction,
+  getAssociatedTokenAddressSync
+} from "@solana/spl-token";
+import { getVaultPda, waitForTransactionConfirmation } from "./utils";
 
 export async function initializeVault(
   wallet: WalletContextState,
@@ -13,17 +23,28 @@ export async function initializeVault(
   feeWallet: PublicKey,
   backendWallet: PublicKey,
   creationFee: BN,
-  swapFeePercent: number,
+  swapFeePercent: number
 ) {
   if (!wallet.publicKey) return;
   try {
     const transaction = new Transaction();
 
     transaction.add(
-      await getInitializeVaultInstruction(program, wallet.publicKey, feeWallet, backendWallet, new BN(creationFee), swapFeePercent)
+      await getInitializeVaultInstruction(
+        program,
+        wallet.publicKey,
+        feeWallet,
+        backendWallet,
+        new BN(creationFee),
+        swapFeePercent
+      )
     );
 
-    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
+    const txSignature = await wallet.sendTransaction(
+      transaction,
+      program.provider.connection,
+      { skipPreflight: true }
+    );
     await waitForTransactionConfirmation(program, txSignature);
     console.log("txSignature", txSignature);
     return txSignature;
@@ -39,17 +60,28 @@ export async function updateVault(
   feeWallet: PublicKey,
   backendWallet: PublicKey,
   creationFee: BN,
-  swapFeePercent: number,
+  swapFeePercent: number
 ) {
   if (!wallet.publicKey) return;
   try {
     const transaction = new Transaction();
 
     transaction.add(
-      await getUpdateVaultInstruction(program, wallet.publicKey, feeWallet, backendWallet, new BN(creationFee), swapFeePercent)
+      await getUpdateVaultInstruction(
+        program,
+        wallet.publicKey,
+        feeWallet,
+        backendWallet,
+        new BN(creationFee),
+        swapFeePercent
+      )
     );
 
-    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
+    const txSignature = await wallet.sendTransaction(
+      transaction,
+      program.provider.connection,
+      { skipPreflight: true }
+    );
     await waitForTransactionConfirmation(program, txSignature);
     console.log("txSignature", txSignature);
     return txSignature;
@@ -69,7 +101,7 @@ export async function createPrediction(
   query: number,
   target: BN,
   curveParamA: BN,
-  curveParamB: BN,
+  curveParamB: BN
 ) {
   if (!wallet.publicKey) return;
   try {
@@ -95,11 +127,15 @@ export async function createPrediction(
         noTokenMint,
         expiresAt,
         curveParamA,
-        curveParamB,
+        curveParamB
       )
     );
 
-    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: false, signers: [yesTokenKp, noTokenKp] });
+    const txSignature = await wallet.sendTransaction(
+      transaction,
+      program.provider.connection,
+      { skipPreflight: false, signers: [yesTokenKp, noTokenKp] }
+    );
 
     await waitForTransactionConfirmation(program, txSignature);
     console.log("txSignature", txSignature);
@@ -117,7 +153,7 @@ export async function buy(
   market: PublicKey,
   feeWallet: PublicKey,
   tokenMint: PublicKey,
-  amount: BN,
+  amount: BN
 ) {
   if (!wallet.publicKey) return;
   try {
@@ -126,15 +162,31 @@ export async function buy(
     const ataData = await program.provider.connection.getAccountInfo(buyerAta);
     if (!ataData) {
       transaction.add(
-        createAssociatedTokenAccountInstruction(wallet.publicKey, buyerAta, wallet.publicKey, tokenMint)
+        createAssociatedTokenAccountInstruction(
+          wallet.publicKey,
+          buyerAta,
+          wallet.publicKey,
+          tokenMint
+        )
       );
     }
 
     transaction.add(
-      await getBuyInstruction(program, wallet.publicKey, market, feeWallet, tokenMint, amount)
+      await getBuyInstruction(
+        program,
+        wallet.publicKey,
+        market,
+        feeWallet,
+        tokenMint,
+        amount
+      )
     );
 
-    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
+    const txSignature = await wallet.sendTransaction(
+      transaction,
+      program.provider.connection,
+      { skipPreflight: true }
+    );
 
     await waitForTransactionConfirmation(program, txSignature);
     console.log("txSignature", txSignature);
@@ -152,24 +204,43 @@ export async function sell(
   market: PublicKey,
   feeWallet: PublicKey,
   tokenMint: PublicKey,
-  amount: BN,
+  amount: BN
 ) {
   if (!wallet.publicKey) return;
   try {
     const transaction = new Transaction();
-    const sellerAta = getAssociatedTokenAddressSync(tokenMint, wallet.publicKey);
+    const sellerAta = getAssociatedTokenAddressSync(
+      tokenMint,
+      wallet.publicKey
+    );
     const ataData = await program.provider.connection.getAccountInfo(sellerAta);
     if (!ataData) {
       transaction.add(
-        createAssociatedTokenAccountInstruction(wallet.publicKey, sellerAta, wallet.publicKey, tokenMint)
+        createAssociatedTokenAccountInstruction(
+          wallet.publicKey,
+          sellerAta,
+          wallet.publicKey,
+          tokenMint
+        )
       );
     }
 
     transaction.add(
-      await getSellInstruction(program, wallet.publicKey, market, feeWallet, tokenMint, amount)
+      await getSellInstruction(
+        program,
+        wallet.publicKey,
+        market,
+        feeWallet,
+        tokenMint,
+        amount
+      )
     );
 
-    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
+    const txSignature = await wallet.sendTransaction(
+      transaction,
+      program.provider.connection,
+      { skipPreflight: true }
+    );
 
     await waitForTransactionConfirmation(program, txSignature);
     console.log("txSignature", txSignature);
@@ -185,25 +256,42 @@ export async function withdraw(
   wallet: WalletContextState,
   program: Program<Polymeme>,
   market: PublicKey,
-  winTokenMint: PublicKey,
+  winTokenMint: PublicKey
 ) {
   if (!wallet.publicKey) return;
   try {
     const transaction = new Transaction();
 
-    const winnerAta = getAssociatedTokenAddressSync(winTokenMint, wallet.publicKey);
+    const winnerAta = getAssociatedTokenAddressSync(
+      winTokenMint,
+      wallet.publicKey
+    );
     const ataData = await program.provider.connection.getAccountInfo(winnerAta);
     if (!ataData) {
       transaction.add(
-        createAssociatedTokenAccountInstruction(wallet.publicKey, winnerAta, wallet.publicKey, winTokenMint)
+        createAssociatedTokenAccountInstruction(
+          wallet.publicKey,
+          winnerAta,
+          wallet.publicKey,
+          winTokenMint
+        )
       );
     }
 
     transaction.add(
-      await getWithdrawInstruction(program, wallet.publicKey, market, winTokenMint)
+      await getWithdrawInstruction(
+        program,
+        wallet.publicKey,
+        market,
+        winTokenMint
+      )
     );
 
-    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
+    const txSignature = await wallet.sendTransaction(
+      transaction,
+      program.provider.connection,
+      { skipPreflight: true }
+    );
 
     await waitForTransactionConfirmation(program, txSignature);
     console.log("txSignature", txSignature);
@@ -219,17 +307,26 @@ export async function resolveOutcome(
   wallet: WalletContextState,
   program: Program<Polymeme>,
   market: PublicKey,
-  yesOrNo: boolean,
+  yesOrNo: boolean
 ) {
   if (!wallet.publicKey) return;
   try {
     const transaction = new Transaction();
 
     transaction.add(
-      await getResolveOutcomeInstruction(program, wallet.publicKey, market, yesOrNo)
+      await getResolveOutcomeInstruction(
+        program,
+        wallet.publicKey,
+        market,
+        yesOrNo
+      )
     );
 
-    const txSignature = await wallet.sendTransaction(transaction, program.provider.connection, { skipPreflight: true });
+    const txSignature = await wallet.sendTransaction(
+      transaction,
+      program.provider.connection,
+      { skipPreflight: true }
+    );
 
     await waitForTransactionConfirmation(program, txSignature);
     console.log("txSignature", txSignature);
