@@ -104,7 +104,7 @@ export async function POST(req: NextRequest) {
       // Update holder model
       const userId = buyer.toString()
 
-      const holderId = generateUniqueId(userId, marketPda.toString());
+      const holderId = generateUniqueId(userId, marketPda.toString())
 
       const holder = await HolderModel.get(holderId)
       if (!holder) {
@@ -120,16 +120,20 @@ export async function POST(req: NextRequest) {
         })
       }
 
-      // Fetch market info to update sol_liquidity_pool 
-      const market = await waitForFetchingMarketPda(program, new PublicKey(marketPda))
+      // Fetch market info to update sol_liquidity_pool
+      const market = await waitForFetchingMarketPda(
+        program,
+        new PublicKey(marketPda)
+      )
       console.log("market", market)
 
       // Update Market Model
       const currentMarket = await MarketModel.get(marketPda.toString())
       await MarketModel.update(marketPda.toString(), {
         pot: market.solLiquidityPool.toNumber(),
-        holders: currentMarket ? (!holder && currentMarket.holders + 1) : 0,
-        activities: currentMarket ? (currentMarket.activities + 1) : 0,
+        holders:
+          !!currentMarket && !holder ? (currentMarket.holders || 0) + 1 : 0,
+        activities: !!currentMarket ? (currentMarket.activities || 0) + 1 : 0,
       })
     }
 
@@ -185,7 +189,7 @@ export async function POST(req: NextRequest) {
       // Update holder model
       const userId = seller.toString()
 
-      const holderId = generateUniqueId(userId, marketPda.toString());
+      const holderId = generateUniqueId(userId, marketPda.toString())
 
       const holder = await HolderModel.get(holderId)
       let removeHolderFlag = false
@@ -200,16 +204,22 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // Fetch market info to update sol_liquidity_pool 
-      const market = await waitForFetchingMarketPda(program, new PublicKey(marketPda))
+      // Fetch market info to update sol_liquidity_pool
+      const market = await waitForFetchingMarketPda(
+        program,
+        new PublicKey(marketPda)
+      )
       console.log("market", market)
 
       // Update Market Model
       const currentMarket = await MarketModel.get(marketPda.toString())
       await MarketModel.update(marketPda.toString(), {
         pot: market.solLiquidityPool.toNumber(),
-        holders: currentMarket ? (removeHolderFlag && currentMarket.holders - 1) : 0,
-        activities: currentMarket ? (currentMarket.activities + 1) : 0,
+        holders:
+          !!currentMarket && !!removeHolderFlag
+            ? (currentMarket.holders || 0) - 1
+            : 0,
+        activities: !!currentMarket ? (currentMarket.activities || 0) + 1 : 0,
       })
     }
 
@@ -246,7 +256,7 @@ async function waitForTransactionConfirmation(
       if (transaction) {
         return transaction
       }
-    } catch (error) { }
+    } catch (error) {}
 
     await new Promise((resolve) => setTimeout(resolve, pollingInterval))
   }
@@ -269,7 +279,7 @@ async function waitForFetchingMarketPda(
       if (market) {
         return market
       }
-    } catch (error) { }
+    } catch (error) {}
 
     await new Promise((resolve) => setTimeout(resolve, pollingInterval))
   }
@@ -280,12 +290,12 @@ async function waitForFetchingMarketPda(
 }
 
 const generateUniqueId = (userId: string, marketId: string): string => {
-  const data = userId + marketId;
+  const data = userId + marketId
 
   // Create a SHA-256 hash
-  const hash = createHash('sha256');
-  hash.update(data);
+  const hash = createHash("sha256")
+  hash.update(data)
 
   // Return the hash as a hex string (or you can use base64 if you prefer)
-  return hash.digest('hex');
-};
+  return hash.digest("hex")
+}
