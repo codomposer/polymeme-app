@@ -15,13 +15,13 @@ require("dotenv").config();
 // Your web app's Firebase configuration
 
 const firebaseConfigLocal = {
-  apiKey: "AIzaSyC2-kN8WUFVr6OlG5hTovcYhQj_1iGWHus",
-  authDomain: "polymeme-development.firebaseapp.com",
-  projectId: "polymeme-development",
-  storageBucket: "polymeme-development.appspot.com",
-  messagingSenderId: "186281270199",
-  appId: "1:186281270199:web:5b88acc35c0945ca2a2632",
-  measurementId: "G-W0GWY6CKEG"
+  apiKey: "AIzaSyDlHcQXM9Y29ayOg18EHwGie4cNftd1G_8",
+  authDomain: "local-polymeme.firebaseapp.com",
+  projectId: "local-polymeme",
+  storageBucket: "local-polymeme.appspot.com",
+  messagingSenderId: "878148591687",
+  appId: "1:878148591687:web:97ef9ffc29d45b538d1162",
+  measurementId: "G-X4FWC7LPTT"
 };
 const firebaseConfigDevelopment = {
   apiKey: "AIzaSyC2-kN8WUFVr6OlG5hTovcYhQj_1iGWHus",
@@ -34,23 +34,23 @@ const firebaseConfigDevelopment = {
 };
 
 const firebaseConfigStaging = {
-  apiKey: "AIzaSyC2-kN8WUFVr6OlG5hTovcYhQj_1iGWHus",
-  authDomain: "polymeme-development.firebaseapp.com",
-  projectId: "polymeme-development",
-  storageBucket: "polymeme-development.appspot.com",
-  messagingSenderId: "186281270199",
-  appId: "1:186281270199:web:5b88acc35c0945ca2a2632",
-  measurementId: "G-W0GWY6CKEG"
+  apiKey: "AIzaSyDAyOnMVZBiKFVbUYsoAn2y8avDckcRfoI",
+  authDomain: "mammoth-staging.firebaseapp.com",
+  projectId: "mammoth-staging",
+  storageBucket: "mammoth-staging.appspot.com",
+  messagingSenderId: "328660969065",
+  appId: "1:328660969065:web:5b3f35fabab2f1c420a4f8",
+  measurementId: "G-PCTPGHVMG6"
 };
 
 const firebaseConfigProduction = {
-  apiKey: "AIzaSyC2-kN8WUFVr6OlG5hTovcYhQj_1iGWHus",
-  authDomain: "polymeme-development.firebaseapp.com",
-  projectId: "polymeme-development",
-  storageBucket: "polymeme-development.appspot.com",
-  messagingSenderId: "186281270199",
-  appId: "1:186281270199:web:5b88acc35c0945ca2a2632",
-  measurementId: "G-W0GWY6CKEG"
+  apiKey: "AIzaSyBA4vuChDzIZlJqT5y3k9cuNaRwquJD1GI",
+  authDomain: "mammoth-production.firebaseapp.com",
+  projectId: "mammoth-production",
+  storageBucket: "mammoth-production.appspot.com",
+  messagingSenderId: "992407060758",
+  appId: "1:992407060758:web:6863599e05fa829126d037",
+  measurementId: "G-ZZ2S7N9RS0"
 };
 
 const envs = [
