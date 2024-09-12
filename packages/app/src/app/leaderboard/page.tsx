@@ -12,15 +12,28 @@ import {
   TabPanels,
   Tabs,
   Text,
+  useDisclosure,
   VStack,
 } from "@chakra-ui/react";
-import { LoaderCircle } from "lucide-react";
+import {
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalFooter,
+  ModalBody,
+  ModalCloseButton,
+} from "@chakra-ui/react";
+import { Copy, LoaderCircle, SquareArrowOutUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { shortenWalletAddress } from "@/lib/utils";
 import { tasks } from "@/mockup";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { getLeaderBoard, getPointByUserId } from "@/services/points";
 import useCustomToast from "@/hooks/useCustomToast";
+import numeral from "numeral";
+import { getPointClaim } from "@/apis/profile";
+import { ENVIRONMENT } from "@/config";
 
 const page = () => {
   const { publicKey } = useWallet();
@@ -29,6 +42,7 @@ const page = () => {
   const [pastWeek, setPastWeek] = useState<IProfile[] | null>(null);
   const [allTime, setAllTime] = useState<IProfile[] | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   const { showToast } = useCustomToast();
 
@@ -64,6 +78,58 @@ const page = () => {
     if (!publicKey) return;
     getPointsInfo(publicKey.toString());
   }, [publicKey]);
+
+  const openModal = () => {
+    if (!profile?.pointsTotal) {
+      showToast("error", {
+        title: "You don't have enough points to claim",
+        description: "",
+      });
+      return;
+    }
+    
+    onOpen();
+  };
+
+  const handleWithdraw = async () => {
+    if (!publicKey) {
+      showToast("error", {
+        title: "Please connect wallet",
+        description: "",
+      });
+      return;
+    }
+
+    if (!profile?.pointsTotal) {
+      showToast("error", {
+        title: "You don't have enough points to claim",
+        description: "",
+      });
+      return;
+    }
+
+    try {
+      showToast("info", {
+        title: "It will take some time to claim",
+        description: "",
+      });
+
+      const res = await getPointClaim(publicKey?.toString());
+      showToast("success", {
+        title: "Claimed successfully",
+        description: `https://explorer.solana.com/tx/${res.txSignature || ""}${
+          ENVIRONMENT === "dev" && "?cluster=devnet"
+        }`,
+      });
+    } catch (err) {
+      showToast("error", {
+        title: "Failed to get claim",
+        description: "",
+      });
+    } finally {
+      onClose();
+    }
+  };
 
   return (
     <SimpleGrid columns={[1, 1, 2]} gap={["30px", "75px"]} py={[5, 10]}>
@@ -112,6 +178,7 @@ const page = () => {
             color="white"
             size={["md", "lg"]}
             _hover={{ opacity: "0.9" }}
+            onClick={openModal}
           >
             <Text fontSize="15px" fontWeight="semiBold">
               Claim Rewards
@@ -278,6 +345,67 @@ const page = () => {
           </TabPanels>
         )}
       </Tabs>
+
+      <Modal isOpen={isOpen} onClose={onClose}>
+        <ModalOverlay />
+        <ModalContent
+          p={6}
+          bg="black"
+          top="50px"
+          shadow="xl"
+          border="1px solid"
+          borderColor="grey.500"
+          minW={["none", "562px"]}
+        >
+          <ModalHeader p={0}>
+            <Text fontWeight="semiBold" fontSize="md" textAlign="center">
+              Claim MammothPoints
+            </Text>
+          </ModalHeader>
+          <ModalCloseButton w="18px" h="18px" />
+          <ModalBody p={0} mt="30px">
+            <VStack w="100%" gap={3}>
+              <HStack w="100%" justifyContent="space-between">
+                <Text color="grey.300">Recipient Wallet</Text>
+                <HStack gap="5px">
+                  <Copy size={16} cursor="pointer" />
+                  <Text>
+                    {shortenWalletAddress(publicKey?.toString() || "")}
+                  </Text>
+                  <SquareArrowOutUpRight size={16} cursor="pointer" />
+                </HStack>
+              </HStack>
+              <HStack w="100%" justifyContent="space-between">
+                <Text color="grey.300">MammothPoints</Text>
+                <Text>{numeral(profile?.pointsTotal).format("0,0")}</Text>
+              </HStack>
+            </VStack>
+          </ModalBody>
+
+          <ModalFooter mt="55px" p={0}>
+            <VStack w="100%" gap="10px">
+              <Button
+                w="full"
+                bg="blue"
+                rounded="6px"
+                color="white"
+                fontSize="15px"
+                fontWeight="semiBold"
+                _hover={{
+                  opacity: 0.9,
+                }}
+                onClick={() => handleWithdraw()}
+              >
+                Claim
+              </Button>
+              <Text fontSize="sm" color="grey.300">
+                You will receive all your available MammothPoints. You must have
+                sufficient SOL in your wallet to pay transaction fees.
+              </Text>
+            </VStack>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
     </SimpleGrid>
   );
 };
