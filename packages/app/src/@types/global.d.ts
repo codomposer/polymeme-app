@@ -87,19 +87,28 @@ declare global {
     timestamp: number
   }
 
+  interface ISubComment {
+    id?: string
+    userId: string
+    content: string
+    timestamp: number
+    parentCommentId: string | null
+  }
+
+  interface IComment {
+    id?: string
+    userId: string
+    content: string
+    timestamp: number
+    parentCommentId: string | null
+    replies?: ISubComment[]
+  }
+
   interface IReply {
     id: number
     address: string
     time: string
     content: string
-  }
-
-  interface IComment {
-    id: number
-    address: string
-    time: string
-    content: string
-    replies?: IReply[]
   }
 
   interface ICreateMarketInput {

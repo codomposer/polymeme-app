@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Flex,
   HStack,
@@ -10,99 +10,97 @@ import {
   SkeletonText,
   useToast,
   SkeletonCircle,
-} from "@chakra-ui/react"
-import numeral from "numeral"
-import { Clock5 } from "lucide-react"
-import { PieChart, Pie, Cell } from "recharts"
-import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener"
-import { getExpireTime, timeAgoFromTimestamp } from "@/lib/utils"
-import useFetchMarkets from "@/hooks/useFetchMarkets"
-import useBalance from "@/hooks/useBalance"
-import useSolPrice from "@/hooks/useSolPrice"
+} from "@chakra-ui/react";
+import numeral from "numeral";
+import { Clock5 } from "lucide-react";
+import { PieChart, Pie, Cell } from "recharts";
+import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener";
+import { getExpireTime, timeAgoFromTimestamp } from "@/lib/utils";
+import useFetchMarkets from "@/hooks/useFetchMarkets";
+import useBalance from "@/hooks/useBalance";
+import useSolPrice from "@/hooks/useSolPrice";
+import useCustomToast from "@/hooks/useCustomToast";
 
 // chart option
-const cx = 27
-const cy = 30
-const iR = 28
-const oR = 32
+const cx = 27;
+const cy = 30;
+const iR = 28;
+const oR = 32;
 
 interface Props {
-  data: IMarket
-  innerRef: React.Ref<HTMLDivElement>
+  data: IMarket;
+  innerRef: React.Ref<HTMLDivElement>;
 }
 
 const Card: React.FC<Props> = ({ data, innerRef }) => {
-  const toast = useToast()
-  const [chartData, setChartData] = useState<Record<string, any>[]>([])
-  const [imageUrl, setImageUrl] = useState<string>("")
-  const [mcp, setMcp] = useState<number>(0)
-  const [volume24, setVolume24] = useState<number>(0)
-  const [liquidity, setLiquidity] = useState<number>(0)
-  const [reload, setReload] = useState({})
+  const toast = useToast();
+  const [chartData, setChartData] = useState<Record<string, any>[]>([]);
+  const [imageUrl, setImageUrl] = useState<string>("");
+  const [mcp, setMcp] = useState<number>(0);
+  const [volume24, setVolume24] = useState<number>(0);
+  const [liquidity, setLiquidity] = useState<number>(0);
+  const [reload, setReload] = useState({});
   const {
     loading: marketLoading,
     market,
     markets,
-  } = useFetchMarkets(reload, data.name)
-  const { solPrice } = useSolPrice()
+  } = useFetchMarkets(reload, data.name);
+  const { solPrice } = useSolPrice();
+  const { showToast } = useCustomToast();
 
   // loading state variable
-  const [tokenLoading, setTokenLoading] = useState<boolean>(true)
+  const [tokenLoading, setTokenLoading] = useState<boolean>(true);
 
   const getTokenData = useCallback(async () => {
     try {
-      setTokenLoading(true)
+      setTokenLoading(true);
       const { pairs } = await fetchTokenDataByMintAddressAPI(
         data.queryTokenMint
-      )
-      if (!pairs) return
-      setImageUrl(pairs[0].info.imageUrl)
-      setMcp(pairs[0].fdv)
-      setVolume24(pairs[0].priceChange.h24)
-      setLiquidity(pairs[0].liquidity.usd)
+      );
+      if (!pairs) return;
+      setImageUrl(pairs[0].info.imageUrl);
+      setMcp(pairs[0].fdv);
+      setVolume24(pairs[0].priceChange.h24);
+      setLiquidity(pairs[0].liquidity.usd);
     } catch (err) {
-      toast({
-        title: `Error occured while fetching token information.`,
-        status: "error",
-        isClosable: true,
-        containerStyle: {
-          backgroundColor: "error",
-        },
-      })
+      showToast("error", {
+        title: "Error occured while fetching token information.",
+        description: "",
+      });
     } finally {
-      setTokenLoading(false)
+      setTokenLoading(false);
     }
-  }, [data.queryTokenMint, toast])
+  }, [data.queryTokenMint, toast]);
 
   const { yesPrice, noPrice } = useMemo(() => {
     if (market) {
       const yesPrice =
         market.curveParamA.toNumber() *
           (market.yesTokenSupply.toNumber() / 1e9) ** 2 +
-        market.curveParamB.toNumber()
+        market.curveParamB.toNumber();
       const noPrice =
         market.curveParamA.toNumber() *
           (market.noTokenSupply.toNumber() / 1e9) ** 2 +
-        market.curveParamB.toNumber()
-      return { yesPrice, noPrice }
+        market.curveParamB.toNumber();
+      return { yesPrice, noPrice };
     }
-    return { yesPrice: 0, noPrice: 0 }
-  }, [market])
+    return { yesPrice: 0, noPrice: 0 };
+  }, [market]);
 
   const chance = useMemo(() => {
-    const totalPrice = yesPrice + noPrice
-    if (!totalPrice) return 0
-    return Math.round((yesPrice / totalPrice) * 100)
-  }, [yesPrice, noPrice])
+    const totalPrice = yesPrice + noPrice;
+    if (!totalPrice) return 0;
+    return Math.round((yesPrice / totalPrice) * 100);
+  }, [yesPrice, noPrice]);
 
   useEffect(() => {
     setChartData([
       { value: chance, color: chance > 50 ? "#42A05D" : "#D64B1F" },
       { value: 100 - chance, color: "#7B8286" },
-    ])
+    ]);
 
-    getTokenData()
-  }, [chance, data, getTokenData])
+    getTokenData();
+  }, [chance, data, getTokenData]);
 
   return (
     <VStack
@@ -286,7 +284,7 @@ const Card: React.FC<Props> = ({ data, innerRef }) => {
         </HStack>
       </HStack>
     </VStack>
-  )
-}
+  );
+};
 
-export default Card
+export default Card;

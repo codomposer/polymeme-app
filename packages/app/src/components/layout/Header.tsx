@@ -35,7 +35,7 @@ const Header = () => {
         borderBottomColor="grey.500"
         position="fixed"
         top={0}
-        zIndex={10}
+        zIndex={20}
         boxShadow="2xl"
         w="100%"
         bg="#1c26317a"
