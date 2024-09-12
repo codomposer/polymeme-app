@@ -460,14 +460,6 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
               <VStack gap="10px" mt={["15px", "23px"]} alignItems="flex-start">
                 <Text>
                   Deadline{" "}
-                  <span
-                    style={{
-                      color: "#7B8286",
-                      fontSize: "13px",
-                    }}
-                  >
-                    (in your local time)
-                  </span>
                 </Text>
                 <Controller
                   name="expireAt"
@@ -644,14 +636,6 @@ const Init: React.FC<Props> = ({ setStatus, setInfo }) => {
               <VStack gap="10px" mt={["15px", "23px"]} alignItems="flex-start">
                 <Text>
                   Deadline{" "}
-                  <span
-                    style={{
-                      color: "#7B8286",
-                      fontSize: "13px",
-                    }}
-                  >
-                    (in your local time)
-                  </span>
                 </Text>
                 <Controller
                   name="expireAt"

@@ -28,6 +28,7 @@ export const getComments = async (marketId: string): Promise<IComment[]> => {
     const queryConstraints: QueryConstraint[] = [];
 
     queryConstraints.push(where("marketId", "==", marketId));
+    queryConstraints.push(orderBy("timestamp", "desc"));
     queryConstraints.push(limit(8));
 
     const commentsQuery = query(commentsRef, ...queryConstraints);
@@ -93,7 +94,7 @@ export const createComment = async (
 
     // Update Point Model
     const profile = await ProfileModel.get(userId);
-    
+
     if (!profile) {
       await ProfileModel.create(userId, {
         address: userId,
@@ -101,10 +102,12 @@ export const createComment = async (
         image: "",
         name: "",
         pointsTotal: 1,
+        pointUpdatedAt: Math.floor(new Date().getTime() / 1000),
       });
     } else {
       await ProfileModel.update(userId, {
         pointsTotal: profile.pointsTotal + 1,
+        pointUpdatedAt: Math.floor(new Date().getTime() / 1000),
       });
     }
 

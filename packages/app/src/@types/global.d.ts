@@ -111,6 +111,15 @@ declare global {
     content: string
   }
 
+  interface IProfile {
+    id?: string
+    address: string
+    createdAt: number
+    image: string
+    name: string
+    pointsTotal: number
+  }
+
   interface ICreateMarketInput {
     queryToken: string
     expireAt: Date | null
