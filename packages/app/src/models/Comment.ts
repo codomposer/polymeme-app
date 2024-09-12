@@ -2,12 +2,11 @@ import { z } from 'zod';
 import { FirestoreCRUD } from '@/services/firestoreCRUD';
 
 const CommentSchema = z.object({
-  commentId: z.string(),
   marketId: z.string(),
   userId: z.string(),
   content: z.string(),
   timestamp: z.number(),
-  parentCommentId: z.number(),
+  parentCommentId: z.string().optional().nullable(),
 });
 
 export type Comment = z.infer<typeof CommentSchema>;

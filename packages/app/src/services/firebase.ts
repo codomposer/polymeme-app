@@ -17,12 +17,13 @@ import "firebase/storage";
 const firebaseConfigLocal = {
   apiKey: "AIzaSyC2-kN8WUFVr6OlG5hTovcYhQj_1iGWHus",
   authDomain: "polymeme-development.firebaseapp.com",
-  projectId: "polymeme-local",
+  projectId: "polymeme-development",
   storageBucket: "polymeme-development.appspot.com",
   messagingSenderId: "186281270199",
   appId: "1:186281270199:web:5b88acc35c0945ca2a2632",
   measurementId: "G-W0GWY6CKEG"
 };
+
 const firebaseConfigDevelopment = {
   apiKey: "AIzaSyC2-kN8WUFVr6OlG5hTovcYhQj_1iGWHus",
   authDomain: "polymeme-development.firebaseapp.com",

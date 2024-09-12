@@ -25,6 +25,7 @@ const Market = () => {
   useEffect(() => {
     getMarket()
   }, [getMarket, params])
+  
   return (
     <HStack
       w="100%"

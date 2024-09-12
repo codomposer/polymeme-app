@@ -20,23 +20,23 @@ import { db } from "@/services/firebase";
 
 export const getActivities = async (marketId: string): Promise<IActivity[]> => {
   try {
-    const marketsRef = collection(db, "activities");
+    const activitiesRef = collection(db, "activities");
 
     const queryConstraints: QueryConstraint[] = [];
 
     queryConstraints.push(where("marketId", "==", marketId))
     queryConstraints.push(limit(8));
 
-    const marketsQuery = query(marketsRef, ...queryConstraints);
+    const activitiesQuery = query(activitiesRef, ...queryConstraints);
 
-    const querySnapshot = await getDocs(marketsQuery);
+    const querySnapshot = await getDocs(activitiesQuery);
 
-    const markets: any[] = querySnapshot.docs.map((doc) => ({
+    const activities: any[] = querySnapshot.docs.map((doc) => ({
       ...doc.data(),
       id: doc.id,
     }));
 
-    return markets;
+    return activities;
   } catch (err) {
     console.log("fetching activities error", err)
     throw Error("fetching activities error")
