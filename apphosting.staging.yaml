@@ -1,66 +1,31 @@
 env:
-  - variable: STORAGE_BUCKET
-    value: mybucket.appspot.com
-    availability:
-      - BUILD
-      - RUNTIME
   - variable: NEXT_PUBLIC_RPC_URL
-    value: https://mainnet.helius-rpc.com/?api-key=e2ddfac5-ccdd-4996-974d-af84e401132c
+    value: https://devnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0
     availability:
       - BUILD
       - RUNTIME
   - variable: NEXT_PUBLIC_NETWORK
-    value: mainnet
-    availability:
-      - BUILD
-      - RUNTIME
-  - variable: NEXT_PUBLIC_APE_WALLET
-    value: H5AWrnzyR3RkraDctLLiMtKd7TXxVCk8aCTe9yWF7rDR
+    value: devnet
     availability:
       - BUILD
       - RUNTIME
   - variable: NEXT_PUBLIC_FIREBASE_PROJECT
-    value: ape-lol-staging
-    availability:
-      - BUILD
-      - RUNTIME
-  - variable: NEXT_PUBLIC_COMING_SOON_DISABLED
-    value: true
+    value: mammoth-staging
     availability:
       - BUILD
       - RUNTIME
   - variable: NEXT_FIREBASE_ADMIN_PRIVATE_KEY
-    value: "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCmbsYi6gQdtrQn\nJxm8ZAxN7PQasul6nSqeVKiXOOlwFEk1PdDcYR3rJZgfIuOP/m8YECJjhOhL1VeW\nxji6ue4I+zXV/aIr+sy6dNUQnYMP1sqZJ9MNDPL6/XChkZoXzcaKTtJbzUAG8l7t\nOZveP1JwxV5/fsXxxL67jJhr/Wta0BGOhdDr8Qt7CpfZHUYJd4QppU66NfcBv6ff\nQE1byx8Y7EJqZ+wuWI+e+Xr6KJlw/TQxxZlMVC6si1zvmNq7V/iMcpgKPercdIp7\nUzJNI8eE6zHkgqmsA+YMwj11o2VXuiyrExDBjvpgbkUn9wG2bZE4TwSMKOvH94nc\nmfHPcfw/AgMBAAECggEAKD5q7LBXdHPkVf9Pas1qaEFeuUH/0OVGE+j2pzJcx/wv\nw48B/PgCywRZJ1ZBXmUwqcnk9tmBbizVNCEUQJqK42MTHn5pA2dur7tmddEQivju\nHmCR2PsDmgtEe90APLdGRdVPamFUFRnwOD6Q4QnAvoILGpsl9BMV57XUeXBa0CdR\n6/hBpRL8cnFStR6ny1ib7Et8+EsUqZdrg2TMv3M5t6vf0V4EYtbfbOuW+GIc/dem\nz8y7KsIz49x4XBtNNckZ91kaRq0fwJ19PfCkGnJqzpyPqilJq7plqVp+B2f7De0+\n9s18/uHfDaup21y5pKW/IgMGOO78zWC6dnai7UwxsQKBgQDTzRomSD/vcdL2l6zK\n3PIJWJkGT2kJi1vBsqpIoLuZH1AKbJW999rjqmHnfPbW7/v7DicX6L1+cV8F1Buy\nstAKv84XVoOyuzTVk91GXHdlS7E6qUxZRiZVGo+YevmLA1P0tdOZOxpqnkQgSpvW\ngMai0Lx7ONcdDsNp1UEswcBsuQKBgQDJKfxR6ee4KX9m3b6GWlAVuTKEKPQ7beRC\nynFH6cN/Zt6bECBv0YmSwf77kqFIw7Zect0//N9bXuKLBL+1LG/1rO4kE2uKP071\nc1P2182gIIUxU8itI/hkehIWRasnZ3kOdNQjymMVXQapBicmupCX2lCrvDUKaIkm\nET9zCcxktwKBgBnMnwXQwTD6jXcKLLsdRMJMr38sRyApgIjMqZ9lLNTPEqHibi8Q\ntPIMfBaFi0/NNcV0COEJsaNoTenY13LiAyN8D6+aEzq/QQVPGKIMe2K0YKdDnhA1\n0k+Fh75MJH+BbUWerGK651Hba3L/g5ISZ5/Hi137I4DfnoASwPihtT3JAoGBAIhY\nkNDkfU5xsgyC15Qwun8+22KAb6moPkKW/FkFtKAxlUf8kj+4Aksaej0BkZfEL2Os\n7xFjz/AaS+p1+YpO6EPYRkDleMpnRplO5eY1NwYFhMF+TFIuQzm3E3NNHUjD9WU7\nAl6P2sCsIMuHhBnX8hE6w9ri4gCAAhVvM1ZBmevZAoGAa4Su0BcvB2P1j2YVtcxF\no+kEKJ/C18kbAiKbxA7w6TY5CaCEcvmwUjGPBvrxvyInrl4uPtjugk5PELH7GgN1\n2fA3J3bMN9tajMCUti6aqXKd0lPG11+9+aC0RJYjccvbIgPDgGgfOHm1yZOtEqeD\nOUBO9dXl8Qtqx/HpGkhaBpk=\n-----END PRIVATE KEY-----\n"
-    availability:
-      - BUILD
-      - RUNTIME
-  - variable: NEXT_PUBLIC_MARKET_ENABLED
-    value: true
-    availability:
-      - BUILD
-      - RUNTIME
-  - variable: BACKEND_KEY
-    secret: BACKEND_KEY
+    value: "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC61dHAol8nJAX7\nAX1Imocvv+DpdnDUDyJJd1JmatxY7iChS0/9vj5sfGwaXDzPmx4aXgJDEW2xajma\n9qibbnxK3/CI/72qxQJ2ZjWJdghT9eJAmUb40nKnfIBlzfjbavKHOIH2nN76sNXU\nQhxrlHaMAl/E6MNq/KU3i8BujYgwBS25ic3OblwYWIcSLo83fSY/Kf0SY+EqTn6S\nKb4eTVo1k6+Z/UdT6r8F0gsviCHEe6e8M9uKJZfJ88GXPpAOZ+6/+pHVifeSPWVs\nFKO8tgqatHTGHPyzzJ6VTnPZL8EVPpi7xMjKNOuYUwPNrlK/BHiMFNT9rYBTmhGx\n1hPIQDYfAgMBAAECggEAAKC0fYPOJnDqvqCPQQD/HUj1KRoNxpig0kOSK+fsaTWu\n0S8e/xV2Wwgoym0VUAYPmghHOt4PH7GuRqs3fwL/0rYuT7eHddBtpRb/OdppeSa+\n8ndq+dQ//Sus65EMM5u7YhSHIA+ZrDJcTyp3TMeiuLu1TxF2vqBH4259YG6EG6Bk\nKEC8Zg/bLKQZYZy7H0U12p+S/mLFxfELQD84bji+cMefOZkukWA7wdvovEArcVnK\narwZPMtheF7LO6KsBBaDaz2HdFOQ6nKtrdl+ihb8Wzbjejcr51qSwMHmvKO1ZkSt\nrhle4VRK9evubsbOZx+z37+ZbB7b10mBALSCYsCjAQKBgQDi4HlO/OXQyusPdAHA\n3zADcahcoqG2QnOR+0X9lSlpn0QdJvE6zIYSXhu2Jjhw09fHVVnOA/ynKbJ3k+l3\nj+OP0vc3rAOS3UVPkQqzZcpPE52SJ31f4ymdykZGxZXvnbvj3vpLzD8Y9znXXx/2\nH1OlAN/Bh3CN10Y5k29+0gY4nwKBgQDS0YP+7+3g/ORBxvei3OnwikbHxzlDa3Bw\nyQezsspZTtsTeNoY5rknx/Rrox1b7oIzCBVgbI/ei/OgAoNOfAqkCXDBzLoyAIse\nxmA3CvmhQNFBmPx69FrMjr9J+jQp2YqsDY90ClChyMBn1JXThUs4Ke4xUSx7u6LL\njWm7QU2SgQKBgETsuS3b+t2RqBPLxHSZ2XZSYzmxVruOOJoS4lKFrE0gS4snt4WL\nePe/i1+tANyWHym5rky+PVVzf3qAfx8JobKh/uT05ykI+/OONtgFho67gNVUFey5\nkH0VZIA/qqtfGiPCK/w3Erw871+U0JrvLXQlbdTXlsQgsH7xYZ//olA1AoGAd5f3\no1YEwk90RYRT0wYziAtJX+e6qm52mOTSA7T3aXZ8fS1fvCSXAORD2hPsgcxp+/0n\n801iyELob+s9BfcEKk5Ysvgq4FbClTDAQDlvp3SXwPjCshWQtN590b+oe90296ex\nq4h2eXDjBYPpgtbo9vGCeGOuMnsdPQ/53QqMsQECgYB0nWQsP5rBR+q3nm/u5I+n\nhK1HCx/GA1+tRykOBGU1BC9i0tDB3tZyrr+ao15DkC4t0r0hb1uYTc/cqFdVvz4X\nDpzxrL3qNK/+EziiGyCR4t+1B2WDMx28rjpUYGL9P9KmA9LFSHODimhlVU/g9FJY\nqBLU1+B1yR/8kujHK6yBjw==\n-----END PRIVATE KEY-----\n"
     availability:
       - BUILD
       - RUNTIME
   - variable: NEXT_PUBLIC_ENV
-    value: staging
+    value: dev
     availability:
       - BUILD
       - RUNTIME
   - variable: NEXT_PUBLIC_APP_URL
-    value: app-staging.ape.lol
-    availability:
-      - BUILD
-      - RUNTIME
-  - variable: NEXT_APE_WALLET_PRIVATE_KEY
-    value: i1twmSJG3tTUJzfpnrurgPK8vE5EN3oh6Epf7upzZXcyjmBB2yGemCDxepYvvNSoUn7UvqKbsaDsz6B4wSZBEK2
-    availability:
-      - BUILD
-      - RUNTIME
-  - variable: NEXT_APE_REWARD_TOKEN
-    value: Bb1hJoxLEtfwduXqkSQwHXLLNHorbQWCRbZ7jhXqyAjP
+    value: app-staging.mammoth.market
     availability:
       - BUILD
       - RUNTIME
