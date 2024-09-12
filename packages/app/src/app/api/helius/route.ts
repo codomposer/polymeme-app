@@ -7,6 +7,7 @@ import { useProgram } from "../servicecs/solana";
 import { MarketModel } from "@/models/Market";
 import { ActivityModel } from "@/models/Activity";
 import { HolderModel } from "@/models/Holder";
+import { ProfileModel } from "@/models/Profile";
 
 export async function POST(req: NextRequest) {
   const program = useProgram();
@@ -32,10 +33,12 @@ export async function POST(req: NextRequest) {
       const market = await waitForFetchingMarketPda(program, marketPda);
       // const market = await program.account.market.fetch(marketPda);
       const pda = marketPda.toString();
+      const creator = market.creator.toString();
       console.log("market", market);
+
       await MarketModel.create(pda, {
         pda,
-        creator: market.creator.toString(),
+        creator,
         name: market.name,
         description: market.description,
         createdAt: Math.floor(new Date().getTime() / 1000),
@@ -50,8 +53,23 @@ export async function POST(req: NextRequest) {
         curveParamB: market.curveParamB.toNumber(),
         pot: market.solLiquidityPool.toNumber(),
         holders: 0,
-        activities: 0
+        activities: 0,
       });
+
+      const profile = await ProfileModel.get(creator);
+      if (!profile) {
+        await ProfileModel.create(creator, {
+          address: creator,
+          createdAt: Math.floor(new Date().getTime() / 1000),
+          image: "",
+          name: "",
+          pointsTotal: 30,
+        });
+      } else {
+        await ProfileModel.update(creator, {
+          pointsTotal: profile.pointsTotal + 50,
+        });
+      }
     }
 
     if (txdetails?.meta?.logMessages?.some((log: any) => log.includes("Buy"))) {
@@ -87,22 +105,55 @@ export async function POST(req: NextRequest) {
         marketPda,
         tokenMint,
         amountSOL,
-        tokensMinted
+        tokensMinted,
       });
+
+      const userId = buyer.toString();
 
       // Update Activity Model
       await ActivityModel.create(signature, {
         type: "buy",
-        userId: buyer.toString(),
+        userId,
         marketId: marketPda.toString(),
         queryTokenMint: tokenMint.toString(),
         solAmount: amountSOL,
         amount: tokensMinted,
-        timestamp: Math.floor(new Date().getTime() / 1000)
+        timestamp: Math.floor(new Date().getTime() / 1000),
       });
 
+      // Update pointModel
+      const profile = await ProfileModel.get(userId);
+      const betSol = amountSOL / 1e9;
+      let addAmount = 0; // point calculation
+
+      if (betSol >= 0.1) {
+        addAmount = 5;
+        if (betSol >= 0.5) {
+          addAmount = 5;
+          if (betSol >= 1) {
+            addAmount = 30;
+            if (betSol >= 3) {
+              addAmount = 50;
+            }
+          }
+        }
+      }
+
+      if (!profile) {
+        await ProfileModel.create(userId, {
+          address: userId,
+          createdAt: Math.floor(new Date().getTime() / 1000),
+          image: "",
+          name: "",
+          pointsTotal: addAmount,
+        });
+      } else {
+        await ProfileModel.update(userId, {
+          pointsTotal: profile.pointsTotal + addAmount,
+        });
+      }
+
       // Update holder model
-      const userId = buyer.toString();
 
       const holderId = generateUniqueId(userId, marketPda.toString());
 
@@ -112,11 +163,11 @@ export async function POST(req: NextRequest) {
           marketId: marketPda.toString(),
           userId: buyer.toString(),
           amount: tokensMinted,
-          timestamp: Math.floor(new Date().getTime() / 1000)
+          timestamp: Math.floor(new Date().getTime() / 1000),
         });
       } else {
         await HolderModel.update(holderId, {
-          amount: holder.amount + tokensMinted
+          amount: holder.amount + tokensMinted,
         });
       }
 
@@ -133,7 +184,7 @@ export async function POST(req: NextRequest) {
         pot: market.solLiquidityPool.toNumber(),
         holders:
           !!currentMarket && !holder ? (currentMarket.holders || 0) + 1 : 0,
-        activities: !!currentMarket ? (currentMarket.activities || 0) + 1 : 0
+        activities: !!currentMarket ? (currentMarket.activities || 0) + 1 : 0,
       });
     }
 
@@ -172,7 +223,7 @@ export async function POST(req: NextRequest) {
         marketPda,
         tokenMint,
         amountToken,
-        amountSOL
+        amountSOL,
       });
 
       // Update Activity Model
@@ -183,7 +234,7 @@ export async function POST(req: NextRequest) {
         queryTokenMint: tokenMint.toString(),
         solAmount: amountSOL,
         amount: amountToken,
-        timestamp: Math.floor(new Date().getTime() / 1000)
+        timestamp: Math.floor(new Date().getTime() / 1000),
       });
 
       // Update holder model
@@ -199,7 +250,7 @@ export async function POST(req: NextRequest) {
           removeHolderFlag = true;
         } else {
           await HolderModel.update(holderId, {
-            amount: holder.amount - amountToken
+            amount: holder.amount - amountToken,
           });
         }
       }
@@ -219,7 +270,7 @@ export async function POST(req: NextRequest) {
           !!currentMarket && !!removeHolderFlag
             ? (currentMarket.holders || 0) - 1
             : 0,
-        activities: !!currentMarket ? (currentMarket.activities || 0) + 1 : 0
+        activities: !!currentMarket ? (currentMarket.activities || 0) + 1 : 0,
       });
     }
 
@@ -249,7 +300,7 @@ async function waitForTransactionConfirmation(
       const transaction = await program.provider.connection.getTransaction(
         signature,
         {
-          commitment: "confirmed"
+          commitment: "confirmed",
         }
       );
 

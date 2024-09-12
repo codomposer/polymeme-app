@@ -7,7 +7,7 @@ export const getAllMarketsAPI = async () => {
     console.log("all markets", response)
 
     if (response.status !== 200) {
-      throw Error("Error fetching agent url")
+      throw Error("Error fetching all markets")
     }
 
     return response.data
@@ -23,7 +23,7 @@ export const getMarketAPI = async (pda: string) => {
     console.log("market", response)
 
     if (response.status !== 200) {
-      throw Error("Error fetching agent url")
+      throw Error("Error fetching all markets")
     }
 
     return response.data
