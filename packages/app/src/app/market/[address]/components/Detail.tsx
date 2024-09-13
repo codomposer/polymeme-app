@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Image,
   HStack,
@@ -10,109 +10,107 @@ import {
   SkeletonCircle,
   SkeletonText,
   Skeleton,
-} from "@chakra-ui/react"
-import { Clock5, Copy, Globe, SquareArrowOutUpRight } from "lucide-react"
-import { getMarketAPI } from "@/apis/market"
-import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener"
+} from "@chakra-ui/react";
+import { Clock5, Copy, Globe, SquareArrowOutUpRight } from "lucide-react";
+import { getMarketAPI } from "@/apis/market";
+import { fetchTokenDataByMintAddressAPI } from "@/apis/dexscreener";
 import {
   delay,
   formatLocalTimeFromTimestamp,
   getPassedHoursFromTimestamp,
   shortenWalletAddress,
-} from "@/lib/utils"
-import useBalance from "@/hooks/useBalance"
-import useFetchMarkets from "@/hooks/useFetchMarkets"
-import TVChartContainer from "@/components/tvChartContainer/TVChartContainer"
-import Link from "next/link"
-import useSolPrice from "@/hooks/useSolPrice"
-import numeral from "numeral"
+} from "@/lib/utils";
+import useBalance from "@/hooks/useBalance";
+import useFetchMarkets from "@/hooks/useFetchMarkets";
+import TradingView from "@/components/tradingView/TradingView";
+import Link from "next/link";
+import useSolPrice from "@/hooks/useSolPrice";
+import numeral from "numeral";
 
 interface Props {
-  data: IMarket | undefined
-  reload: {}
-  setReload: ({}) => void
+  data: IMarket | undefined;
+  reload: {};
+  setReload: ({}) => void;
 }
 
 const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
-  const toast = useToast()
-  const [isLoading, setIsLoading] = useState<boolean>(true)
-  const [image, setImage] = useState<string>("")
-  const [mcp, setMcp] = useState<string>("")
-  const [volume24, setVolume24] = useState<number>(0)
-  const [liquidity, setLiquidity] = useState<number>(0)
-  const [txns, setTxns] = useState<number>(0)
-  const [change, setChange] = useState<number>(0)
-  const [siteLink, setSiteLink] = useState<string>("")
-  const [twitterLink, setTwitterLink] = useState<string>("")
-  const [telegramLink, setTelegramLink] = useState<string>("")
-  const { market, markets } = useFetchMarkets(reload, data?.name || "")
-  const { yesBalance, noBalance } = useBalance({ market })
-  const { solPrice } = useSolPrice()
+  const toast = useToast();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [image, setImage] = useState<string>("");
+  const [mcp, setMcp] = useState<string>("");
+  const [volume24, setVolume24] = useState<number>(0);
+  const [txns, setTxns] = useState<number>(0);
+  const [change, setChange] = useState<number>(0);
+  const [siteLink, setSiteLink] = useState<string>("");
+  const [twitterLink, setTwitterLink] = useState<string>("");
+  const [telegramLink, setTelegramLink] = useState<string>("");
+  const { market, markets } = useFetchMarkets(reload, data?.name || "");
+  const { yesBalance, noBalance } = useBalance({ market });
+  const { solPrice } = useSolPrice();
 
   const { yesPrice, noPrice } = useMemo(() => {
     if (market) {
       const yesPrice =
         market.curveParamA.toNumber() *
           (market.yesTokenSupply.toNumber() / 1e9) ** 2 +
-        market.curveParamB.toNumber()
+        market.curveParamB.toNumber();
       const noPrice =
         market.curveParamA.toNumber() *
           (market.noTokenSupply.toNumber() / 1e9) ** 2 +
-        market.curveParamB.toNumber()
-      return { yesPrice, noPrice }
+        market.curveParamB.toNumber();
+      return { yesPrice, noPrice };
     }
-    return { yesPrice: 0, noPrice: 0 }
-  }, [market])
+    return { yesPrice: 0, noPrice: 0 };
+  }, [market]);
 
   const { yesProbability, noProbability } = useMemo(() => {
     if (!yesPrice && !noPrice) {
-      return { yesProbability: 0, noProbability: 0 }
+      return { yesProbability: 0, noProbability: 0 };
     }
 
-    const yesProbability = Math.round((yesPrice * 100) / (yesPrice + noPrice))
-    const noProbability = 100 - yesProbability
+    const yesProbability = Math.round((yesPrice * 100) / (yesPrice + noPrice));
+    const noProbability = 100 - yesProbability;
 
-    return { yesProbability, noProbability }
-  }, [yesPrice, noPrice])
+    return { yesProbability, noProbability };
+  }, [yesPrice, noPrice]);
 
   const isResolved = useMemo(() => {
     if (market) {
       if (market.winTokenMint.toString() === market.yesTokenMint.toString()) {
-        return 1
+        return 1;
       }
       if (market.winTokenMint.toString() === market.noTokenMint.toString()) {
-        return 2
+        return 2;
       }
     }
-    return 0
-  }, [market])
+    return 0;
+  }, [market]);
 
   const getMarket = useCallback(async () => {
     try {
       const { pairs } = await fetchTokenDataByMintAddressAPI(
         data?.queryTokenMint || ""
-      )
-      if (!pairs) return
-      setImage(pairs[0].info.imageUrl)
-      setMcp(pairs[0].fdv)
-      setVolume24(pairs[0].priceChange.h24)
-      setLiquidity(pairs[0].liquidity.usd)
-      setTxns(pairs[0].txns.h24.buys + pairs[0].txns.h24.sells)
-      setChange(pairs[0].priceChange.h24)
-      setSiteLink(pairs[0].info.websites[0].url || "")
-      setTwitterLink(pairs[0].info.socials[0].url || "")
-      setTelegramLink(pairs[0].info.socials[1].url || "")
+      );
+      if (!pairs) return;
+      setImage(pairs[0].info.imageUrl);
+      setMcp(pairs[0].fdv);
+      setVolume24(pairs[0].priceChange.h24);
+      setTxns(pairs[0].txns.h24.buys + pairs[0].txns.h24.sells);
+      setChange(pairs[0].priceChange.h24);
+      setSiteLink(pairs[0].info.websites[0].url || "");
+      setTwitterLink(pairs[0].info.socials[0].url || "");
+      setTelegramLink(pairs[0].info.socials[1].url || "");
     } catch (err) {
-      console.log("Error occured while fetching token information.")
+      console.log("Error occured while fetching token information.");
     } finally {
-      await delay(500)
-      setIsLoading(false)
+      await delay(500);
+      setIsLoading(false);
     }
-  }, [data?.queryTokenMint])
+  }, [data?.queryTokenMint]);
 
   useEffect(() => {
-    getMarket()
-  }, [getMarket])
+    getMarket();
+  }, [getMarket]);
 
   return (
     <VStack w="100%" spacing={0} alignItems="flex-start">
@@ -140,7 +138,9 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
                   <SkeletonText width={14} noOfLines={1} skeletonHeight="2" />
                 </HStack>
               ) : (
-                <Text>$ {liquidity.toLocaleString()} Pot</Text>
+                <Text>
+                  $ {numeral((data?.pot || 0) * solPrice / 1e9).format("0,0.000")} Pot
+                </Text>
               )}
               <HStack gap="5px" color="grey.300">
                 <Clock5 size={16} />
@@ -218,7 +218,7 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
                   <SkeletonText width={14} noOfLines={1} skeletonHeight="2" />
                 </HStack>
               ) : (
-                <Text>$ {liquidity.toLocaleString()} Pot</Text>
+                <Text>$ {numeral((data?.pot || 0) * solPrice / 1e9).format("0,0.000")} Pot</Text>
               )}
               <HStack gap="5px" color="grey.300">
                 <Clock5 size={16} />
@@ -615,13 +615,10 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
         mt={["10px", "30px"]}
         borderColor="grey.500"
       >
-        <TVChartContainer
-          symbol={`ETH/$SLIMER`}
-          address="0xfDF6283C5d5C863c5E8dc9f34480d760010a3633"
-        />
+        <TradingView symbol="Ape" tokenId="asQCkxtEqD1ExdDTA18xWBe7B3W3YeKgaqXjzuJNe26" />
       </HStack>
     </VStack>
-  )
-}
+  );
+};
 
-export default Detail
+export default Detail;

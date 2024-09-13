@@ -1,4 +1,5 @@
 "use client"
+import Link from "next/link"
 
 import {
   VStack,
@@ -16,7 +17,7 @@ import { useWallet } from "@solana/wallet-adapter-react"
 import { useWalletModal } from "@solana/wallet-adapter-react-ui"
 import { Check, ChevronDown, Download } from "lucide-react"
 import { shortenWalletAddress } from "@/lib/utils"
-import Link from "next/link"
+import { getProfileAPI } from "@/apis/profile"
 
 const Wallets = () => {
   const {
@@ -55,8 +56,16 @@ const Wallets = () => {
     handler: () => setIsModalOpen(false),
   })
 
+  const getInformation = async (address: string) => {
+    const res = await getProfileAPI(address)
+  }
+
   useEffect(() => {
-    setUserName(shortenWalletAddress(publicKey?.toString() || ""))
+    if(!publicKey){
+      return
+    }
+    setUserName(shortenWalletAddress(publicKey.toString()))
+    getInformation(publicKey.toString())
   }, [publicKey])
 
   useEffect(() => {

@@ -151,7 +151,6 @@ const Chat: React.FC<Props> = ({ address, market }) => {
     refetchInterval: 5000,
   });
 
-
   const handleInputChange = async (
     e: React.ChangeEvent<HTMLTextAreaElement>
   ) => {

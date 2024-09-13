@@ -19,6 +19,7 @@ import { v4 as uuidv4 } from "uuid";
 
 import { db } from "@/services/firebase";
 import { CommentModel } from "@/models/Comment";
+import { ProfileModel } from "@/models/Profile";
 
 export const getComments = async (marketId: string): Promise<IComment[]> => {
   try {
@@ -27,6 +28,7 @@ export const getComments = async (marketId: string): Promise<IComment[]> => {
     const queryConstraints: QueryConstraint[] = [];
 
     queryConstraints.push(where("marketId", "==", marketId));
+    queryConstraints.push(orderBy("timestamp", "desc"));
     queryConstraints.push(limit(8));
 
     const commentsQuery = query(commentsRef, ...queryConstraints);
@@ -89,6 +91,25 @@ export const createComment = async (
       timestamp: Math.floor(new Date().getTime() / 1000),
       parentCommentId,
     });
+
+    // Update Point Model
+    const profile = await ProfileModel.get(userId);
+
+    if (!profile) {
+      await ProfileModel.create(userId, {
+        address: userId,
+        createdAt: Math.floor(new Date().getTime() / 1000),
+        image: "",
+        name: "",
+        pointsTotal: 1,
+        pointUpdatedAt: Math.floor(new Date().getTime() / 1000),
+      });
+    } else {
+      await ProfileModel.update(userId, {
+        pointsTotal: profile.pointsTotal + 1,
+        pointUpdatedAt: Math.floor(new Date().getTime() / 1000),
+      });
+    }
 
     return true;
   } catch (err) {
