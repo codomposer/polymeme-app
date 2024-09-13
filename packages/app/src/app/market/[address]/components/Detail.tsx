@@ -26,6 +26,7 @@ import TradingView from "@/components/tradingView/TradingView";
 import Link from "next/link";
 import useSolPrice from "@/hooks/useSolPrice";
 import numeral from "numeral";
+import Chart from "@/components/chart/Chart";
 
 interface Props {
   data: IMarket | undefined;
@@ -34,7 +35,6 @@ interface Props {
 }
 
 const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
-  const toast = useToast();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [image, setImage] = useState<string>("");
   const [mcp, setMcp] = useState<string>("");
@@ -609,13 +609,15 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
         w="100%"
         h="550px"
         maxH="550px"
+        bg="#161921"
         rounded="10px"
         overflow="hidden"
         border="1px solid"
         mt={["10px", "30px"]}
         borderColor="grey.500"
       >
-        <TradingView symbol="Ape" tokenId="asQCkxtEqD1ExdDTA18xWBe7B3W3YeKgaqXjzuJNe26" />
+        {/* <TradingView symbol="Ape" tokenId="asQCkxtEqD1ExdDTA18xWBe7B3W3YeKgaqXjzuJNe26" /> */}
+        <Chart />
       </HStack>
     </VStack>
   );
