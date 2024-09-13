@@ -22,7 +22,7 @@ import {
 } from "@/lib/utils";
 import useBalance from "@/hooks/useBalance";
 import useFetchMarkets from "@/hooks/useFetchMarkets";
-import TVChartContainer from "@/components/tvChartContainer/TVChartContainer";
+import TradingView from "@/components/tradingView/TradingView";
 import Link from "next/link";
 import useSolPrice from "@/hooks/useSolPrice";
 import numeral from "numeral";
@@ -615,10 +615,7 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
         mt={["10px", "30px"]}
         borderColor="grey.500"
       >
-        <TVChartContainer
-          symbol={`ETH/$SLIMER`}
-          address="0xfDF6283C5d5C863c5E8dc9f34480d760010a3633"
-        />
+        <TradingView symbol="Ape" tokenId="asQCkxtEqD1ExdDTA18xWBe7B3W3YeKgaqXjzuJNe26" />
       </HStack>
     </VStack>
   );
