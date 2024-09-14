@@ -139,7 +139,11 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
                 </HStack>
               ) : (
                 <Text>
-                  $ {numeral((data?.pot || 0) * solPrice / 1e9).format("0,0.000")} Pot
+                  ${" "}
+                  {numeral(((data?.pot || 0) * solPrice) / 1e9).format(
+                    "0,0.000"
+                  )}{" "}
+                  Pot
                 </Text>
               )}
               <HStack gap="5px" color="grey.300">
@@ -218,7 +222,13 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
                   <SkeletonText width={14} noOfLines={1} skeletonHeight="2" />
                 </HStack>
               ) : (
-                <Text>$ {numeral((data?.pot || 0) * solPrice / 1e9).format("0,0.000")} Pot</Text>
+                <Text>
+                  ${" "}
+                  {numeral(((data?.pot || 0) * solPrice) / 1e9).format(
+                    "0,0.000"
+                  )}{" "}
+                  Pot
+                </Text>
               )}
               <HStack gap="5px" color="grey.300">
                 <Clock5 size={16} />
@@ -617,7 +627,11 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
         borderColor="grey.500"
       >
         {/* <TradingView symbol="Ape" tokenId="asQCkxtEqD1ExdDTA18xWBe7B3W3YeKgaqXjzuJNe26" /> */}
-        <Chart />
+        <Chart
+          marketId={data?.pda || ""}
+          yesTokenMint={market?.yesTokenMint.toString() || ""}
+          noTokenMint={market?.noTokenMint.toString() || ""}
+        />
       </HStack>
     </VStack>
   );

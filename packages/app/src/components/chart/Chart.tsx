@@ -14,6 +14,8 @@ import {
 import { Box, Button, HStack } from "@chakra-ui/react";
 import { Settings2 } from "lucide-react";
 import numeral from "numeral";
+import { collection, onSnapshot, query, where } from "firebase/firestore";
+import { db } from "@/services/firebase";
 
 const generateDataForRange = (range: string): BaselineData[] => {
   const now = Date.now() / 1000;
@@ -44,7 +46,13 @@ const generateDataForRange = (range: string): BaselineData[] => {
   }
 };
 
-const Chart = () => {
+interface Props {
+  marketId: string;
+  yesTokenMint: string;
+  noTokenMint: string;
+}
+
+const Chart: React.FC<Props> = ({ marketId, yesTokenMint, noTokenMint }) => {
   const chartContainerRef = useRef<HTMLDivElement | null>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<IChartApi | null>(null);
@@ -85,18 +93,7 @@ const Chart = () => {
         bottomFillColor2: "rgba( 239, 83, 80, 0.28)",
       });
 
-      const data1: BaselineData[] = [
-        { value: 1, time: 1642425322 as UTCTimestamp },
-        { value: 8, time: 1642511722 as UTCTimestamp },
-        { value: 10, time: 1642598122 as UTCTimestamp },
-        { value: 20, time: 1642684522 as UTCTimestamp },
-        { value: 3, time: 1642770922 as UTCTimestamp },
-        { value: 43, time: 1642857322 as UTCTimestamp },
-        { value: 41, time: 1642943722 as UTCTimestamp },
-        { value: 43, time: 1643030122 as UTCTimestamp },
-        { value: 56, time: 1643116522 as UTCTimestamp },
-        { value: 46, time: 1643202922 as UTCTimestamp },
-      ];
+      const data1: BaselineData[] = [];
 
       series1.setData(data1);
 
@@ -171,15 +168,15 @@ const Chart = () => {
   }, []);
 
   //   Update chart data when the range changes
-  //   useEffect(() => {
-  //     console.log("range", range);
-  //     if (lineSeries1 && lineSeries2) {
-  //       const newData = generateDataForRange(range);
-  //       lineSeries1.setData(newData);
-  //       lineSeries2.setData(newData);
-  //       chartRef.current?.timeScale().fitContent();
-  //     }
-  //   }, [range, lineSeries1, lineSeries2, chartRef.current]);
+  useEffect(() => {
+    console.log("range", range);
+    if (lineSeries1 && lineSeries2) {
+      const newData = generateDataForRange(range);
+      lineSeries1.setData(newData);
+      lineSeries2.setData(newData);
+      chartRef.current?.timeScale().fitContent();
+    }
+  }, [range, lineSeries1, lineSeries2, chartRef.current]);
 
   const toggleLine = () => {
     console.log("toggle");
@@ -226,10 +223,78 @@ const Chart = () => {
           }
         }
       );
-      
+
       setShowLine1((prev) => !prev);
     }
   };
+
+  useEffect(() => {
+    if (!!lineSeries1 && !!marketId) {
+      const q = query(
+        collection(db, "activities"),
+        where("marketId", "==", marketId),
+        where("queryTokenMint", "==", yesTokenMint)
+      );
+
+      const unsubscribe = onSnapshot(q, (snapshot) => {
+        const data = snapshot.docs.map((doc) => ({
+          time: doc.data().timestamp as UTCTimestamp,
+          value: doc.data().solAmount / doc.data().amount,
+        }));
+
+        console.log("data", data);
+        const sortedData = data.sort((a, b) => a.time - b.time);
+        console.log("sortedData", sortedData);
+
+        lineSeries1.setData(sortedData);
+
+        // Calculate the average value of the prices
+        const values = sortedData.map((item) => item.value);
+        const total = values.reduce((sum, current) => sum + current, 0);
+        const averageValue = total / values.length;
+
+        lineSeries1.applyOptions({
+          baseValue: { type: "price", price: averageValue },
+        });
+      });
+
+      return () => unsubscribe();
+    }
+  }, [lineSeries1, marketId, yesTokenMint]);
+
+  useEffect(() => {
+    if (!!lineSeries2 && !!marketId) {
+      const q = query(
+        collection(db, "activities"),
+        where("marketId", "==", marketId),
+        where("queryTokenMint", "==", noTokenMint)
+      );
+
+      const unsubscribe = onSnapshot(q, (snapshot) => {
+        const data = snapshot.docs.map((doc) => ({
+          time: doc.data().timestamp as UTCTimestamp,
+          value: doc.data().solAmount / doc.data().amount,
+        }));
+
+        console.log("data", data);
+        const sortedData = data.sort((a, b) => a.time - b.time);
+        console.log("sortedData", sortedData);
+
+        lineSeries2.setData(sortedData);
+
+        // Calculate the average value of the prices
+        const values = sortedData.map((item) => item.value);
+        const total = values.reduce((sum, current) => sum + current, 0);
+        const averageValue = total / values.length;
+
+        lineSeries2.applyOptions({
+          baseValue: { type: "price", price: averageValue },
+        });
+      });
+
+      return () => unsubscribe();
+    }
+  }, [lineSeries2, marketId, noTokenMint]);
 
   return (
     <Box w="100%" h="550px" position="relative">
