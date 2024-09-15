@@ -78,8 +78,8 @@ const Chart: React.FC<Props> = ({ marketId, yesTokenMint, noTokenMint }) => {
           background: { type: ColorType.Solid, color: "#161921" },
         },
         grid: {
-          vertLines: { type: ColorType.Solid, color: "#1F2229" },
-          horzLines: { type: ColorType.Solid, color: "#1F2229" },
+          vertLines: { type: ColorType.Solid, color: "#1F2229", visible: true },
+          horzLines: { type: ColorType.Solid, color: "#1F2229", visible: true },
         },
         crosshair: {
           mode: CrosshairMode.Normal,
@@ -341,6 +341,18 @@ const Chart: React.FC<Props> = ({ marketId, yesTokenMint, noTokenMint }) => {
           time: doc.data().timestamp as UTCTimestamp,
           value: doc.data().solAmount / doc.data().amount,
         }));
+
+        // Dynamically determine precision based on the fetched data
+        const { precision, minMove } = calculatePrecision(data);
+
+        // Update the priceFormat dynamically
+        lineSeries2.applyOptions({
+          priceFormat: {
+            type: "price",
+            precision: precision,
+            minMove: minMove,
+          },
+        });
 
         const sortedData = data.sort((a, b) => a.time - b.time);
 
