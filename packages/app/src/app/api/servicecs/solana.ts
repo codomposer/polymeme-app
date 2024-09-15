@@ -1,11 +1,20 @@
 import { AnchorProvider, Program } from "@coral-xyz/anchor";
-import { Connection, Keypair, PublicKey, Transaction } from "@solana/web3.js";
+import {
+  Connection,
+  Keypair,
+  LAMPORTS_PER_SOL,
+  PublicKey,
+  sendAndConfirmTransaction,
+  SystemProgram,
+  Transaction,
+} from "@solana/web3.js";
 import NodeWallet from "@coral-xyz/anchor/dist/cjs/nodewallet";
 
 import { idl, PolymemeIdlType } from "@/idl";
 
 import keypairArray from "./keypair.json";
 import { SOLANA_RPC_URL } from "@/config";
+import { waitForTransactionConfirmation } from "@/lib/utils";
 
 export const PROGRAM_ID = new PublicKey(idl.metadata.address);
 
@@ -34,7 +43,7 @@ export const useProgram = (): Program<PolymemeIdlType> => {
   let keypair = loadBackendWallet();
   console.log("Loaded Backend Wallet: ", keypair.publicKey.toString());
   const provider = new AnchorProvider(connection, new NodeWallet(keypair), {
-    preflightCommitment: "processed"
+    preflightCommitment: "processed",
   });
 
   const program = new Program<PolymemeIdlType>(
@@ -55,12 +64,12 @@ export const getResolveOutcomeInstruction = async (
   const [vault] = getVaultPda();
   return await program.methods
     .resolveOutcome({
-      yesOrNo
+      yesOrNo,
     })
     .accounts({
       backend,
       vault,
-      market
+      market,
     })
     .instruction();
 };
@@ -89,22 +98,52 @@ export async function resolveOutcome(
       transaction,
       [backendWallet],
       {
-        skipPreflight: true
+        skipPreflight: true,
       }
     );
-    const bh = await program.provider.connection.getLatestBlockhash();
-    await program.provider.connection.confirmTransaction(
-      {
-        signature: txSignature,
-        blockhash: bh.blockhash,
-        lastValidBlockHeight: bh.lastValidBlockHeight
-      },
-      "confirmed"
-    );
+
+    await waitForTransactionConfirmation(program, txSignature);
     console.log("txSignature", txSignature);
+
     return txSignature;
   } catch (error) {
     console.log(error);
     return;
   }
 }
+
+export const sendSolToUser = async (
+  userWalletAddress: string,
+  amountInSol: number
+): Promise<string> => {
+  try {
+    const connection = new Connection(SOLANA_RPC_URL, "confirmed");
+    const backendWallet = loadBackendWallet();
+    const userPublicKey = new PublicKey(userWalletAddress);
+
+    // Calculate the amount to send (convert SOL to lamports)
+    const amountInLamports = amountInSol * LAMPORTS_PER_SOL;
+
+    // Create a transaction to send SOL
+    const transaction = new Transaction().add(
+      SystemProgram.transfer({
+        fromPubkey: backendWallet.publicKey,
+        toPubkey: userPublicKey,
+        lamports: amountInLamports,
+      })
+    );
+
+    // Send the transaction and confirm it
+    const txSignature = await sendAndConfirmTransaction(
+      connection,
+      transaction,
+      [backendWallet]
+    );
+
+    console.log("txSignature", txSignature);
+    return txSignature;
+  } catch (err) {
+    console.error("Error sending SOL:", err);
+    throw new Error("Failed to send SOL");
+  }
+};

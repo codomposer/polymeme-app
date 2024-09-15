@@ -10,10 +10,15 @@ const useProgram = () => {
   const [program, setProgram] = useState<Program<PolymemeIdlType>>();
 
   useEffect(() => {
-    if (!connection || !anchorWallet) return;
-    const provider = new AnchorProvider(connection, anchorWallet, {
-      preflightCommitment: "processed"
-    });
+    if (!connection) return;
+    const provider = new AnchorProvider(
+      connection,
+      // @ts-ignore
+      anchorWallet,
+      {
+        preflightCommitment: "processed",
+      }
+    );
     const program = new Program(idl, idl.metadata.address, provider);
     setProgram(program);
   }, [anchorWallet, connection]);

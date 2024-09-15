@@ -70,3 +70,9 @@ html {
 .react-datepicker-wrapper {
   width: 100% !important;
 }
+
+.trading-vew-box {
+  iframe {
+    border-radius: 0.5rem;
+  }
+}

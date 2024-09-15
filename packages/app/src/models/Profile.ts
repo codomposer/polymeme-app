@@ -6,7 +6,8 @@ const profileSchema = z.object({
   createdAt: z.number(),
   image: z.string(),
   name: z.string(),
-  pointsTotal: z.number().int().min(0).optional(), 
+  pointsTotal: z.number().int().min(0).optional(),
+  pointUpdatedAt: z.number(),
 });
 
 export type Profile = z.infer<typeof profileSchema>;

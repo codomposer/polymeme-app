@@ -64,10 +64,12 @@ export async function POST(req: NextRequest) {
           image: "",
           name: "",
           pointsTotal: 30,
+          pointUpdatedAt: Math.floor(new Date().getTime() / 1000),
         });
       } else {
         await ProfileModel.update(creator, {
           pointsTotal: profile.pointsTotal + 50,
+          pointUpdatedAt: Math.floor(new Date().getTime() / 1000),
         });
       }
     }
@@ -129,7 +131,7 @@ export async function POST(req: NextRequest) {
       if (betSol >= 0.1) {
         addAmount = 5;
         if (betSol >= 0.5) {
-          addAmount = 5;
+          addAmount = 10;
           if (betSol >= 1) {
             addAmount = 30;
             if (betSol >= 3) {
@@ -146,10 +148,12 @@ export async function POST(req: NextRequest) {
           image: "",
           name: "",
           pointsTotal: addAmount,
+          pointUpdatedAt: Math.floor(new Date().getTime() / 1000),
         });
       } else {
         await ProfileModel.update(userId, {
           pointsTotal: profile.pointsTotal + addAmount,
+          pointUpdatedAt: Math.floor(new Date().getTime() / 1000),
         });
       }
 

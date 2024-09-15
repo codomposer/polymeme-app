@@ -151,7 +151,6 @@ const Chat: React.FC<Props> = ({ address, market }) => {
     refetchInterval: 5000,
   });
 
-
   const handleInputChange = async (
     e: React.ChangeEvent<HTMLTextAreaElement>
   ) => {
@@ -248,12 +247,11 @@ const Chat: React.FC<Props> = ({ address, market }) => {
         <TabPanel py={[3, 5]} px={0}>
           {!!activitiesData &&
             activitiesData.map((item: IActivity) => (
-              <>
+              <Box key={`activity-${item.id}`}>
                 <HStack
                   h="60px"
                   borderBottom="1px solid"
                   display={["none", "flex"]}
-                  key={`activity-${item.id}`}
                   borderBottomColor="grey.500"
                   justifyContent="space-between"
                 >
@@ -296,7 +294,6 @@ const Chat: React.FC<Props> = ({ address, market }) => {
                   gap="3px"
                   borderBottom="1px solid"
                   display={["flex", "none"]}
-                  key={`activity-mobile-${item.id}`}
                   borderBottomColor="grey.500"
                 >
                   <HStack w="100%" gap={1}>
@@ -326,7 +323,7 @@ const Chat: React.FC<Props> = ({ address, market }) => {
                     </HStack>
                   </HStack>
                 </VStack>
-              </>
+              </Box>
             ))}
         </TabPanel>
 
@@ -409,7 +406,12 @@ const Chat: React.FC<Props> = ({ address, market }) => {
                       alignItems="flex-start"
                     >
                       {item.replies.map((subItem, index) => (
-                        <VStack gap={0} w="100%" pl={["25px", "50px"]}>
+                        <VStack
+                          gap={0}
+                          w="100%"
+                          pl={["25px", "50px"]}
+                          key={`subItem-${subItem.id}`}
+                        >
                           {index && (
                             <Divider
                               w="100%"

@@ -129,7 +129,7 @@ export const waitForTransactionConfirmation = async (
     const transaction = await program.provider.connection.getTransaction(
       signature,
       {
-        commitment: "confirmed"
+        commitment: "confirmed",
       }
     );
 
@@ -175,4 +175,22 @@ export const addMinutes = (date: Date, minutes: number) => {
 
 export const addDays = (date: Date, days: number) => {
   return new Date(date.getTime() + days * 24 * 60 * 60 * 1000);
+};
+
+// Function to determine the precision of decimal places based on the smallest value
+export const calculatePrecision = (data: Record<string, any>[]) => {
+  const smallestValue = Math.min(...data.map((item) => Math.abs(item.value)));
+
+  // Determine precision dynamically based on the smallest value
+  if (smallestValue < 0.00001) {
+    return { precision: 6, minMove: 0.000001 };
+  } else if (smallestValue < 0.0001) {
+    return { precision: 5, minMove: 0.00001 };
+  } else if (smallestValue < 0.001) {
+    return { precision: 4, minMove: 0.0001 };
+  } else if (smallestValue < 0.01) {
+    return { precision: 3, minMove: 0.001 };
+  } else {
+    return { precision: 2, minMove: 0.01 }; // Default precision
+  }
 };

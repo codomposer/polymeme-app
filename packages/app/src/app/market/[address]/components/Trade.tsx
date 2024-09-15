@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BN } from "@coral-xyz/anchor";
 import React, { useEffect, useMemo, useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
@@ -45,8 +46,8 @@ import useProgram from "@/hooks/useProgram";
 import useBalance from "@/hooks/useBalance";
 import { buy, sell, withdraw } from "@/lib/methods";
 import useSolPrice from "@/hooks/useSolPrice";
-import Link from "next/link";
 import useCustomToast from "@/hooks/useCustomToast";
+import { ENVIRONMENT } from "@/config";
 
 interface Props {
   data: IMarket | undefined;
@@ -75,6 +76,9 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
   // Claim state variable
   const { solPrice } = useSolPrice();
   const { yesBalance, noBalance } = useBalance({ market });
+
+  console.log("yesBalance", yesBalance);
+  console.log("noBalance", noBalance);
 
   useEffect(() => {
     if (data) {
@@ -150,6 +154,16 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
     } else {
       setNoAmount(value);
       setAmount(((parseFloat(value) * noPrice) / 1e9).toString());
+    }
+  };
+
+  const handleTokenInput = (value: number) => {
+    if (yesOrNo) {
+      setYesAmount(value.toString());
+      setAmount(((value * yesPrice) / 1e9).toString());
+    } else {
+      setNoAmount(value.toString());
+      setAmount(((value * noPrice) / 1e9).toString());
     }
   };
 
@@ -561,11 +575,7 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                             borderColor: "grey.400",
                           }}
                           value={yesOrNo ? yesAmount : noAmount}
-                          onChange={(e) =>
-                            yesOrNo
-                              ? setYesAmount(e.target.value)
-                              : setNoAmount(e.target.value)
-                          }
+                          onChange={handleTokenChange}
                         />
                       </InputGroup>
                       <InputGroup mt="10px">
@@ -609,7 +619,7 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                             borderColor: "grey.400",
                           }}
                           value={amount}
-                          onChange={(e) => setAmount(e.target.value)}
+                          onChange={handleAmountChange}
                         />
                       </InputGroup>
                       <HStack
@@ -629,6 +639,11 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                           _hover={{
                             opacity: 0.9,
                           }}
+                          onClick={() =>
+                            handleTokenInput(
+                              yesOrNo ? yesBalance / 4 : noBalance / 4
+                            )
+                          }
                         >
                           <Text>25%</Text>
                         </HStack>
@@ -643,6 +658,11 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                           _hover={{
                             opacity: 0.9,
                           }}
+                          onClick={() =>
+                            handleTokenInput(
+                              yesOrNo ? yesBalance / 2 : noBalance / 2
+                            )
+                          }
                         >
                           <Text>50%</Text>
                         </HStack>
@@ -657,6 +677,13 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                           _hover={{
                             opacity: 0.9,
                           }}
+                          onClick={() =>
+                            handleTokenInput(
+                              yesOrNo
+                                ? (yesBalance * 2) / 3
+                                : (noBalance * 2) / 3
+                            )
+                          }
                         >
                           <Text>75%</Text>
                         </HStack>
@@ -671,6 +698,9 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                           _hover={{
                             opacity: 0.9,
                           }}
+                          onClick={() =>
+                            handleTokenInput(yesOrNo ? yesBalance : noBalance)
+                          }
                         >
                           <Text>100%</Text>
                         </HStack>
@@ -885,16 +915,25 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
           </VStack>
 
           <HStack gap="5px" fontSize="sm" color="grey.300">
-            <HStack
-              gap="5px"
-              cursor="pointer"
-              _hover={{
-                textDecoration: "underline",
-              }}
+            <Link
+              href={`https://explorer.solana.com/address/${
+                data?.creator || ""
+              }${ENVIRONMENT === "dev" && "?cluster=devnet"}`}
+              target="_blank"
             >
-              <Text>Creator: 0Fds..34Og</Text>
-              <SquareArrowOutUpRight size={16} />
-            </HStack>
+              <HStack
+                gap="5px"
+                cursor="pointer"
+                _hover={{
+                  textDecoration: "underline",
+                }}
+              >
+                <Text>
+                  Creator: {shortenWalletAddress(data?.creator || "")}
+                </Text>
+                <SquareArrowOutUpRight size={16} />
+              </HStack>
+            </Link>
             {!!isResolved && (
               <HStack
                 gap="5px"
@@ -971,7 +1010,7 @@ const Trade: React.FC<Props> = ({ data, reload, setReload }) => {
                   <HStack w="100%" justifyContent="space-between">
                     <Text color="grey.300">Balance Value</Text>
                     <Text>
-                      $625.25 (
+                      (
                       {isResolved === 1
                         ? (yesBalance * yesPrice) / 1e9
                         : (noBalance * noPrice) / 1e9}
