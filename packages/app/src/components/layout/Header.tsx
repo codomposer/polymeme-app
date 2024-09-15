@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import React, { useEffect, useState } from "react"
+import Link from "next/link";
+import React, { useEffect, useState } from "react";
 import {
   Box,
   Button,
@@ -12,21 +12,38 @@ import {
   Text,
   useMediaQuery,
   VStack,
-} from "@chakra-ui/react"
-import { Menu, SquarePen } from "lucide-react"
-import Container from "../Container"
-import Wallets from "../wallet/Wallets"
+} from "@chakra-ui/react";
+import numeral from "numeral";
+import { Menu, SquarePen } from "lucide-react";
+import Container from "../Container";
+import Wallets from "../wallet/Wallets";
+import { getMarkets } from "@/services/markets";
+import useSolPrice from "@/hooks/useSolPrice";
 
 const Header = () => {
-  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)")
-  const [toggle, setToggle] = useState<boolean>(false)
-  const handleToggle = () => setToggle((prev) => !prev)
+  const [isLargerThan1024] = useMediaQuery("(min-width: 1024px)");
+  const [toggle, setToggle] = useState<boolean>(false);
+  const handleToggle = () => setToggle((prev) => !prev);
+  const [totalMarkets, setTotalMarkets] = useState<number>(0);
+  const [sumPda, setSumPda] = useState<number>(0);
+  const { solPrice } = useSolPrice();
 
   useEffect(() => {
     if (isLargerThan1024) {
-      setToggle(false)
+      setToggle(false);
     }
-  }, [isLargerThan1024])
+  }, [isLargerThan1024]);
+
+  const getMarketInfo = async () => {
+    const { totalMarkets, sumPda } = await getMarkets();
+    console.log("sumPda", sumPda);
+    setTotalMarkets(totalMarkets);
+    setSumPda(sumPda);
+  };
+
+  useEffect(() => {
+    getMarketInfo();
+  }, []);
 
   return (
     <>
@@ -56,7 +73,7 @@ const Header = () => {
               <HStack spacing={0}>
                 <VStack w={90} spacing={0}>
                   <Text fontSize="md" fontWeight="semiBold">
-                    $1.2m
+                    {numeral(sumPda * solPrice).format("$0.00a")}
                   </Text>
                   <Text fontSize="sm" fontWeight="medium" color="grey.300">
                     Open Bets
@@ -64,7 +81,7 @@ const Header = () => {
                 </VStack>
                 <VStack w={90} spacing={0}>
                   <Text fontSize="md" fontWeight="semiBold">
-                    1,282
+                    {numeral(totalMarkets).format("0,0")}
                   </Text>
                   <Text fontSize="sm" fontWeight="medium" color="grey.300">
                     Markets
@@ -132,7 +149,7 @@ const Header = () => {
             </VStack>
             <VStack w={90} spacing={0}>
               <Text fontSize="md" fontWeight="semiBold">
-                1,282
+                {numeral(totalMarkets).format("0,0")}
               </Text>
               <Text fontSize="sm" fontWeight="medium" color="grey.300">
                 Markets
@@ -168,7 +185,7 @@ const Header = () => {
         </VStack>
       )}
     </>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

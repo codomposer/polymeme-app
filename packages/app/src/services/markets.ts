@@ -13,7 +13,7 @@ import {
   getDoc,
   runTransaction,
   QueryConstraint,
-  Timestamp
+  Timestamp,
 } from "firebase/firestore";
 
 import { db } from "@/services/firebase";
@@ -38,12 +38,16 @@ export const getTopMarkets = async () => {
 
     return markets;
   } catch (err) {
-    console.log("fetching top markets error", err)
-    throw Error("fetching top markets error")
+    console.log("fetching top markets error", err);
+    throw Error("fetching top markets error");
   }
-}
+};
 
-export const getMarketsByPage = async (filter: string, pageParam: string, lim: number) => {
+export const getMarketsByPage = async (
+  filter: string,
+  pageParam: string,
+  lim: number
+) => {
   try {
     const marketsRef = collection(db, "markets");
 
@@ -58,15 +62,23 @@ export const getMarketsByPage = async (filter: string, pageParam: string, lim: n
     }
 
     if (filter === "6h") {
-      const sixHoursAgo = new Timestamp(currentTime.seconds - 6 * 60 * 60, currentTime.nanoseconds);
+      const sixHoursAgo = new Timestamp(
+        currentTime.seconds - 6 * 60 * 60,
+        currentTime.nanoseconds
+      );
 
       queryConstraints.push(where("createdAt", ">=", sixHoursAgo.seconds));
     }
 
     if (filter === "24h") {
-      const twentyFourHoursAgo = new Timestamp(currentTime.seconds - 24 * 60 * 60, currentTime.nanoseconds);
+      const twentyFourHoursAgo = new Timestamp(
+        currentTime.seconds - 24 * 60 * 60,
+        currentTime.nanoseconds
+      );
 
-      queryConstraints.push(where("createdAt", ">=", twentyFourHoursAgo.seconds));
+      queryConstraints.push(
+        where("createdAt", ">=", twentyFourHoursAgo.seconds)
+      );
     }
 
     if (filter === "pot") {
@@ -82,14 +94,19 @@ export const getMarketsByPage = async (filter: string, pageParam: string, lim: n
     }
 
     if (filter === "leaderboard") {
-      queryConstraints.push(where("outcomeResolved", "==", false))
+      queryConstraints.push(where("outcomeResolved", "==", false));
       queryConstraints.push(orderBy("activities", "desc"));
     }
 
     if (filter === "recent-closed") {
-      const twentyFourHoursAgo = new Timestamp(currentTime.seconds - 24 * 60 * 60, currentTime.nanoseconds);
+      const twentyFourHoursAgo = new Timestamp(
+        currentTime.seconds - 24 * 60 * 60,
+        currentTime.nanoseconds
+      );
 
-      queryConstraints.push(where("expiresAt", ">=", twentyFourHoursAgo.seconds));
+      queryConstraints.push(
+        where("expiresAt", ">=", twentyFourHoursAgo.seconds)
+      );
     }
 
     if (pageParam) {
@@ -110,7 +127,32 @@ export const getMarketsByPage = async (filter: string, pageParam: string, lim: n
 
     return markets;
   } catch (err) {
-    console.log("fetching markets error", err)
-    throw Error("fetching markets error")
+    console.log("fetching markets error", err);
+    throw Error("fetching markets error");
   }
-}
+};
+
+export const getMarkets = async () => {
+  try {
+    const marketsRef = collection(db, "markets");
+
+    const queryConstraints: QueryConstraint[] = [];
+
+    const marketsQuery = query(marketsRef, ...queryConstraints);
+
+    const querySnapshot = await getDocs(marketsQuery);
+
+    const markets: any[] = querySnapshot.docs.map((doc) => ({
+      ...doc.data(),
+      id: doc.id,
+    }));
+
+    const totalMarkets = markets.length;
+    const sumPda = markets.reduce((sum, item) => sum + item.pot / 1e9, 0);
+
+    return { totalMarkets, sumPda };
+  } catch (err) {
+    console.log("fetching markets error", err);
+    throw Error("fetching markets error");
+  }
+};

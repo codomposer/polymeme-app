@@ -49,6 +49,7 @@ const Wallets = () => {
     const profile = await getProfileAPI(address);
     console.log("profile", profile);
     setProfile(profile);
+    setUserName(profile?.name);
   };
 
   useEffect(() => {
@@ -60,7 +61,11 @@ const Wallets = () => {
   }, [setVisible]);
 
   const userNameChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setUserInfoChange(true);
+    if (e.target.value !== profile?.name && !!e.target.value) {
+      setUserInfoChange(true);
+    } else {
+      setUserInfoChange(false);
+    }
     setUserName(e.target.value);
   };
 
@@ -89,6 +94,8 @@ const Wallets = () => {
   };
 
   const handleSave = async () => {
+    if (!userInfoChange || !userName) return;
+
     if (!publicKey) {
       showToast("error", {
         title: "Please connect wallet",
@@ -98,7 +105,6 @@ const Wallets = () => {
     }
 
     try {
-      console.log(publicKey.toString());
       const result = await createOrUpdateProfile(
         publicKey.toString(),
         userName,
@@ -129,7 +135,6 @@ const Wallets = () => {
     if (!publicKey) {
       return;
     }
-    setUserName(shortenWalletAddress(publicKey.toString()));
     getProfileInfo(publicKey.toString());
   }, [publicKey]);
 
@@ -285,7 +290,9 @@ const Wallets = () => {
                     </HStack>
                     <HStack mt={6} justifyContent="space-between" w="100%">
                       <Text color="grey.300">Connected Wallet</Text>
-                      <Text>{profile?.name}</Text>
+                      <Text>
+                        {shortenWalletAddress(publicKey?.toString() || "")}
+                      </Text>
                     </HStack>
                     <HStack mt="15px" justifyContent="space-between" w="100%">
                       <Text color="grey.300" decoration="underline">
