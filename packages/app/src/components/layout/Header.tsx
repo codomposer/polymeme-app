@@ -141,7 +141,7 @@ const Header = () => {
           <HStack w="340px" spacing={0} justifyContent="space-between">
             <VStack w={90} spacing={0}>
               <Text fontSize="md" fontWeight="semiBold">
-                $1.2m
+                {numeral(sumPda * solPrice).format("$0.00a")}
               </Text>
               <Text fontSize="sm" fontWeight="medium" color="grey.300">
                 Open Bets
