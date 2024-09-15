@@ -87,9 +87,10 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
   }, [market]);
 
   const getMarket = useCallback(async () => {
+    if (!data) return;
     try {
       const { pairs } = await fetchTokenDataByMintAddressAPI(
-        data?.queryTokenMint || ""
+        data.queryTokenMint
       );
       if (!pairs) return;
       setImage(pairs[0].info.imageUrl);
@@ -97,9 +98,9 @@ const Detail: React.FC<Props> = ({ data, reload, setReload }) => {
       setVolume24(pairs[0].priceChange.h24);
       setTxns(pairs[0].txns.h24.buys + pairs[0].txns.h24.sells);
       setChange(pairs[0].priceChange.h24);
-      setSiteLink(pairs[0].info.websites[0].url || "");
-      setTwitterLink(pairs[0].info.socials[0].url || "");
-      setTelegramLink(pairs[0].info.socials[1].url || "");
+      setSiteLink(pairs[0].info.websites[0].url);
+      setTwitterLink(pairs[0].info.socials[0].url);
+      setTelegramLink(pairs[0].info.socials[1].url);
     } catch (err) {
       console.log("Error occured while fetching token information.");
     } finally {
