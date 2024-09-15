@@ -1,5 +1,5 @@
-"use client"
-import Link from "next/link"
+"use client";
+import Link from "next/link";
 
 import {
   VStack,
@@ -11,13 +11,15 @@ import {
   HStack,
   Flex,
   Input,
-} from "@chakra-ui/react"
-import { useCallback, useEffect, useRef, useState } from "react"
-import { useWallet } from "@solana/wallet-adapter-react"
-import { useWalletModal } from "@solana/wallet-adapter-react-ui"
-import { Check, ChevronDown, Download } from "lucide-react"
-import { shortenWalletAddress } from "@/lib/utils"
-import { getProfileAPI } from "@/apis/profile"
+} from "@chakra-ui/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useWallet } from "@solana/wallet-adapter-react";
+import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+import { Check, ChevronDown, Download, SquarePen } from "lucide-react";
+import { shortenWalletAddress } from "@/lib/utils";
+import { getProfileAPI } from "@/apis/profile";
+import useCustomToast from "@/hooks/useCustomToast";
+import { createOrUpdateProfile } from "@/services/profile";
 
 const Wallets = () => {
   const {
@@ -28,51 +30,114 @@ const Wallets = () => {
     connecting,
     connected,
     autoConnect,
-  } = useWallet()
-  const { setVisible } = useWalletModal()
+  } = useWallet();
+  const { setVisible } = useWalletModal();
 
-  const [isClient, setIsClient] = useState(false)
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [userName, setUserName] = useState<string>("")
-  const [userNameChange, setUserNameChange] = useState<boolean>(false)
+  const [profile, setProfile] = useState<IProfile | null>(null);
+  const { showToast } = useCustomToast();
+  const [isClient, setIsClient] = useState(false);
+  const [preview, setPreview] = useState<any>();
+  const [image, setImage] = useState<File>();
+  const [imgUrl, setImgUrl] = useState<string>("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [userName, setUserName] = useState<string>("");
+  const [userInfoChange, setUserInfoChange] = useState<boolean>(false);
 
-  const ref: any = useRef()
+  const ref: any = useRef();
+
+  const getProfileInfo = async (address: string) => {
+    const profile = await getProfileAPI(address);
+    console.log("profile", profile);
+    setProfile(profile);
+  };
 
   useEffect(() => {
-    setIsClient(true)
-  }, [])
+    setIsClient(true);
+  }, []);
 
   const handleClick = useCallback(async () => {
-    setVisible(true)
-  }, [setVisible])
+    setVisible(true);
+  }, [setVisible]);
 
   const userNameChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setUserNameChange(true)
-    setUserName(e.target.value)
-  }
+    setUserInfoChange(true);
+    setUserName(e.target.value);
+  };
+
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files || !e.target.files.length) return;
+
+    const file = e.target.files[0];
+    if (file) {
+      if (file.size > 512 * 1024) {
+        showToast("error", {
+          title: "File size exceeds 512 KB, please choose a smaller file",
+          description: "",
+        });
+        return;
+      }
+      console.log("file", file);
+      setImage(file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+
+      setUserInfoChange(true);
+    }
+  };
+
+  const handleSave = async () => {
+    if (!publicKey) {
+      showToast("error", {
+        title: "Please connect wallet",
+        description: "",
+      });
+      return;
+    }
+
+    try {
+      console.log(publicKey.toString());
+      const result = await createOrUpdateProfile(
+        publicKey.toString(),
+        userName,
+        imgUrl
+      );
+      if (result) {
+        showToast("success", {
+          title: "Profile saved!",
+          description: "",
+        });
+      }
+    } catch (e) {
+      console.log(e);
+      showToast("error", {
+        title:
+          "Unable to save your profile at the moment, please try again later",
+        description: "",
+      });
+    }
+  };
 
   useOutsideClick({
     ref: ref,
     handler: () => setIsModalOpen(false),
-  })
-
-  const getInformation = async (address: string) => {
-    const res = await getProfileAPI(address)
-  }
+  });
 
   useEffect(() => {
-    if(!publicKey){
-      return
+    if (!publicKey) {
+      return;
     }
-    setUserName(shortenWalletAddress(publicKey.toString()))
-    getInformation(publicKey.toString())
-  }, [publicKey])
+    setUserName(shortenWalletAddress(publicKey.toString()));
+    getProfileInfo(publicKey.toString());
+  }, [publicKey]);
 
   useEffect(() => {
     if (!connected && autoConnect) {
-      connect()
+      connect();
     }
-  }, [connected, autoConnect, connect])
+  }, [connected, autoConnect, connect]);
 
   return (
     <>
@@ -147,13 +212,40 @@ const Wallets = () => {
                     ref={ref}
                   >
                     <HStack spacing="10px" position="relative">
-                      <Image
-                        src="/icons/logo-sm.png"
-                        alt="polymeme"
-                        rounded="full"
-                        w={12}
+                      <Box
                         h={12}
-                      />
+                        minW={12}
+                        role="group"
+                        cursor="pointer"
+                        position="relative"
+                        as="label"
+                        htmlFor="file"
+                        _hover={{}}
+                      >
+                        <Image
+                          src={preview ? preview : "/icons/logo-sm.png"}
+                          alt="polymeme"
+                          rounded="full"
+                          w={12}
+                          h={12}
+                        />
+                        <Box
+                          position="absolute"
+                          top="15px"
+                          left="15px"
+                          display="none"
+                          _groupHover={{ display: "block" }}
+                        >
+                          <SquarePen size={18} />
+                        </Box>
+                        <Input
+                          accept="image/*"
+                          id="file"
+                          type="file"
+                          display="none"
+                          onChange={handleImageChange}
+                        />
+                      </Box>
                       <Input
                         placeholder="Wallet address"
                         border="1px solid"
@@ -169,21 +261,23 @@ const Wallets = () => {
                         onChange={userNameChangeHandler}
                         value={userName}
                       />
-                      {userNameChange && (
+                      {userInfoChange && (
                         <Flex
                           w={8}
                           h={8}
-                          bg="green"
-                          position="absolute"
                           top="8px"
+                          bg="green"
                           right="5px"
+                          zIndex={10}
                           rounded="6px"
                           cursor="pointer"
+                          position="absolute"
                           alignItems="center"
                           justifyContent="center"
                           _hover={{
                             opacity: 0.9,
                           }}
+                          onClick={handleSave}
                         >
                           <Check size={18} />
                         </Flex>
@@ -191,15 +285,13 @@ const Wallets = () => {
                     </HStack>
                     <HStack mt={6} justifyContent="space-between" w="100%">
                       <Text color="grey.300">Connected Wallet</Text>
-                      <Text>
-                        {shortenWalletAddress(publicKey?.toString() || "")}
-                      </Text>
+                      <Text>{profile?.name}</Text>
                     </HStack>
                     <HStack mt="15px" justifyContent="space-between" w="100%">
                       <Text color="grey.300" decoration="underline">
                         MammothPoints
                       </Text>
-                      <Text>53</Text>
+                      <Text>{profile?.pointsTotal}</Text>
                     </HStack>
                     <Button
                       w="100%"
@@ -284,7 +376,7 @@ const Wallets = () => {
                   onChange={userNameChangeHandler}
                   value={userName}
                 />
-                {userNameChange && (
+                {userInfoChange && (
                   <Flex
                     w={8}
                     h={8}
@@ -312,7 +404,7 @@ const Wallets = () => {
                 <Text color="grey.300" decoration="underline">
                   MammothPoints
                 </Text>
-                <Text>53</Text>
+                <Text>{profile?.pointsTotal}</Text>
               </HStack>
               <Button
                 w="100%"
@@ -336,7 +428,7 @@ const Wallets = () => {
         ""
       )}
     </>
-  )
-}
+  );
+};
 
-export default Wallets
+export default Wallets;

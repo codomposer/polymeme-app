@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ProfileModel } from "@/models/Profile";
+import { shortenWalletAddress } from "@/lib/utils";
 
 export async function GET(req: NextRequest) {
   console.log("profile-service");
@@ -16,15 +17,15 @@ export async function GET(req: NextRequest) {
         address,
         createdAt: Math.floor(new Date().getTime() / 1000),
         image: "",
-        name: "",
+        name: shortenWalletAddress(address),
         pointsTotal: 0,
       });
 
-      return NextResponse.json({ profile });
+      return NextResponse.json(profile);
     }
-    return NextResponse.json({ profile });
+    return NextResponse.json(profile);
   } catch (error) {
-    console.log("error", error)
+    console.log("error", error);
     return NextResponse.json(
       { error: "Failed to get profiles" },
       { status: 500 }
