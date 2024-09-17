@@ -3,13 +3,11 @@ pub fn calculate_price(supply: u64, a: u64, b: u64) -> u64 {
     let scaled_supply = supply.checked_div(scale_factor).unwrap();
     // price = a * supply^2 + b
     let scaled_price = a
-        .checked_mul(scaled_supply)   // a * supply
+        .checked_div(10000)
         .unwrap()
-        .checked_div(scale_factor)    // Adjust back by the scale factor
+        .checked_mul(scaled_supply)
         .unwrap()
-        .checked_mul(supply)          // a * supply^2
-        .unwrap()
-        .checked_div(scale_factor)    // Adjust back by the scale factor again
+        .checked_mul(scaled_supply)   // a * supply^2
         .unwrap()
         .checked_add(b)               // Add the constant b
         .unwrap();
