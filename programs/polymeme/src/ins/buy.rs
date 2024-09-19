@@ -120,6 +120,8 @@ impl Buy<'_> {
             .checked_add(net_amount_sol)
             .unwrap();
 
+        msg!("Pot: {}", market.sol_liquidity_pool);
+
         // Transfer sol to the market
         system_program::transfer(
             CpiContext::new(
