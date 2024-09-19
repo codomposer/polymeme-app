@@ -113,6 +113,8 @@ impl CreatePrediction<'_> {
             curve_param_b: params.curve_param_b,
         });
 
+        msg!("Market: {}", ctx.accounts.market.key());
+
         Ok(())
     }
 }
