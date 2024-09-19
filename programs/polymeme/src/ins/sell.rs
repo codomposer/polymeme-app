@@ -111,6 +111,8 @@ impl Sell<'_> {
             .sol_liquidity_pool
             .checked_sub(sol_to_return)
             .unwrap();
+        
+        msg!("Pot: {}", market.sol_liquidity_pool);
 
         // Burn the tokens from the seller accountc
         burn(
