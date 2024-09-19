@@ -77,8 +77,8 @@ export default function Home() {
 
   const { yesPrice, noPrice } = useMemo(() => {
     if (market) {
-      const yesPrice = (market.curveParamA.toNumber() * (market.yesTokenSupply.toNumber() / 1e9) ** 2) + market.curveParamB.toNumber();
-      const noPrice = (market.curveParamA.toNumber() * (market.noTokenSupply.toNumber() / 1e9) ** 2) + market.curveParamB.toNumber();
+      const yesPrice = (market.curveParamA.toNumber() / 10000 * (market.yesTokenSupply.toNumber() / 1e9) ** 2) + market.curveParamB.toNumber();
+      const noPrice = (market.curveParamA.toNumber() / 10000 * (market.noTokenSupply.toNumber() / 1e9) ** 2) + market.curveParamB.toNumber();
       return { yesPrice, noPrice };
     }
     return { yesPrice: 0, noPrice: 0 };
@@ -121,8 +121,8 @@ export default function Home() {
         <>
           {!!isResolved && <label>Win token: {isResolved === 1 ? "YES" : "NO"}</label>}
           {!isResolved && <label>Expires {moment(market.expiresAt.toNumber() * 1000).fromNow()}</label>}
-          <label>YES Total Supply: {market.yesTokenSupply / 1e9} YES</label>
-          <label>NO Total Supply: {market.noTokenSupply / 1e9} NO</label>
+          <label>YES Total Supply: {market.yesTokenSupply.toNumber() / 1e9} YES</label>
+          <label>NO Total Supply: {market.noTokenSupply.toNumber() / 1e9} NO</label>
           <label>Price per YES token: {yesPrice / 1e9} SOL</label>
           <label>Price per NO token: {noPrice / 1e9} SOL</label>
           <label>YES Balance: {yesBalance}</label>
@@ -190,7 +190,7 @@ export default function Home() {
         </>
       )}
 
-      {!isResolved && market?.expiresAt.toNumber() * 1000 <= new Date().getTime() &&
+      {!isResolved && market && market.expiresAt.toNumber() * 1000 <= new Date().getTime() &&
         <>
           <button
             onClick={handleResolveOutcome}

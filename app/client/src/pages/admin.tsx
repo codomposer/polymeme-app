@@ -30,7 +30,7 @@ export default function Admin() {
 
   const handleInitializeVault = async () => {
     if (!program) return;
-    const res = await initializeVault(wallet, program, new PublicKey(feeWallet), new PublicKey(backendWallet), creationFee * LAMPORTS_PER_SOL, swapFeePercent * 10000);
+    const res = await initializeVault(wallet, program, new PublicKey(feeWallet), new PublicKey(backendWallet), new BN(creationFee * LAMPORTS_PER_SOL), swapFeePercent * 10000);
     if (res) {
       setReload({});
       toast.success("Success");
@@ -41,7 +41,7 @@ export default function Admin() {
 
   const handleUpdateVault = async () => {
     if (!program) return;
-    const res = await updateVault(wallet, program, new PublicKey(feeWallet), new PublicKey(backendWallet), creationFee * LAMPORTS_PER_SOL, swapFeePercent * 10000);
+    const res = await updateVault(wallet, program, new PublicKey(feeWallet), new PublicKey(backendWallet), new BN(creationFee * LAMPORTS_PER_SOL), swapFeePercent * 10000);
     if (res) {
       setReload({});
       toast.success("Success");
