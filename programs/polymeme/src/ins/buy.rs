@@ -162,6 +162,14 @@ impl Buy<'_> {
             tokens_minted: tokens_to_mint,
         });
 
+        // Log the details to the transaction log
+        msg!("TokensPurchased Event:");
+        msg!("Buyer: {}", ctx.accounts.buyer.key());
+        msg!("Market: {}", ctx.accounts.market.key());
+        msg!("Token Mint: {}", ctx.accounts.token_mint.key());
+        msg!("Amount SOL: {}", params.amount_sol);
+        msg!("Tokens Minted: {}", tokens_to_mint);
+
         Ok(())
     }
 }

@@ -151,6 +151,14 @@ impl Sell<'_> {
             sol_returned: amount_after_fee,
         });
 
+        // Log the details to the transaction log
+        msg!("TokensSold Event:");
+        msg!("Seller: {}", ctx.accounts.seller.key());
+        msg!("Market: {}", ctx.accounts.market.key());
+        msg!("Token Mint: {}", ctx.accounts.token_mint.key());
+        msg!("Amount Token: {}", params.amount_token);
+        msg!("SOL Returned: {}", amount_after_fee);
+
         Ok(())
     }
 }
