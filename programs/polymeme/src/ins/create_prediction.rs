@@ -64,6 +64,9 @@ pub struct CreatePredictionParams {
 
 impl CreatePrediction<'_> {
     pub fn handler(ctx: Context<Self>, params: CreatePredictionParams) -> Result<()> {
+        check_param(params.curve_param_a)?;
+        check_param(params.curve_param_b)?;
+
         let market = &mut ctx.accounts.market;
 
         market.name = params.name.clone();

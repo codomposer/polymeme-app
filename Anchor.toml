@@ -7,12 +7,17 @@ skip-lint = false
 [programs.devnet]
 polymeme = "CfFswJ23jdq9EsiXSuLPyxY83XKHwwNX1f9JUNyVdRgb"
 
+[programs.localnet]
+polymeme= "BaTz8F1TZ264qmYkzJPEbbZmXHh5aY3Qrjnwi2h7BJmW"
+
 [registry]
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "Devnet"
-wallet = "~/.config/solana/id.json"
+# cluster = "Devnet"
+# wallet = "~/.config/solana/id.json"
+cluster = "Localnet"
+wallet = "/home/qq/.config/solana/id.json"
 
 [scripts]
 test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
