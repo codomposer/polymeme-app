@@ -54,4 +54,6 @@ pub enum CustomError {
     InvalidToken,
     #[msg("The bonding curve parameter is zero.")]
     ParameterIsZero,
+    #[msg("It has insufficient funds to complete this transaction.")]
+    InsufficientFunds,
 }
