@@ -71,6 +71,15 @@ impl Buy<'_> {
         // Calculate the amount of SOL after deducting the swap fee
         let net_amount_sol = params.amount_sol.checked_sub(swap_fee).unwrap();
 
+        // Check if the buyer has sufficient funds
+        let buyer_balance = **ctx.accounts.buyer.lamports.borrow();
+        msg!("Buyer balance: {}", buyer_balance);
+        msg!("Amount needed: {}", params.amount_sol);
+        if buyer_balance < params.amount_sol {
+            msg!("Insufficient funds");
+            return Err(CustomError::InsufficientFunds.into());
+        }
+
         // Transfer the fee to the fee_wallet
         system_program::transfer(
             CpiContext::new(

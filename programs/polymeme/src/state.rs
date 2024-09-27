@@ -52,4 +52,8 @@ pub enum CustomError {
     InsufficientLiquidityProvision,
     #[msg("Invalid token account")]
     InvalidToken,
+    #[msg("The bonding curve parameter is zero.")]
+    ParameterIsZero,
+    #[msg("It has insufficient funds to complete this transaction.")]
+    InsufficientFunds,
 }
