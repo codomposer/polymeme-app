@@ -401,16 +401,16 @@ export type Polymeme = {
         "kind": "struct",
         "fields": [
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "name",
             "type": "string"
           },
           {
             "name": "description",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -1096,16 +1096,16 @@ export const IDL: Polymeme = {
         "kind": "struct",
         "fields": [
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "name",
             "type": "string"
           },
           {
             "name": "description",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",

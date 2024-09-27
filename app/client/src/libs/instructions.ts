@@ -58,6 +58,7 @@ export const getCreatePredictionInstruction = async (
   creator: PublicKey,
   name: string,
   description: string,
+  marketType: number,
   queryTokenMint: PublicKey,
   query: number,
   target: BN,
@@ -75,6 +76,7 @@ export const getCreatePredictionInstruction = async (
     .createPrediction({
       name,
       description,
+      marketType,
       expiresAt,
       queryTokenMint,
       query,

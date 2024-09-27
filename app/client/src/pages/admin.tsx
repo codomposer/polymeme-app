@@ -78,6 +78,7 @@ export default function Admin() {
       program,
       marketName,
       description,
+      1,
       new BN(Math.floor(expiresAt.getTime() / 1000)),
       new PublicKey(queryToken),
       query,
