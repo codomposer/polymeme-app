@@ -279,6 +279,10 @@ export type Polymeme = {
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -397,6 +401,10 @@ export type Polymeme = {
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "name",
             "type": "string"
           },
@@ -511,6 +519,11 @@ export type Polymeme = {
         {
           "name": "market",
           "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "marketType",
+          "type": "u8",
           "index": false
         },
         {
@@ -961,6 +974,10 @@ export const IDL: Polymeme = {
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -1079,6 +1096,10 @@ export const IDL: Polymeme = {
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "name",
             "type": "string"
           },
@@ -1193,6 +1214,11 @@ export const IDL: Polymeme = {
         {
           "name": "market",
           "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "marketType",
+          "type": "u8",
           "index": false
         },
         {

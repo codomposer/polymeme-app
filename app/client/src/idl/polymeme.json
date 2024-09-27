@@ -279,6 +279,10 @@
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -397,6 +401,10 @@
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "name",
             "type": "string"
           },
@@ -511,6 +519,11 @@
         {
           "name": "market",
           "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "marketType",
+          "type": "u8",
           "index": false
         },
         {
@@ -679,6 +692,6 @@
     }
   ],
   "metadata": {
-    "address": "CfFswJ23jdq9EsiXSuLPyxY83XKHwwNX1f9JUNyVdRgb"
+    "address": "LhoiTavHxyEpEe8UfmMBmoYuek6nUp8Ap6y58okfMpy"
   }
 }
