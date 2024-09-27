@@ -16,10 +16,10 @@ impl Vault {
 
 #[account]
 pub struct Market {
-    pub market_type: u8, // 1: crypto market, 2: general market
     pub creator: Pubkey,
     pub name: String,
     pub description: String,
+    pub market_type: u8, // 1: crypto market, 2: general market
     pub expires_at: u64,
     pub query_token_mint: Pubkey,
     pub query: u8,
