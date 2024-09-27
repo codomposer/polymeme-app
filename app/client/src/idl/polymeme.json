@@ -295,6 +295,14 @@
             "type": "u8"
           },
           {
+            "name": "iconUrl",
+            "type": "string"
+          },
+          {
+            "name": "bannerUrl",
+            "type": "string"
+          },
+          {
             "name": "expiresAt",
             "type": "u64"
           },
@@ -411,6 +419,14 @@
           {
             "name": "marketType",
             "type": "u8"
+          },
+          {
+            "name": "iconUrl",
+            "type": "string"
+          },
+          {
+            "name": "bannerUrl",
+            "type": "string"
           },
           {
             "name": "expiresAt",
@@ -702,6 +718,6 @@
     }
   ],
   "metadata": {
-    "address": "51VZpEa72co3uLKMiRPpJHAhAmzYFCPnEvfDy8kgteYE"
+    "address": "3p2XnX6mBoCANNDtrwyZ1sm4j6yYDqh1LoihUo3oeKCQ"
   }
 }

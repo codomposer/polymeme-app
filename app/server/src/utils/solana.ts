@@ -93,6 +93,7 @@ export const fetchMissedMarkets = async (program: Program<Polymeme>) => {
                 creator: market.account.creator.toString(),
                 name: market.account.name,
                 description: market.account.description,
+                type: market.account.marketType,
                 createdAt: Math.floor(new Date().getTime() / 1000) - (24 * 60 * 60),
                 expiresAt: market.account.expiresAt.toNumber(),
                 queryTokenMint: market.account.queryTokenMint.toString(),
@@ -117,7 +118,7 @@ export const setupMarketExpirationCheck = (program: Program<Polymeme>) => {
     cron.schedule('* * * * *', async () => {
         console.log('Checking for expired markets...');
         const markets = await MarketModel.getAll(); // Assuming you have a getAll method in your MarketModel
-        console.log(markets);
+        console.log("markets", markets);
         const currentTime = Math.floor(Date.now() / 1000); // Current time in seconds
 
         for (const market of markets) {
