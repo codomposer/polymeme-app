@@ -71,7 +71,10 @@ export default function Admin() {
   // }
 
   const handleCreatePrediction = async () => {
-    if (!program || !vault || !marketName) return;
+    if (!program || !vault || !marketName) {
+      toast.error("Connect wallet");
+      return;
+    }
 
     const res = await createPrediction(
       wallet,

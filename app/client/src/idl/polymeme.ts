@@ -279,10 +279,6 @@ export type Polymeme = {
         "kind": "struct",
         "fields": [
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -293,6 +289,10 @@ export type Polymeme = {
           {
             "name": "description",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -689,6 +689,16 @@ export type Polymeme = {
       "code": 6005,
       "name": "InvalidToken",
       "msg": "Invalid token account"
+    },
+    {
+      "code": 6006,
+      "name": "ParameterIsZero",
+      "msg": "The bonding curve parameter is zero."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientFunds",
+      "msg": "It has insufficient funds to complete this transaction."
     }
   ]
 };
@@ -974,10 +984,6 @@ export const IDL: Polymeme = {
         "kind": "struct",
         "fields": [
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -988,6 +994,10 @@ export const IDL: Polymeme = {
           {
             "name": "description",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -1384,6 +1394,16 @@ export const IDL: Polymeme = {
       "code": 6005,
       "name": "InvalidToken",
       "msg": "Invalid token account"
+    },
+    {
+      "code": 6006,
+      "name": "ParameterIsZero",
+      "msg": "The bonding curve parameter is zero."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientFunds",
+      "msg": "It has insufficient funds to complete this transaction."
     }
   ]
 };

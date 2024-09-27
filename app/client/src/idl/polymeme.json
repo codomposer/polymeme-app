@@ -279,10 +279,6 @@
         "kind": "struct",
         "fields": [
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -293,6 +289,10 @@
           {
             "name": "description",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -689,9 +689,19 @@
       "code": 6005,
       "name": "InvalidToken",
       "msg": "Invalid token account"
+    },
+    {
+      "code": 6006,
+      "name": "ParameterIsZero",
+      "msg": "The bonding curve parameter is zero."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientFunds",
+      "msg": "It has insufficient funds to complete this transaction."
     }
   ],
   "metadata": {
-    "address": "6wGxSmoCuUhCj5G8YraCzhJft1W3ctRVZT4huKuKqyPY"
+    "address": "51VZpEa72co3uLKMiRPpJHAhAmzYFCPnEvfDy8kgteYE"
   }
 }
