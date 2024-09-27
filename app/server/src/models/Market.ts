@@ -6,6 +6,7 @@ const MarketSchema = z.object({
   creator: z.string(),
   name: z.string(),
   description: z.string(),
+  type: z.number(), // 1: crypto market, 2: manual market 
   createdAt: z.number(),
   expiresAt: z.number(),
   queryTokenMint: z.string(),
