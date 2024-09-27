@@ -52,6 +52,7 @@ pub struct CreatePrediction<'info> {
 
 #[derive(AnchorSerialize, AnchorDeserialize)]
 pub struct CreatePredictionParams {
+    pub market_type: u8,
     pub name: String,
     pub description: String,
     pub expires_at: u64,
@@ -102,6 +103,7 @@ impl CreatePrediction<'_> {
 
         // Emit the MarketCreated event
         emit!(MarketCreated {
+            market_type: params.market_type,
             market: ctx.accounts.market.key(),
             creator: ctx.accounts.creator.key(),
             name: params.name,
@@ -126,6 +128,7 @@ impl CreatePrediction<'_> {
 #[event]
 pub struct MarketCreated {
     pub market: Pubkey,
+    pub market_type: u8,
     pub creator: Pubkey,
     pub name: String,
     pub description: String,
