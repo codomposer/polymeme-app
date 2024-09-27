@@ -20,6 +20,8 @@ pub struct Market {
     pub name: String,
     pub description: String,
     pub market_type: u8, // 1: crypto market, 2: general market
+    pub icon_url: String, // icon image url for manual market
+    pub banner_url: String, // banner image url for manual market
     pub expires_at: u64,
     pub query_token_mint: Pubkey,
     pub query: u8,
@@ -36,7 +38,7 @@ pub struct Market {
 }
 
 impl Market {
-    pub const LEN: usize = std::mem::size_of::<Market>() + 200;
+    pub const LEN: usize = std::mem::size_of::<Market>() + 600;
 }
 
 #[error_code]

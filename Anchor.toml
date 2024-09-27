@@ -5,10 +5,10 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-polymeme = "EMZhuoe55kJApkooMVqRZi5FMAB5Vi8iuqrDTdousHq9"
+polymeme = "3p2XnX6mBoCANNDtrwyZ1sm4j6yYDqh1LoihUo3oeKCQ"
 
 [programs.localnet]
-polymeme= "BaTz8F1TZ264qmYkzJPEbbZmXHh5aY3Qrjnwi2h7BJmW"
+polymeme= "3p2XnX6mBoCANNDtrwyZ1sm4j6yYDqh1LoihUo3oeKCQ"
 
 [registry]
 url = "https://api.apr.dev"
@@ -17,7 +17,7 @@ url = "https://api.apr.dev"
 cluster = "Devnet"
 wallet = "~/.config/solana/id.json"
 # cluster = "Localnet"
-# wallet = "/home/qq/.config/solana/id.json"
+# wallet = "~/.config/solana/id.json"
 
 [scripts]
 test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"

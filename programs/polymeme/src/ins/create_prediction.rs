@@ -55,6 +55,8 @@ pub struct CreatePredictionParams {
     pub name: String,
     pub description: String,
     pub market_type: u8,
+    pub icon_url: String,
+    pub banner_url: String,
     pub expires_at: u64,
     pub query_token_mint: Pubkey,
     pub query: u8,
@@ -73,6 +75,8 @@ impl CreatePrediction<'_> {
         market.name = params.name.clone();
         market.description = params.description.clone();
         market.market_type = params.market_type.clone();
+        market.icon_url = params.icon_url.clone();
+        market.banner_url = params.banner_url.clone();
         market.creator = ctx.accounts.creator.key();
         market.expires_at = params.expires_at.clone();
         market.query_token_mint = params.query_token_mint.clone();
