@@ -291,16 +291,16 @@
             "type": "string"
           },
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "iconUrl",
             "type": "string"
           },
           {
             "name": "bannerUrl",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -417,16 +417,16 @@
             "type": "string"
           },
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "iconUrl",
             "type": "string"
           },
           {
             "name": "bannerUrl",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -538,11 +538,6 @@
           "index": false
         },
         {
-          "name": "marketType",
-          "type": "u8",
-          "index": false
-        },
-        {
           "name": "creator",
           "type": "publicKey",
           "index": false
@@ -555,6 +550,21 @@
         {
           "name": "description",
           "type": "string",
+          "index": false
+        },
+        {
+          "name": "iconUrl",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "bannerUrl",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "marketType",
+          "type": "u8",
           "index": false
         },
         {
@@ -718,6 +728,6 @@
     }
   ],
   "metadata": {
-    "address": "3p2XnX6mBoCANNDtrwyZ1sm4j6yYDqh1LoihUo3oeKCQ"
+    "address": "6ayxCest6Yp9d9qxJUEa2peMcwy4mzFCmjf4B6FSNKWH"
   }
 }
