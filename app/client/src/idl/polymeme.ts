@@ -291,16 +291,16 @@ export type Polymeme = {
             "type": "string"
           },
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "iconUrl",
             "type": "string"
           },
           {
             "name": "bannerUrl",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -417,16 +417,16 @@ export type Polymeme = {
             "type": "string"
           },
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "iconUrl",
             "type": "string"
           },
           {
             "name": "bannerUrl",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -538,11 +538,6 @@ export type Polymeme = {
           "index": false
         },
         {
-          "name": "marketType",
-          "type": "u8",
-          "index": false
-        },
-        {
           "name": "creator",
           "type": "publicKey",
           "index": false
@@ -555,6 +550,21 @@ export type Polymeme = {
         {
           "name": "description",
           "type": "string",
+          "index": false
+        },
+        {
+          "name": "iconUrl",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "bannerUrl",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "marketType",
+          "type": "u8",
           "index": false
         },
         {
@@ -1012,16 +1022,16 @@ export const IDL: Polymeme = {
             "type": "string"
           },
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "iconUrl",
             "type": "string"
           },
           {
             "name": "bannerUrl",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -1138,16 +1148,16 @@ export const IDL: Polymeme = {
             "type": "string"
           },
           {
-            "name": "marketType",
-            "type": "u8"
-          },
-          {
             "name": "iconUrl",
             "type": "string"
           },
           {
             "name": "bannerUrl",
             "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -1259,11 +1269,6 @@ export const IDL: Polymeme = {
           "index": false
         },
         {
-          "name": "marketType",
-          "type": "u8",
-          "index": false
-        },
-        {
           "name": "creator",
           "type": "publicKey",
           "index": false
@@ -1276,6 +1281,21 @@ export const IDL: Polymeme = {
         {
           "name": "description",
           "type": "string",
+          "index": false
+        },
+        {
+          "name": "iconUrl",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "bannerUrl",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "marketType",
+          "type": "u8",
           "index": false
         },
         {
