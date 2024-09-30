@@ -10,7 +10,7 @@ use anchor_lang::prelude::*;
 use anchor_lang::system_program;
 use anchor_spl::token::{burn, mint_to, Burn, Mint, MintTo, Token, TokenAccount};
 
-declare_id!("3p2XnX6mBoCANNDtrwyZ1sm4j6yYDqh1LoihUo3oeKCQ");
+declare_id!("6ayxCest6Yp9d9qxJUEa2peMcwy4mzFCmjf4B6FSNKWH");
 
 #[program]
 pub mod polymeme {

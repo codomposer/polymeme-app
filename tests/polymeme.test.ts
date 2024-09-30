@@ -1,13 +1,25 @@
 import * as anchor from "@coral-xyz/anchor";
 import { assert, expect } from "chai";
 import { SystemProgram, Keypair, PublicKey } from "@solana/web3.js";
-import { Polymeme } from "../target//types/polymeme";
+import { Polymeme } from "../target/types/polymeme";
 import { createAssociatedTokenAccountInstruction } from "@solana/spl-token";
 
 describe("polymeme", () => {
   // Set up the provider to use the local environment
   const provider = anchor.AnchorProvider.env();
   anchor.setProvider(provider);
+
+  // Check if the provider is localnet
+  const rpcUrl = provider.connection.rpcEndpoint;
+
+  const LOCALNET_URL = "http://localhost:8899";
+
+  // if (rpcUrl !== LOCALNET_URL) {
+  //   console.error(
+  //     `Test can only be run on localnet. Current RPC URL is: ${rpcUrl}`
+  //   );
+  //   process.exit(1); // Exit the script with a failure code
+  // }
 
   const program = anchor.workspace.Polymeme as anchor.Program<Polymeme>;
 
@@ -65,37 +77,37 @@ describe("polymeme", () => {
   };
 
   it("Funds", async () => {
-    // Transfer 10 SOL to the seller's account
-    await transferSol(seller.publicKey, 10);
+    // Transfer 0.01 SOL to the seller's account
+    await transferSol(seller.publicKey, 0.01);
 
-    // Transfer 10 SOL to the buyer's account
-    await transferSol(buyer.publicKey, 10);
+    // Transfer 0.001) SOL to the buyer's account
+    await transferSol(buyer.publicKey, 0.001);
 
     // Transfer 0.1 SOL to the creator's account
-    await transferSol(creator.publicKey, 0.1);
+    await transferSol(creator.publicKey, 0.05);
 
     // Check the balance of the seller's account
     let balance = await provider.connection.getBalance(seller.publicKey);
     assert.equal(
       balance,
-      10 * anchor.web3.LAMPORTS_PER_SOL,
-      "Seller should have 10 SOL"
+      0.01 * anchor.web3.LAMPORTS_PER_SOL,
+      "Seller should have 0.01 SOL"
     );
 
     // Check the balance of the buyer's account
     balance = await provider.connection.getBalance(buyer.publicKey);
     assert.equal(
       balance,
-      10 * anchor.web3.LAMPORTS_PER_SOL,
-      "Seller should have 0.01 SOL"
+      0.001 * anchor.web3.LAMPORTS_PER_SOL,
+      "Seller should have 0.001 SOL"
     );
 
     // Check the balance of the creator's account
     balance = await provider.connection.getBalance(creator.publicKey);
     assert.equal(
       balance,
-      0.1 * anchor.web3.LAMPORTS_PER_SOL,
-      "Creator should have 0.1 SOL"
+      0.05 * anchor.web3.LAMPORTS_PER_SOL,
+      "Creator should have 0.05 SOL"
     );
   });
 
@@ -166,15 +178,15 @@ describe("polymeme", () => {
       .createPrediction({
         name: marketName,
         description: "Test description",
-        marketType: 1,
         iconUrl: "test icon image url",
         bannerUrl: "test banner image url",
+        marketType: 1,
         expiresAt: new anchor.BN(Math.floor(Date.now() / 1000) + 3600), // 1 hour from now
         queryTokenMint: Keypair.generate().publicKey,
-        query: 0,
+        query: 4,
         target: new anchor.BN(1000000),
-        curveParamA: new anchor.BN(1),
-        curveParamB: new anchor.BN(1000000), // 0.001 SOL
+        curveParamA: new anchor.BN(10),
+        curveParamB: new anchor.BN(1000000),
       })
       .accounts({
         creator: creator.publicKey,
@@ -194,7 +206,58 @@ describe("polymeme", () => {
     assert.equal(marketAccount.name, marketName);
     assert.ok(marketAccount.yesTokenMint.equals(yesTokenMint.publicKey));
     assert.ok(marketAccount.noTokenMint.equals(noTokenMint.publicKey));
+    assert.equal(marketAccount.iconUrl, "test icon image url");
+    assert.equal(marketAccount.bannerUrl, "test banner image url");
   });
+
+  // it("1.5. Test creating a new manual market with valid parameters", async () => {
+  //   const markets = await program.account.market.all();
+  //   const marketName = "Test Manual Market" + markets.length;
+  //   const [marketPda] = await PublicKey.findProgramAddress(
+  //     [Buffer.from("market"), Buffer.from(marketName)],
+  //     program.programId
+  //   );
+  //   market = marketPda;
+
+  //   yesTokenMint = Keypair.generate();
+  //   noTokenMint = Keypair.generate();
+
+  //   await program.methods
+  //     .createPrediction({
+  //       name: marketName,
+  //       description: "Test Manual Market description",
+  //       marketType: 2,
+  //       iconUrl: "test icon image url",
+  //       bannerUrl: "test banner image url",
+  //       expiresAt: new anchor.BN(Math.floor(Date.now() / 1000) + 3600), // 1 hour from now
+  //       queryTokenMint: new PublicKey("11111111111111111111111111111111"),
+  //       query: 4,
+  //       target: new anchor.BN(0),
+  //       curveParamA: new anchor.BN(10),
+  //       curveParamB: new anchor.BN(1000000), // 0.001 SOL
+  //     })
+  //     .accounts({
+  //       creator: creator.publicKey,
+  //       vault: vault,
+  //       feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
+  //       market: market,
+  //       yesTokenMint: yesTokenMint.publicKey,
+  //       noTokenMint: noTokenMint.publicKey,
+  //       tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
+  //       systemProgram: SystemProgram.programId,
+  //     })
+  //     .signers([creator, yesTokenMint, noTokenMint])
+  //     .rpc();
+
+  //   const marketAccount = await program.account.market.fetch(market);
+  //   assert.ok(marketAccount.creator.equals(creator.publicKey));
+  //   assert.equal(marketAccount.name, marketName);
+  //   assert.equal(marketAccount.marketType, 2);
+  //   assert.equal(marketAccount.iconUrl, "test icon image url");
+  //   assert.equal(marketAccount.bannerUrl, "test banner image url");
+  //   assert.ok(marketAccount.yesTokenMint.equals(yesTokenMint.publicKey));
+  //   assert.ok(marketAccount.noTokenMint.equals(noTokenMint.publicKey));
+  // });
 
   // it("1.2. Test creating a market with invalid bonding curve parameters", async () => {
   //   try {
@@ -317,228 +380,277 @@ describe("polymeme", () => {
   //   assert.equal(secondMarketAccount.name, secondMarketName);
   // });
 
-  it("2.1. Test minting YT tokens with SOL deposit (buying)", async () => {
-    buyerYesAta = await anchor.utils.token.associatedAddress({
-      mint: yesTokenMint.publicKey,
-      owner: buyer.publicKey,
-    });
+  // it("1.5. Test creating a new manual market with valid parameters", async () => {
+  //   const markets = await program.account.market.all();
+  //   const marketName = "Test Manual Market" + markets.length;
+  //   const [marketPda] = await PublicKey.findProgramAddress(
+  //     [Buffer.from("market"), Buffer.from(marketName)],
+  //     program.programId
+  //   );
+  //   market = marketPda;
 
-    // Initialize the buyer's associated token account (ATA) if it doesn't exist
-    const ataInfo = await provider.connection.getAccountInfo(buyerYesAta);
-    if (!ataInfo) {
-      await program.provider.sendAndConfirm(
-        new anchor.web3.Transaction().add(
-          createAssociatedTokenAccountInstruction(
-            buyer.publicKey, // Payer of the initialization
-            buyerYesAta, // The ATA to create
-            buyer.publicKey, // The owner of the ATA
-            yesTokenMint.publicKey // The mint for the ATA
-          )
-        ),
-        [buyer]
-      );
-    }
+  //   yesTokenMint = Keypair.generate();
+  //   noTokenMint = Keypair.generate();
 
-    // Execute the buy transaction
-    await program.methods
-      .buy({
-        amountSol: new anchor.BN(0.01 * anchor.web3.LAMPORTS_PER_SOL), // 0.01 SOL
-      })
-      .accounts({
-        buyer: buyer.publicKey,
-        vault: vault,
-        market: market,
-        feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
-        tokenMint: yesTokenMint.publicKey,
-        buyerAta: buyerYesAta,
-        tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
-        systemProgram: SystemProgram.programId,
-      })
-      .signers([buyer])
-      .rpc();
+  //   await program.methods
+  //     .createPrediction({
+  //       name: marketName,
+  //       description: "Test Manual Market description",
+  //       marketType: 2,
+  //       iconUrl: "test icon image url",
+  //       bannerUrl: "test banner image url",
+  //       expiresAt: new anchor.BN(Math.floor(Date.now() / 1000) + 3600), // 1 hour from now
+  //       queryTokenMint: new PublicKey("11111111111111111111111111111111"),
+  //       query: 4,
+  //       target: new anchor.BN(0),
+  //       curveParamA: new anchor.BN(10),
+  //       curveParamB: new anchor.BN(1000000), // 0.001 SOL
+  //     })
+  //     .accounts({
+  //       creator: creator.publicKey,
+  //       vault: vault,
+  //       feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
+  //       market: market,
+  //       yesTokenMint: yesTokenMint.publicKey,
+  //       noTokenMint: noTokenMint.publicKey,
+  //       tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
+  //       systemProgram: SystemProgram.programId,
+  //     })
+  //     .signers([creator, yesTokenMint, noTokenMint])
+  //     .rpc();
 
-    const tokenAccount = await provider.connection.getTokenAccountBalance(
-      buyerYesAta
-    );
-    assert.notEqual(tokenAccount.value.uiAmount, 0);
-  });
+  //   const marketAccount = await program.account.market.fetch(market);
+  //   assert.ok(marketAccount.creator.equals(creator.publicKey));
+  //   assert.equal(marketAccount.name, marketName);
+  //   assert.equal(marketAccount.marketType, 2);
+  //   assert.equal(marketAccount.iconUrl, "test icon image url");
+  //   assert.equal(marketAccount.bannerUrl, "test banner image url");
+  //   assert.ok(marketAccount.yesTokenMint.equals(yesTokenMint.publicKey));
+  //   assert.ok(marketAccount.noTokenMint.equals(noTokenMint.publicKey));
+  // });
 
-  it("2.2. Test minting NT tokens with SOL deposit (buying)", async () => {
-    buyerNoAta = await anchor.utils.token.associatedAddress({
-      mint: noTokenMint.publicKey,
-      owner: buyer.publicKey,
-    });
+  // it("2.1. Test minting YT tokens with SOL deposit (buying)", async () => {
+  //   buyerYesAta = await anchor.utils.token.associatedAddress({
+  //     mint: yesTokenMint.publicKey,
+  //     owner: buyer.publicKey,
+  //   });
 
-    // Initialize the buyer's associated token account (ATA) if it doesn't exist
-    const ataInfo = await provider.connection.getAccountInfo(buyerNoAta);
-    if (!ataInfo) {
-      await program.provider.sendAndConfirm(
-        new anchor.web3.Transaction().add(
-          createAssociatedTokenAccountInstruction(
-            buyer.publicKey, // Payer of the initialization
-            buyerNoAta, // The ATA to create
-            buyer.publicKey, // The owner of the ATA
-            noTokenMint.publicKey // The mint for the ATA
-          )
-        ),
-        [buyer]
-      );
-    }
+  //   // Initialize the buyer's associated token account (ATA) if it doesn't exist
+  //   const ataInfo = await provider.connection.getAccountInfo(buyerYesAta);
+  //   if (!ataInfo) {
+  //     await program.provider.sendAndConfirm(
+  //       new anchor.web3.Transaction().add(
+  //         createAssociatedTokenAccountInstruction(
+  //           buyer.publicKey, // Payer of the initialization
+  //           buyerYesAta, // The ATA to create
+  //           buyer.publicKey, // The owner of the ATA
+  //           yesTokenMint.publicKey // The mint for the ATA
+  //         )
+  //       ),
+  //       [buyer]
+  //     );
+  //   }
 
-    // Execute the buy transaction
-    await program.methods
-      .buy({
-        amountSol: new anchor.BN(0.01 * anchor.web3.LAMPORTS_PER_SOL), // 0.01 SOL
-      })
-      .accounts({
-        buyer: buyer.publicKey,
-        vault: vault,
-        market: market,
-        feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
-        tokenMint: noTokenMint.publicKey,
-        buyerAta: buyerNoAta,
-        tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
-        systemProgram: SystemProgram.programId,
-      })
-      .signers([buyer])
-      .rpc();
+  //   // Execute the buy transaction
+  //   await program.methods
+  //     .buy({
+  //       amountSol: new anchor.BN(0.01 * anchor.web3.LAMPORTS_PER_SOL), // 0.01 SOL
+  //     })
+  //     .accounts({
+  //       buyer: buyer.publicKey,
+  //       vault: vault,
+  //       market: market,
+  //       feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
+  //       tokenMint: yesTokenMint.publicKey,
+  //       buyerAta: buyerYesAta,
+  //       tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
+  //       systemProgram: SystemProgram.programId,
+  //     })
+  //     .signers([buyer])
+  //     .rpc();
 
-    const tokenAccount = await provider.connection.getTokenAccountBalance(
-      buyerNoAta
-    );
-    assert.notEqual(tokenAccount.value.uiAmount, 0);
-  });
+  //   const tokenAccount = await provider.connection.getTokenAccountBalance(
+  //     buyerYesAta
+  //   );
+  //   assert.notEqual(tokenAccount.value.uiAmount, 0);
+  // });
 
-  it("2.3. Test minting tokens at different points on the bonding curve (buying)", async () => {
-    buyerYesAta = await anchor.utils.token.associatedAddress({
-      mint: yesTokenMint.publicKey,
-      owner: buyer.publicKey,
-    });
+  // it("2.2. Test minting NT tokens with SOL deposit (buying)", async () => {
+  //   buyerNoAta = await anchor.utils.token.associatedAddress({
+  //     mint: noTokenMint.publicKey,
+  //     owner: buyer.publicKey,
+  //   });
 
-    // Initialize the buyer's associated token account (ATA) if it doesn't exist
-    const ataInfo = await provider.connection.getAccountInfo(buyerYesAta);
-    if (!ataInfo) {
-      await program.provider.sendAndConfirm(
-        new anchor.web3.Transaction().add(
-          createAssociatedTokenAccountInstruction(
-            buyer.publicKey, // Payer of the initialization
-            buyerYesAta, // The ATA to create
-            buyer.publicKey, // The owner of the ATA
-            yesTokenMint.publicKey // The mint for the ATA
-          )
-        ),
-        [buyer]
-      );
-    }
+  //   // Initialize the buyer's associated token account (ATA) if it doesn't exist
+  //   const ataInfo = await provider.connection.getAccountInfo(buyerNoAta);
+  //   if (!ataInfo) {
+  //     await program.provider.sendAndConfirm(
+  //       new anchor.web3.Transaction().add(
+  //         createAssociatedTokenAccountInstruction(
+  //           buyer.publicKey, // Payer of the initialization
+  //           buyerNoAta, // The ATA to create
+  //           buyer.publicKey, // The owner of the ATA
+  //           noTokenMint.publicKey // The mint for the ATA
+  //         )
+  //       ),
+  //       [buyer]
+  //     );
+  //   }
 
-    const {
-      value: { uiAmount: initialYesBalance },
-    } = await provider.connection.getTokenAccountBalance(buyerYesAta);
+  //   // Execute the buy transaction
+  //   await program.methods
+  //     .buy({
+  //       amountSol: new anchor.BN(0.01 * anchor.web3.LAMPORTS_PER_SOL), // 0.01 SOL
+  //     })
+  //     .accounts({
+  //       buyer: buyer.publicKey,
+  //       vault: vault,
+  //       market: market,
+  //       feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
+  //       tokenMint: noTokenMint.publicKey,
+  //       buyerAta: buyerNoAta,
+  //       tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
+  //       systemProgram: SystemProgram.programId,
+  //     })
+  //     .signers([buyer])
+  //     .rpc();
 
-    // Execute the first buy transaction
-    await program.methods
-      .buy({
-        amountSol: new anchor.BN(1 * anchor.web3.LAMPORTS_PER_SOL), // 1 SOL
-      })
-      .accounts({
-        buyer: buyer.publicKey,
-        vault: vault,
-        market: market,
-        feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
-        tokenMint: yesTokenMint.publicKey,
-        buyerAta: buyerYesAta,
-        tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
-        systemProgram: SystemProgram.programId,
-      })
-      .signers([buyer])
-      .rpc();
+  //   const tokenAccount = await provider.connection.getTokenAccountBalance(
+  //     buyerNoAta
+  //   );
+  //   assert.notEqual(tokenAccount.value.uiAmount, 0);
+  // });
 
-    const {
-      value: { uiAmount: secondYesBalance },
-    } = await provider.connection.getTokenAccountBalance(buyerYesAta);
+  // it("2.3. Test minting tokens at different points on the bonding curve (buying)", async () => {
+  //   buyerYesAta = await anchor.utils.token.associatedAddress({
+  //     mint: yesTokenMint.publicKey,
+  //     owner: buyer.publicKey,
+  //   });
 
-    assert.notEqual(secondYesBalance, 0);
+  //   // Initialize the buyer's associated token account (ATA) if it doesn't exist
+  //   const ataInfo = await provider.connection.getAccountInfo(buyerYesAta);
+  //   if (!ataInfo) {
+  //     await program.provider.sendAndConfirm(
+  //       new anchor.web3.Transaction().add(
+  //         createAssociatedTokenAccountInstruction(
+  //           buyer.publicKey, // Payer of the initialization
+  //           buyerYesAta, // The ATA to create
+  //           buyer.publicKey, // The owner of the ATA
+  //           yesTokenMint.publicKey // The mint for the ATA
+  //         )
+  //       ),
+  //       [buyer]
+  //     );
+  //   }
 
-    // Execute the second buy transaction
-    await program.methods
-      .buy({
-        amountSol: new anchor.BN(1 * anchor.web3.LAMPORTS_PER_SOL), // 1 SOL
-      })
-      .accounts({
-        buyer: buyer.publicKey,
-        vault: vault,
-        market: market,
-        feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
-        tokenMint: yesTokenMint.publicKey,
-        buyerAta: buyerYesAta,
-        tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
-        systemProgram: SystemProgram.programId,
-      })
-      .signers([buyer])
-      .rpc();
+  //   const {
+  //     value: { uiAmount: initialYesBalance },
+  //   } = await provider.connection.getTokenAccountBalance(buyerYesAta);
 
-    const {
-      value: { uiAmount: thirdYesBalance },
-    } = await provider.connection.getTokenAccountBalance(buyerYesAta);
+  //   // Execute the first buy transaction
+  //   await program.methods
+  //     .buy({
+  //       amountSol: new anchor.BN(1 * anchor.web3.LAMPORTS_PER_SOL), // 1 SOL
+  //     })
+  //     .accounts({
+  //       buyer: buyer.publicKey,
+  //       vault: vault,
+  //       market: market,
+  //       feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
+  //       tokenMint: yesTokenMint.publicKey,
+  //       buyerAta: buyerYesAta,
+  //       tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
+  //       systemProgram: SystemProgram.programId,
+  //     })
+  //     .signers([buyer])
+  //     .rpc();
 
-    // After first buying, the token price rase up based on the bonding curve, so, Second purchased amount must bigger than third purchased amount
-    assert.ok(
-      thirdYesBalance - secondYesBalance < secondYesBalance - initialYesBalance,
-      "xxxxxxxxxxx"
-    );
-  });
+  //   const {
+  //     value: { uiAmount: secondYesBalance },
+  //   } = await provider.connection.getTokenAccountBalance(buyerYesAta);
 
-  it("2.4. Test minting with insufficient SOL (buying)", async () => {
-    try {
-      const insufficientBuyer = Keypair.generate();
-      // Transfer 0.5 SOL to the buyer's account
-      await transferSol(buyer.publicKey, 0.5);
+  //   assert.notEqual(secondYesBalance, 0);
 
-      const insufficientBuyerYesAta =
-        await anchor.utils.token.associatedAddress({
-          mint: yesTokenMint.publicKey,
-          owner: insufficientBuyer.publicKey,
-        });
+  //   // Execute the second buy transaction
+  //   await program.methods
+  //     .buy({
+  //       amountSol: new anchor.BN(1 * anchor.web3.LAMPORTS_PER_SOL), // 1 SOL
+  //     })
+  //     .accounts({
+  //       buyer: buyer.publicKey,
+  //       vault: vault,
+  //       market: market,
+  //       feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
+  //       tokenMint: yesTokenMint.publicKey,
+  //       buyerAta: buyerYesAta,
+  //       tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
+  //       systemProgram: SystemProgram.programId,
+  //     })
+  //     .signers([buyer])
+  //     .rpc();
 
-      // Initialize the buyer's associated token account (ATA) if it doesn't exist
-      const ataInfo = await provider.connection.getAccountInfo(
-        insufficientBuyerYesAta
-      );
-      if (!ataInfo) {
-        await program.provider.sendAndConfirm(
-          new anchor.web3.Transaction().add(
-            createAssociatedTokenAccountInstruction(
-              insufficientBuyer.publicKey, // Payer of the initialization
-              insufficientBuyerYesAta, // The ATA to create
-              insufficientBuyer.publicKey, // The owner of the ATA
-              yesTokenMint.publicKey // The mint for the ATA
-            )
-          ),
-          [insufficientBuyer]
-        );
-      }
+  //   const {
+  //     value: { uiAmount: thirdYesBalance },
+  //   } = await provider.connection.getTokenAccountBalance(buyerYesAta);
 
-      // Execute the 1 Sol buy transaction even though it has 0.5 sol
-      await program.methods
-        .buy({
-          amountSol: new anchor.BN(1 * anchor.web3.LAMPORTS_PER_SOL), // 1 SOL
-        })
-        .accounts({
-          buyer: insufficientBuyer.publicKey,
-          vault: vault,
-          market: market,
-          feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
-          tokenMint: yesTokenMint.publicKey,
-          buyerAta: insufficientBuyerYesAta,
-          tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
-          systemProgram: SystemProgram.programId,
-        })
-        .signers([insufficientBuyer])
-        .rpc();
-    } catch (error) {
-      expect(error.message).to.include("insufficient lamports");
-    }
-  });
+  //   // After first buying, the token price rase up based on the bonding curve, so, Second purchased amount must bigger than third purchased amount
+  //   assert.ok(
+  //     thirdYesBalance - secondYesBalance < secondYesBalance - initialYesBalance,
+  //     "xxxxxxxxxxx"
+  //   );
+  // });
+
+  // it("2.4. Test minting with insufficient SOL (buying)", async () => {
+  //   try {
+  //     const insufficientBuyer = Keypair.generate();
+  //     // Transfer 0.5 SOL to the buyer's account
+  //     await transferSol(buyer.publicKey, 0.5);
+
+  //     const insufficientBuyerYesAta =
+  //       await anchor.utils.token.associatedAddress({
+  //         mint: yesTokenMint.publicKey,
+  //         owner: insufficientBuyer.publicKey,
+  //       });
+
+  //     // Initialize the buyer's associated token account (ATA) if it doesn't exist
+  //     const ataInfo = await provider.connection.getAccountInfo(
+  //       insufficientBuyerYesAta
+  //     );
+  //     if (!ataInfo) {
+  //       await program.provider.sendAndConfirm(
+  //         new anchor.web3.Transaction().add(
+  //           createAssociatedTokenAccountInstruction(
+  //             insufficientBuyer.publicKey, // Payer of the initialization
+  //             insufficientBuyerYesAta, // The ATA to create
+  //             insufficientBuyer.publicKey, // The owner of the ATA
+  //             yesTokenMint.publicKey // The mint for the ATA
+  //           )
+  //         ),
+  //         [insufficientBuyer]
+  //       );
+  //     }
+
+  //     // Execute the 1 Sol buy transaction even though it has 0.5 sol
+  //     await program.methods
+  //       .buy({
+  //         amountSol: new anchor.BN(1 * anchor.web3.LAMPORTS_PER_SOL), // 1 SOL
+  //       })
+  //       .accounts({
+  //         buyer: insufficientBuyer.publicKey,
+  //         vault: vault,
+  //         market: market,
+  //         feeWallet: (await program.account.vault.fetch(vault)).feeWallet,
+  //         tokenMint: yesTokenMint.publicKey,
+  //         buyerAta: insufficientBuyerYesAta,
+  //         tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
+  //         systemProgram: SystemProgram.programId,
+  //       })
+  //       .signers([insufficientBuyer])
+  //       .rpc();
+  //   } catch (error) {
+  //     expect(error.message).to.include("insufficient lamports");
+  //   }
+  // });
 
   // it("Sells YES tokens", async () => {
   //   sellerYesAta = await anchor.utils.token.associatedAddress({

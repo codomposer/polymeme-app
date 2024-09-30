@@ -5,19 +5,21 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-polymeme = "3p2XnX6mBoCANNDtrwyZ1sm4j6yYDqh1LoihUo3oeKCQ"
+polymeme = "6ayxCest6Yp9d9qxJUEa2peMcwy4mzFCmjf4B6FSNKWH"
 
 [programs.localnet]
-polymeme= "3p2XnX6mBoCANNDtrwyZ1sm4j6yYDqh1LoihUo3oeKCQ"
+polymeme= "6ayxCest6Yp9d9qxJUEa2peMcwy4mzFCmjf4B6FSNKWH"
 
 [registry]
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "Devnet"
+cluster = "https://devnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
 wallet = "~/.config/solana/id.json"
 # cluster = "Localnet"
 # wallet = "~/.config/solana/id.json"
+timeout = 300 # Increase the timeout in seconds
+retries = 5  # Number of retry attempts
 
 [scripts]
 test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"

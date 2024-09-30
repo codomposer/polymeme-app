@@ -11,7 +11,13 @@ pub struct Vault {
 }
 
 impl Vault {
-    pub const LEN: usize = std::mem::size_of::<Vault>();
+    pub const LEN: usize = 8 // Discriminator
+        + 32  // authority: Pubkey
+        + 32  // fee_wallet: Pubkey
+        + 32  // backend_wallet: Pubkey
+        + 8   // creation_fee: u64
+        + 2   // swap_fee_percent: u16
+        + 1; // bump: u8
 }
 
 #[account]
@@ -19,9 +25,9 @@ pub struct Market {
     pub creator: Pubkey,
     pub name: String,
     pub description: String,
-    pub market_type: u8, // 1: crypto market, 2: general market
     pub icon_url: String, // icon image url for manual market
-    pub banner_url: String, // banner image url for manual market
+    pub banner_url: String, // icon image url for manual market
+    pub market_type: u8,  // 1: crypto market, 2: general market
     pub expires_at: u64,
     pub query_token_mint: Pubkey,
     pub query: u8,
@@ -38,7 +44,26 @@ pub struct Market {
 }
 
 impl Market {
-    pub const LEN: usize = std::mem::size_of::<Market>() + 600;
+    pub const LEN: usize = 8  // Discriminator
+        + 32  // creator: Pubkey
+        + 4 + 100 // name: String (4 bytes for length prefix + max 100 bytes for content)
+        + 4 + 500 // description: String (4 bytes for length prefix + max 500 bytes for content)
+        + 4 + 200 // icon_url: String (4 bytes for length prefix + max 200 bytes for content)
+        + 4 + 200 // banner_url: String (4 bytes for length prefix + max 200 bytes for content)
+        + 1   // market_type: u8
+        + 8   // expires_at: u64
+        + 32  // query_token_mint: Pubkey
+        + 1   // query: u8
+        + 16  // target: u128
+        + 32  // yes_token_mint: Pubkey
+        + 32  // no_token_mint: Pubkey
+        + 32  // win_token_mint: Pubkey
+        + 8   // yes_token_supply: u64
+        + 8   // no_token_supply: u64
+        + 8   // sol_liquidity_pool: u64
+        + 8   // curve_param_a: u64
+        + 8   // curve_param_b: u64
+        + 1;  // bump: u8
 }
 
 #[error_code]

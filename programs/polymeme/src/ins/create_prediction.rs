@@ -20,14 +20,14 @@ pub struct CreatePrediction<'info> {
     #[account(
         init, 
         payer = creator, 
-        space = Market::LEN + 8,
+        space = Market::LEN + 100,
         seeds = [
             b"market".as_ref(),
             name.as_ref(),
         ],
         bump,
     )]
-    pub market: Account<'info, Market>,
+    pub market: Box<Account<'info, Market>>,
 
     #[account(
         init, 
@@ -54,9 +54,9 @@ pub struct CreatePrediction<'info> {
 pub struct CreatePredictionParams {
     pub name: String,
     pub description: String,
-    pub market_type: u8,
     pub icon_url: String,
     pub banner_url: String,
+    pub market_type: u8,
     pub expires_at: u64,
     pub query_token_mint: Pubkey,
     pub query: u8,
@@ -74,9 +74,9 @@ impl CreatePrediction<'_> {
 
         market.name = params.name.clone();
         market.description = params.description.clone();
-        market.market_type = params.market_type.clone();
         market.icon_url = params.icon_url.clone();
         market.banner_url = params.banner_url.clone();
+        market.market_type = params.market_type.clone();
         market.creator = ctx.accounts.creator.key();
         market.expires_at = params.expires_at.clone();
         market.query_token_mint = params.query_token_mint.clone();
@@ -108,11 +108,13 @@ impl CreatePrediction<'_> {
 
         // Emit the MarketCreated event
         emit!(MarketCreated {
-            market_type: params.market_type,
             market: ctx.accounts.market.key(),
             creator: ctx.accounts.creator.key(),
             name: params.name,
             description: params.description,
+            icon_url: params.icon_url,
+            banner_url: params.banner_url,
+            market_type: params.market_type,
             expires_at: params.expires_at,
             query_token_mint: params.query_token_mint,
             query: params.query,
@@ -133,10 +135,12 @@ impl CreatePrediction<'_> {
 #[event]
 pub struct MarketCreated {
     pub market: Pubkey,
-    pub market_type: u8,
     pub creator: Pubkey,
     pub name: String,
     pub description: String,
+    pub icon_url: String,
+    pub banner_url: String,
+    pub market_type: u8,
     pub expires_at: u64,
     pub query_token_mint: Pubkey,
     pub query: u8,
