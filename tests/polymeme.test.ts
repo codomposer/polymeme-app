@@ -166,6 +166,9 @@ describe("polymeme", () => {
       .createPrediction({
         name: marketName,
         description: "Test description",
+        marketType: 1,
+        iconUrl: "test icon image url",
+        bannerUrl: "test banner image url",
         expiresAt: new anchor.BN(Math.floor(Date.now() / 1000) + 3600), // 1 hour from now
         queryTokenMint: Keypair.generate().publicKey,
         query: 0,
