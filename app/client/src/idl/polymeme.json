@@ -735,9 +735,19 @@
       "code": 6005,
       "name": "InvalidToken",
       "msg": "Invalid token account"
+    },
+    {
+      "code": 6006,
+      "name": "ParameterIsZero",
+      "msg": "The bonding curve parameter is zero."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientFunds",
+      "msg": "It has insufficient funds to complete this transaction."
     }
   ],
   "metadata": {
-    "address": "CfFswJ23jdq9EsiXSuLPyxY83XKHwwNX1f9JUNyVdRgb"
+    "address": "6ayxCest6Yp9d9qxJUEa2peMcwy4mzFCmjf4B6FSNKWH"
   }
 }

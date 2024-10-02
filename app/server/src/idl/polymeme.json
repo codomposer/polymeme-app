@@ -291,6 +291,10 @@
             "type": "string"
           },
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "expiresAt",
             "type": "u64"
           },
@@ -405,6 +409,10 @@
             "type": "string"
           },
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "expiresAt",
             "type": "u64"
           },
@@ -511,6 +519,11 @@
         {
           "name": "market",
           "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "marketType",
+          "type": "u8",
           "index": false
         },
         {
@@ -676,9 +689,19 @@
       "code": 6005,
       "name": "InvalidToken",
       "msg": "Invalid token account"
+    },
+    {
+      "code": 6006,
+      "name": "ParameterIsZero",
+      "msg": "The bonding curve parameter is zero."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientFunds",
+      "msg": "It has insufficient funds to complete this transaction."
     }
   ],
   "metadata": {
-    "address": "CfFswJ23jdq9EsiXSuLPyxY83XKHwwNX1f9JUNyVdRgb"
+    "address": "EMZhuoe55kJApkooMVqRZi5FMAB5Vi8iuqrDTdousHq9"
   }
 }

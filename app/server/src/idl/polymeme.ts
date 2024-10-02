@@ -291,6 +291,10 @@ export type Polymeme = {
             "type": "string"
           },
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "expiresAt",
             "type": "u64"
           },
@@ -405,6 +409,10 @@ export type Polymeme = {
             "type": "string"
           },
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "expiresAt",
             "type": "u64"
           },
@@ -511,6 +519,11 @@ export type Polymeme = {
         {
           "name": "market",
           "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "marketType",
+          "type": "u8",
           "index": false
         },
         {
@@ -676,6 +689,16 @@ export type Polymeme = {
       "code": 6005,
       "name": "InvalidToken",
       "msg": "Invalid token account"
+    },
+    {
+      "code": 6006,
+      "name": "ParameterIsZero",
+      "msg": "The bonding curve parameter is zero."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientFunds",
+      "msg": "It has insufficient funds to complete this transaction."
     }
   ]
 };
@@ -973,6 +996,10 @@ export const IDL: Polymeme = {
             "type": "string"
           },
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "expiresAt",
             "type": "u64"
           },
@@ -1087,6 +1114,10 @@ export const IDL: Polymeme = {
             "type": "string"
           },
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "expiresAt",
             "type": "u64"
           },
@@ -1193,6 +1224,11 @@ export const IDL: Polymeme = {
         {
           "name": "market",
           "type": "publicKey",
+          "index": false
+        },
+        {
+          "name": "marketType",
+          "type": "u8",
           "index": false
         },
         {
@@ -1358,6 +1394,16 @@ export const IDL: Polymeme = {
       "code": 6005,
       "name": "InvalidToken",
       "msg": "Invalid token account"
+    },
+    {
+      "code": 6006,
+      "name": "ParameterIsZero",
+      "msg": "The bonding curve parameter is zero."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientFunds",
+      "msg": "It has insufficient funds to complete this transaction."
     }
   ]
 };

@@ -735,6 +735,16 @@ export type Polymeme = {
       "code": 6005,
       "name": "InvalidToken",
       "msg": "Invalid token account"
+    },
+    {
+      "code": 6006,
+      "name": "ParameterIsZero",
+      "msg": "The bonding curve parameter is zero."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientFunds",
+      "msg": "It has insufficient funds to complete this transaction."
     }
   ]
 };
@@ -1476,6 +1486,16 @@ export const IDL: Polymeme = {
       "code": 6005,
       "name": "InvalidToken",
       "msg": "Invalid token account"
+    },
+    {
+      "code": 6006,
+      "name": "ParameterIsZero",
+      "msg": "The bonding curve parameter is zero."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientFunds",
+      "msg": "It has insufficient funds to complete this transaction."
     }
   ]
 };
