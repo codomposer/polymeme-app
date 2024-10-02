@@ -1,7 +1,7 @@
 import { BN, Program } from '@coral-xyz/anchor';
-import { PublicKey, SystemProgram } from '@solana/web3.js';
+import { PublicKey, SystemProgram, SYSVAR_RENT_PUBKEY } from '@solana/web3.js';
 import { Polymeme } from 'idl/polymeme';
-import { getMarketPda, getVaultPda } from './utils';
+import { getMarketPda, getMetadataPda, getVaultPda, METADATA_PROGRAM_ID } from './utils';
 import { TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync } from '@solana/spl-token';
 
 export const getInitializeVaultInstruction = async (
@@ -56,8 +56,11 @@ export const getUpdateVaultInstruction = async (
 export const getCreatePredictionInstruction = async (
   program: Program<Polymeme>,
   creator: PublicKey,
+  marketType: number,
   name: string,
   description: string,
+  iconUrl: string,
+  bannerUrl: string,
   queryTokenMint: PublicKey,
   query: number,
   target: BN,
@@ -70,17 +73,23 @@ export const getCreatePredictionInstruction = async (
 ) => {
   const [vault] = getVaultPda();
   const [market] = getMarketPda(name);
+  const [yesMetadataAccount] = getMetadataPda(yesTokenMint);
+  const [noMetadataAccount] = getMetadataPda(noTokenMint);
+
 
   return await program.methods
     .createPrediction({
       name,
       description,
+      iconUrl,
+      bannerUrl,
+      marketType,
       expiresAt,
       queryTokenMint,
       query,
       target,
       curveParamA,
-      curveParamB,
+      curveParamB,    
     })
     .accounts({
       creator,
@@ -89,8 +98,12 @@ export const getCreatePredictionInstruction = async (
       market,
       yesTokenMint,
       noTokenMint,
+      yesMetadataAccount,
+      noMetadataAccount,
+      rent: SYSVAR_RENT_PUBKEY,
       tokenProgram: TOKEN_PROGRAM_ID,
       systemProgram: SystemProgram.programId,
+      tokenMetadataProgram: METADATA_PROGRAM_ID,
     })
     .instruction();
 }

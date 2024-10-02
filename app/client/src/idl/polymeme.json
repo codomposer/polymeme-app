@@ -87,6 +87,26 @@
           "isSigner": true
         },
         {
+          "name": "yesMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "noMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMetadataProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
           "name": "tokenProgram",
           "isMut": false,
           "isSigner": false
@@ -279,6 +299,10 @@
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -288,6 +312,14 @@
           },
           {
             "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "iconUrl",
+            "type": "string"
+          },
+          {
+            "name": "bannerUrl",
             "type": "string"
           },
           {
@@ -405,6 +437,18 @@
             "type": "string"
           },
           {
+            "name": "iconUrl",
+            "type": "string"
+          },
+          {
+            "name": "bannerUrl",
+            "type": "string"
+          },
+          {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "expiresAt",
             "type": "u64"
           },
@@ -514,6 +558,11 @@
           "index": false
         },
         {
+          "name": "marketType",
+          "type": "u8",
+          "index": false
+        },
+        {
           "name": "creator",
           "type": "publicKey",
           "index": false
@@ -525,6 +574,16 @@
         },
         {
           "name": "description",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "iconUrl",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "bannerUrl",
           "type": "string",
           "index": false
         },

@@ -84,8 +84,11 @@ export async function createPrediction(
       await getCreatePredictionInstruction(
         program,
         wallet.publicKey,
+        0,
         marketName,
         description,
+        "",
+        "",
         queryTokenMint,
         query,
         target,

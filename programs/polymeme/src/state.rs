@@ -16,9 +16,12 @@ impl Vault {
 
 #[account]
 pub struct Market {
+    pub market_type: u8, // 0: crypto market, 1: general market
     pub creator: Pubkey,
     pub name: String,
     pub description: String,
+    pub icon_url: String,
+    pub banner_url: String,
     pub expires_at: u64,
     pub query_token_mint: Pubkey,
     pub query: u8,
@@ -35,7 +38,7 @@ pub struct Market {
 }
 
 impl Market {
-    pub const LEN: usize = std::mem::size_of::<Market>() + 200;
+    pub const LEN: usize = std::mem::size_of::<Market>() + 600;
 }
 
 #[error_code]
