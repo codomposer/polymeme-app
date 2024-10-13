@@ -14,12 +14,12 @@ describe("polymeme", () => {
 
   const LOCALNET_URL = "http://localhost:8899";
 
-  // if (rpcUrl !== LOCALNET_URL) {
-  //   console.error(
-  //     `Test can only be run on localnet. Current RPC URL is: ${rpcUrl}`
-  //   );
-  //   process.exit(1); // Exit the script with a failure code
-  // }
+  if (rpcUrl !== LOCALNET_URL) {
+    console.error(
+      `Test can only be run on localnet. Current RPC URL is: ${rpcUrl}`
+    );
+    process.exit(1);
+  }
 
   const program = anchor.workspace.Polymeme as anchor.Program<Polymeme>;
 
