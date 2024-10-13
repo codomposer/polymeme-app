@@ -98,7 +98,7 @@
         },
         {
           "name": "rent",
-          "isMut": true,
+          "isMut": false,
           "isSigner": false
         },
         {
@@ -748,6 +748,6 @@
     }
   ],
   "metadata": {
-    "address": "6ayxCest6Yp9d9qxJUEa2peMcwy4mzFCmjf4B6FSNKWH"
+    "address": "8ZWdCufyi2qR7CxKdajsp5ya7Wwo1qy3w5ZWLQSGSxKM"
   }
 }
