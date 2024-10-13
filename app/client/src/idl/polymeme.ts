@@ -87,6 +87,26 @@ export type Polymeme = {
           "isSigner": true
         },
         {
+          "name": "yesMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "noMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMetadataProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
           "name": "tokenProgram",
           "isMut": false,
           "isSigner": false
@@ -279,6 +299,10 @@ export type Polymeme = {
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -297,10 +321,6 @@ export type Polymeme = {
           {
             "name": "bannerUrl",
             "type": "string"
-          },
-          {
-            "name": "marketType",
-            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -538,6 +558,11 @@ export type Polymeme = {
           "index": false
         },
         {
+          "name": "marketType",
+          "type": "u8",
+          "index": false
+        },
+        {
           "name": "creator",
           "type": "publicKey",
           "index": false
@@ -560,11 +585,6 @@ export type Polymeme = {
         {
           "name": "bannerUrl",
           "type": "string",
-          "index": false
-        },
-        {
-          "name": "marketType",
-          "type": "u8",
           "index": false
         },
         {
@@ -818,6 +838,26 @@ export const IDL: Polymeme = {
           "isSigner": true
         },
         {
+          "name": "yesMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "noMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMetadataProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
           "name": "tokenProgram",
           "isMut": false,
           "isSigner": false
@@ -1010,6 +1050,10 @@ export const IDL: Polymeme = {
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -1028,10 +1072,6 @@ export const IDL: Polymeme = {
           {
             "name": "bannerUrl",
             "type": "string"
-          },
-          {
-            "name": "marketType",
-            "type": "u8"
           },
           {
             "name": "expiresAt",
@@ -1269,6 +1309,11 @@ export const IDL: Polymeme = {
           "index": false
         },
         {
+          "name": "marketType",
+          "type": "u8",
+          "index": false
+        },
+        {
           "name": "creator",
           "type": "publicKey",
           "index": false
@@ -1291,11 +1336,6 @@ export const IDL: Polymeme = {
         {
           "name": "bannerUrl",
           "type": "string",
-          "index": false
-        },
-        {
-          "name": "marketType",
-          "type": "u8",
           "index": false
         },
         {

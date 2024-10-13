@@ -25,3 +25,19 @@ export const getMarketPda = (
     programId
   );
 };
+
+export const METADATA_PROGRAM_ID = new PublicKey("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s");
+
+export const getMetadataPda = (
+  mint: PublicKey,
+  programId: PublicKey = METADATA_PROGRAM_ID
+) => {
+  return PublicKey.findProgramAddressSync(
+    [
+      Buffer.from("metadata"),
+      programId.toBuffer(),
+      mint.toBuffer(),
+    ],
+    programId
+  );
+};
