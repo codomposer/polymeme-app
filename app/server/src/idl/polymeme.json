@@ -87,6 +87,26 @@
           "isSigner": true
         },
         {
+          "name": "yesMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "noMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMetadataProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
           "name": "tokenProgram",
           "isMut": false,
           "isSigner": false
@@ -279,6 +299,10 @@
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -291,8 +315,12 @@
             "type": "string"
           },
           {
-            "name": "marketType",
-            "type": "u8"
+            "name": "iconUrl",
+            "type": "string"
+          },
+          {
+            "name": "bannerUrl",
+            "type": "string"
           },
           {
             "name": "expiresAt",
@@ -406,6 +434,14 @@
           },
           {
             "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "iconUrl",
+            "type": "string"
+          },
+          {
+            "name": "bannerUrl",
             "type": "string"
           },
           {
@@ -538,6 +574,16 @@
         },
         {
           "name": "description",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "iconUrl",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "bannerUrl",
           "type": "string",
           "index": false
         },
@@ -702,6 +748,6 @@
     }
   ],
   "metadata": {
-    "address": "EMZhuoe55kJApkooMVqRZi5FMAB5Vi8iuqrDTdousHq9"
+    "address": "8ZWdCufyi2qR7CxKdajsp5ya7Wwo1qy3w5ZWLQSGSxKM"
   }
 }

@@ -87,6 +87,26 @@ export type Polymeme = {
           "isSigner": true
         },
         {
+          "name": "yesMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "noMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMetadataProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
           "name": "tokenProgram",
           "isMut": false,
           "isSigner": false
@@ -279,6 +299,10 @@ export type Polymeme = {
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -291,8 +315,12 @@ export type Polymeme = {
             "type": "string"
           },
           {
-            "name": "marketType",
-            "type": "u8"
+            "name": "iconUrl",
+            "type": "string"
+          },
+          {
+            "name": "bannerUrl",
+            "type": "string"
           },
           {
             "name": "expiresAt",
@@ -406,6 +434,14 @@ export type Polymeme = {
           },
           {
             "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "iconUrl",
+            "type": "string"
+          },
+          {
+            "name": "bannerUrl",
             "type": "string"
           },
           {
@@ -538,6 +574,16 @@ export type Polymeme = {
         },
         {
           "name": "description",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "iconUrl",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "bannerUrl",
           "type": "string",
           "index": false
         },
@@ -792,6 +838,26 @@ export const IDL: Polymeme = {
           "isSigner": true
         },
         {
+          "name": "yesMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "noMetadataAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenMetadataProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
           "name": "tokenProgram",
           "isMut": false,
           "isSigner": false
@@ -984,6 +1050,10 @@ export const IDL: Polymeme = {
         "kind": "struct",
         "fields": [
           {
+            "name": "marketType",
+            "type": "u8"
+          },
+          {
             "name": "creator",
             "type": "publicKey"
           },
@@ -996,8 +1066,12 @@ export const IDL: Polymeme = {
             "type": "string"
           },
           {
-            "name": "marketType",
-            "type": "u8"
+            "name": "iconUrl",
+            "type": "string"
+          },
+          {
+            "name": "bannerUrl",
+            "type": "string"
           },
           {
             "name": "expiresAt",
@@ -1111,6 +1185,14 @@ export const IDL: Polymeme = {
           },
           {
             "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "iconUrl",
+            "type": "string"
+          },
+          {
+            "name": "bannerUrl",
             "type": "string"
           },
           {
@@ -1243,6 +1325,16 @@ export const IDL: Polymeme = {
         },
         {
           "name": "description",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "iconUrl",
+          "type": "string",
+          "index": false
+        },
+        {
+          "name": "bannerUrl",
           "type": "string",
           "index": false
         },

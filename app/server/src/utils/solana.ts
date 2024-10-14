@@ -93,6 +93,8 @@ export const fetchMissedMarkets = async (program: Program<Polymeme>) => {
                 creator: market.account.creator.toString(),
                 name: market.account.name,
                 description: market.account.description,
+                iconUrl: market.account.iconUrl,
+                bannerUrl: market.account.bannerUrl,
                 type: market.account.marketType,
                 createdAt: Math.floor(new Date().getTime() / 1000) - (24 * 60 * 60),
                 expiresAt: market.account.expiresAt.toNumber(),

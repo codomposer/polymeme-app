@@ -98,7 +98,7 @@ export type Polymeme = {
         },
         {
           "name": "rent",
-          "isMut": true,
+          "isMut": false,
           "isSigner": false
         },
         {
@@ -849,7 +849,7 @@ export const IDL: Polymeme = {
         },
         {
           "name": "rent",
-          "isMut": true,
+          "isMut": false,
           "isSigner": false
         },
         {
