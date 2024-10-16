@@ -311,6 +311,10 @@ export type Polymeme = {
             "type": "string"
           },
           {
+            "name": "ticker",
+            "type": "string"
+          },
+          {
             "name": "description",
             "type": "string"
           },
@@ -430,6 +434,10 @@ export type Polymeme = {
         "fields": [
           {
             "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "ticker",
             "type": "string"
           },
           {
@@ -1062,6 +1070,10 @@ export const IDL: Polymeme = {
             "type": "string"
           },
           {
+            "name": "ticker",
+            "type": "string"
+          },
+          {
             "name": "description",
             "type": "string"
           },
@@ -1181,6 +1193,10 @@ export const IDL: Polymeme = {
         "fields": [
           {
             "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "ticker",
             "type": "string"
           },
           {
