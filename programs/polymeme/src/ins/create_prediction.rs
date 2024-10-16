@@ -115,11 +115,17 @@ impl CreatePrediction<'_> {
         let seeds = [b"market".as_ref(), market_name.as_ref(), &[bump]];
         let signer = &[&seeds[..]];
 
+        let truncated_ticker = if params.ticker.len() > 5 {
+            &params.ticker[0..5]
+        } else {
+            &params.ticker
+        };
+
         // Create Metadata account for yes and no token
         let args = mpl_token_metadata::instructions::CreateMetadataAccountV3InstructionArgs {
             data: mpl_token_metadata::types::DataV2 {
                 name: format!("${} - Mammoth - YES", params.ticker.clone()),
-                symbol: format!("${}-YES", params.ticker.clone()),
+                symbol: format!("${}-YES", truncated_ticker),
                 uri: "https://ipfs.io/ipfs/QmPxR53Poegeffkf4e5hPWjjm1Nci2CkLDnnwwKZXhXNbW".to_string(),
                 seller_fee_basis_points: 0,
                 creators: None,
@@ -148,7 +154,7 @@ impl CreatePrediction<'_> {
         let args = mpl_token_metadata::instructions::CreateMetadataAccountV3InstructionArgs {
             data: mpl_token_metadata::types::DataV2 {
                 name: format!("${} - Mammoth - NO", params.ticker.clone()),
-                symbol: format!("${}-NO", params.ticker.clone()),
+                symbol: format!("${}-NO", truncated_ticker),
                 uri: "https://ipfs.io/ipfs/QmQMaoVCrvZiAD5kQFQofSpMvumgWJr6PtjRGPuXgQLg5T".to_string(),
                 seller_fee_basis_points: 0,
                 creators: None,
