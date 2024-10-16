@@ -67,6 +67,7 @@ pub struct CreatePrediction<'info> {
 #[derive(AnchorSerialize, AnchorDeserialize)]
 pub struct CreatePredictionParams {
     pub name: String,
+    pub ticker: String,
     pub description: String,
     pub icon_url: String,
     pub banner_url: String,
@@ -87,6 +88,7 @@ impl CreatePrediction<'_> {
         let market = &mut ctx.accounts.market;
 
         market.name = params.name.clone();
+        market.ticker = params.ticker.clone();
         market.description = params.description.clone();
         market.market_type = params.market_type;
         market.icon_url = params.icon_url.clone();
@@ -116,9 +118,9 @@ impl CreatePrediction<'_> {
         // Create Metadata account for yes and no token
         let args = mpl_token_metadata::instructions::CreateMetadataAccountV3InstructionArgs {
             data: mpl_token_metadata::types::DataV2 {
-                name: "Yes Token".to_string(),
-                symbol: "Yes".to_string(),
-                uri: "https://example.com/token-metadata".to_string(),
+                name: format!("${} - Mammoth - YES", params.ticker.clone()),
+                symbol: format!("${}-YES", params.ticker.clone()),
+                uri: "https://ipfs.io/ipfs/QmPxR53Poegeffkf4e5hPWjjm1Nci2CkLDnnwwKZXhXNbW".to_string(),
                 seller_fee_basis_points: 0,
                 creators: None,
                 collection: None,
@@ -145,9 +147,9 @@ impl CreatePrediction<'_> {
 
         let args = mpl_token_metadata::instructions::CreateMetadataAccountV3InstructionArgs {
             data: mpl_token_metadata::types::DataV2 {
-                name: "No Token".to_string(),
-                symbol: "NO".to_string(),
-                uri: "https://example.com/token-metadata".to_string(),
+                name: format!("${} - Mammoth - NO", params.ticker.clone()),
+                symbol: format!("${}-NO", params.ticker.clone()),
+                uri: "https://ipfs.io/ipfs/QmQMaoVCrvZiAD5kQFQofSpMvumgWJr6PtjRGPuXgQLg5T".to_string(),
                 seller_fee_basis_points: 0,
                 creators: None,
                 collection: None,

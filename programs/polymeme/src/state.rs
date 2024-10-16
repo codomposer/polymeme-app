@@ -25,6 +25,7 @@ pub struct Market {
     pub market_type: u8, // 0: crypto market, 1: general market
     pub creator: Pubkey,
     pub name: String,
+    pub ticker: String,
     pub description: String,
     pub icon_url: String,
     pub banner_url: String,
@@ -47,6 +48,7 @@ impl Market {
     pub const LEN: usize = 8  // Discriminator
         + 32  // creator: Pubkey
         + 4 + 100 // name: String (4 bytes for length prefix + max 100 bytes for content)
+        + 4 + 100 // ticker: String (4 bytes for length prefix + max 100 bytes for content)
         + 4 + 500 // description: String (4 bytes for length prefix + max 500 bytes for content)
         + 4 + 200 // icon_url: String (4 bytes for length prefix + max 200 bytes for content)
         + 4 + 200 // banner_url: String (4 bytes for length prefix + max 200 bytes for content)

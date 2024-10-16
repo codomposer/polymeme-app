@@ -5,10 +5,10 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-polymeme = "6ayxCest6Yp9d9qxJUEa2peMcwy4mzFCmjf4B6FSNKWH"
+polymeme = "6DUrB6HH9tSTQRxt1QHpcF6NEpVEGqczu3miZk7xaJxh"
 
 [programs.localnet]
-polymeme= "6ayxCest6Yp9d9qxJUEa2peMcwy4mzFCmjf4B6FSNKWH"
+polymeme= "6DUrB6HH9tSTQRxt1QHpcF6NEpVEGqczu3miZk7xaJxh"
 
 [registry]
 url = "https://api.apr.dev"
