@@ -58,6 +58,7 @@ export const getCreatePredictionInstruction = async (
   creator: PublicKey,
   marketType: number,
   name: string,
+  ticker: string,
   description: string,
   iconUrl: string,
   bannerUrl: string,
@@ -80,6 +81,7 @@ export const getCreatePredictionInstruction = async (
   return await program.methods
     .createPrediction({
       name,
+      ticker,
       description,
       iconUrl,
       bannerUrl,
@@ -89,7 +91,7 @@ export const getCreatePredictionInstruction = async (
       query,
       target,
       curveParamA,
-      curveParamB,    
+      curveParamB,
     })
     .accounts({
       creator,
