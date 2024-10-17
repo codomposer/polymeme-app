@@ -93,7 +93,7 @@ impl Buy<'_> {
         )?;
 
         // Determine the current supply of the token
-        let (current_supply, a, b) = if ctx.accounts.token_mint.key() == market.yes_token_mint {
+        let (mut current_supply, a, b) = if ctx.accounts.token_mint.key() == market.yes_token_mint {
             (
                 market.yes_token_supply,
                 market.curve_param_a,
@@ -120,10 +120,13 @@ impl Buy<'_> {
         // Update the market state with the new supply and SOL liquidity
         if ctx.accounts.token_mint.key() == market.yes_token_mint {
             market.yes_token_supply = market.yes_token_supply.checked_add(tokens_to_mint).unwrap();
+            current_supply = market.yes_token_supply;
         } else if ctx.accounts.token_mint.key() == market.no_token_mint {
             market.no_token_supply = market.no_token_supply.checked_add(tokens_to_mint).unwrap();
+            current_supply = market.no_token_supply;
         }
 
+        // Update the liquidity pool 
         market.sol_liquidity_pool = market
             .sol_liquidity_pool
             .checked_add(net_amount_sol)
@@ -164,6 +167,9 @@ impl Buy<'_> {
             tokens_to_mint,
         )?;
 
+        // Recalculate the price per token after updating the supply
+        let updated_price_per_token = calculate_price(current_supply, a, b);
+
         // Emit the TokensPurchased event
         emit!(TokensPurchased {
             buyer: ctx.accounts.buyer.key(),
@@ -171,6 +177,7 @@ impl Buy<'_> {
             token_mint: ctx.accounts.token_mint.key(),
             amount_sol: params.amount_sol,
             tokens_minted: tokens_to_mint,
+            updated_price_per_token: updated_price_per_token,
         });
 
         // Log the details to the transaction log
@@ -180,6 +187,7 @@ impl Buy<'_> {
         msg!("Token Mint: {}", ctx.accounts.token_mint.key());
         msg!("Amount SOL: {}", params.amount_sol);
         msg!("Tokens Minted: {}", tokens_to_mint);
+        msg!("Updated Price per Token: {}", updated_price_per_token);
 
         Ok(())
     }
@@ -193,4 +201,5 @@ pub struct TokensPurchased {
     pub token_mint: Pubkey,
     pub amount_sol: u64,
     pub tokens_minted: u64,
+    pub updated_price_per_token: u64,
 }

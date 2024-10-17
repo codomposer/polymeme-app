@@ -61,22 +61,13 @@ impl Sell<'_> {
         }
 
         // Determine the current supply of the token
-        let (current_supply, a, b) = if ctx.accounts.token_mint.key() == market.yes_token_mint {
-            market.yes_token_supply = market
-                .yes_token_supply
-                .checked_sub(params.amount_token)
-                .unwrap();
-
+        let (mut current_supply, a, b) = if ctx.accounts.token_mint.key() == market.yes_token_mint {
             (
                 market.yes_token_supply,
                 market.curve_param_a,
                 market.curve_param_b,
             )
         } else {
-            market.no_token_supply = market
-                .no_token_supply
-                .checked_sub(params.amount_token)
-                .unwrap();
             (
                 market.no_token_supply,
                 market.curve_param_a,
@@ -105,6 +96,15 @@ impl Sell<'_> {
         // Ensure there is sufficient liquidity in the pool
         if sol_to_return > market.sol_liquidity_pool {
             return Err(CustomError::InsufficientLiquidityProvision.into());
+        }
+
+        // Update the market state with the new supply and SOL liquidity
+        if ctx.accounts.token_mint.key() == market.yes_token_mint {
+            market.yes_token_supply = market.yes_token_supply.checked_sub(params.amount_token).unwrap();
+            current_supply = market.yes_token_supply;
+        } else if ctx.accounts.token_mint.key() == market.no_token_mint {
+            market.no_token_supply = market.no_token_supply.checked_sub(params.amount_token).unwrap();
+            current_supply = market.no_token_supply;
         }
 
         market.sol_liquidity_pool = market
@@ -144,6 +144,9 @@ impl Sell<'_> {
             .try_borrow_mut_lamports()? -= amount_after_fee;
         **ctx.accounts.seller.try_borrow_mut_lamports()? += amount_after_fee;
 
+        // Recalculate the price per token after updating the supply
+        let updated_price_per_token = calculate_price(current_supply, a, b);
+
         // Emit the TokensSold event
         emit!(TokensSold {
             seller: ctx.accounts.seller.key(),
@@ -151,6 +154,7 @@ impl Sell<'_> {
             token_mint: ctx.accounts.token_mint.key(),
             amount_token: params.amount_token,
             sol_returned: amount_after_fee,
+            updated_price_per_token: updated_price_per_token
         });
 
         // Log the details to the transaction log
@@ -160,6 +164,7 @@ impl Sell<'_> {
         msg!("Token Mint: {}", ctx.accounts.token_mint.key());
         msg!("Amount Token: {}", params.amount_token);
         msg!("SOL Returned: {}", amount_after_fee);
+        msg!("Updated Price per Token: {}", updated_price_per_token);
 
         Ok(())
     }
@@ -173,4 +178,5 @@ pub struct TokensSold {
     pub token_mint: Pubkey,
     pub amount_token: u64,
     pub sol_returned: u64,
+    pub updated_price_per_token: u64
 }
