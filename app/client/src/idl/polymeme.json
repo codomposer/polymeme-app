@@ -679,6 +679,11 @@
           "name": "tokensMinted",
           "type": "u64",
           "index": false
+        },
+        {
+          "name": "updatedPricePerToken",
+          "type": "u64",
+          "index": false
         }
       ]
     },
@@ -707,6 +712,11 @@
         },
         {
           "name": "solReturned",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "updatedPricePerToken",
           "type": "u64",
           "index": false
         }
@@ -756,6 +766,6 @@
     }
   ],
   "metadata": {
-    "address": "HFpTuCKc6UyFjGpvUYRvznvjnmZveVqGeReDXz2XSsph"
+    "address": "3qr75hY8ea1LoooknxXi1m4TbSsAuwEf7RU2wKvg2qbh"
   }
 }

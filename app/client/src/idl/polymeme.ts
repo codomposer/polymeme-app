@@ -679,6 +679,11 @@ export type Polymeme = {
           "name": "tokensMinted",
           "type": "u64",
           "index": false
+        },
+        {
+          "name": "updatedPricePerToken",
+          "type": "u64",
+          "index": false
         }
       ]
     },
@@ -707,6 +712,11 @@ export type Polymeme = {
         },
         {
           "name": "solReturned",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "updatedPricePerToken",
           "type": "u64",
           "index": false
         }
@@ -1438,6 +1448,11 @@ export const IDL: Polymeme = {
           "name": "tokensMinted",
           "type": "u64",
           "index": false
+        },
+        {
+          "name": "updatedPricePerToken",
+          "type": "u64",
+          "index": false
         }
       ]
     },
@@ -1466,6 +1481,11 @@ export const IDL: Polymeme = {
         },
         {
           "name": "solReturned",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "updatedPricePerToken",
           "type": "u64",
           "index": false
         }
