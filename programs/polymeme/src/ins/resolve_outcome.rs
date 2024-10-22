@@ -36,12 +36,6 @@ impl ResolveOutcome<'_> {
     pub fn handler(ctx: Context<Self>, params: ResolveOutcomeParams) -> Result<()> {
         let market = &mut ctx.accounts.market;
 
-        // Ensure market has expired
-        let current_timestamp = Clock::get()?.unix_timestamp as u64;
-        if current_timestamp < market.expires_at {
-            return Err(CustomError::MarketNotExpired.into());
-        }
-
         // Ensure the outcome has not resolved
         if market.win_token_mint != Pubkey::default() {
             return Err(CustomError::OutcomeAlreadyResolved.into());
