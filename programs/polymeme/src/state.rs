@@ -47,11 +47,11 @@ pub struct Market {
 impl Market {
     pub const LEN: usize = 8  // Discriminator
         + 32  // creator: Pubkey
-        + 4 + 100 // name: String (4 bytes for length prefix + max 100 bytes for content)
-        + 4 + 100 // ticker: String (4 bytes for length prefix + max 100 bytes for content)
-        + 4 + 500 // description: String (4 bytes for length prefix + max 500 bytes for content)
-        + 4 + 200 // icon_url: String (4 bytes for length prefix + max 200 bytes for content)
-        + 4 + 200 // banner_url: String (4 bytes for length prefix + max 200 bytes for content)
+        + 4 + 200 // name: String (4 bytes for length prefix + max 200 bytes for content)
+        + 4 + 200 // ticker: String (4 bytes for length prefix + max 200 bytes for content)
+        + 4 + 1500 // description: String (4 bytes for length prefix + max 1500 bytes for content)
+        + 4 + 500 // icon_url: String (4 bytes for length prefix + max 500 bytes for content)
+        + 4 + 500 // banner_url: String (4 bytes for length prefix + max 500 bytes for content)
         + 1   // market_type: u8
         + 8   // expires_at: u64
         + 32  // query_token_mint: Pubkey

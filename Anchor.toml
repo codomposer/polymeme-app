@@ -4,6 +4,9 @@
 resolution = true
 skip-lint = false
 
+[programs.mainnet]
+polymeme = "8gpJ3UFK39jLj6DNzr2Kkqi8s8jeHmhUYk2DSMbwUo2J"
+
 [programs.devnet]
 polymeme = "3qr75hY8ea1LoooknxXi1m4TbSsAuwEf7RU2wKvg2qbh"
 
@@ -14,8 +17,10 @@ polymeme= "3qr75hY8ea1LoooknxXi1m4TbSsAuwEf7RU2wKvg2qbh"
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "https://devnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
-wallet = "~/.config/solana/id.json"
+cluster = "https://mainnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
+wallet = "~/.config/solana/poly_staging_id.json"
+# cluster = "https://devnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
+# wallet = "~/.config/solana/id.json"
 # cluster = "Localnet"
 # wallet = "~/.config/solana/id.json"
 timeout = 1200 # Increase the timeout in seconds

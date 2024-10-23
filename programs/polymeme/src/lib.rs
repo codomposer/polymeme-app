@@ -10,7 +10,7 @@ use anchor_lang::prelude::*;
 use anchor_lang::system_program;
 use anchor_spl::token::{burn, mint_to, Burn, Mint, MintTo, Token, TokenAccount};
 
-declare_id!("3qr75hY8ea1LoooknxXi1m4TbSsAuwEf7RU2wKvg2qbh");
+declare_id!("8gpJ3UFK39jLj6DNzr2Kkqi8s8jeHmhUYk2DSMbwUo2J");
 
 #[program]
 pub mod polymeme {
@@ -51,5 +51,9 @@ pub mod polymeme {
 
     pub fn withdraw(ctx: Context<Withdraw>) -> Result<()> {
         Withdraw::handler(ctx)
+    }
+
+    pub fn close_pda(ctx: Context<ClosePda>) -> Result<()> {
+        ClosePda::handler(ctx)
     }
 }
