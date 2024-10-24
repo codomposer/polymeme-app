@@ -8,10 +8,10 @@ skip-lint = false
 polymeme = "8gpJ3UFK39jLj6DNzr2Kkqi8s8jeHmhUYk2DSMbwUo2J"
 
 [programs.devnet]
-polymeme = "3qr75hY8ea1LoooknxXi1m4TbSsAuwEf7RU2wKvg2qbh"
+polymeme = "SiMTyi5kaDCeXSSVKmiwvkokTtsv8yCosh4g2urfZCz"
 
 [programs.localnet]
-polymeme= "3qr75hY8ea1LoooknxXi1m4TbSsAuwEf7RU2wKvg2qbh"
+polymeme= "SiMTyi5kaDCeXSSVKmiwvkokTtsv8yCosh4g2urfZCz"
 
 [registry]
 url = "https://api.apr.dev"

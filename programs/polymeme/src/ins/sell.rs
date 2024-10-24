@@ -53,6 +53,8 @@ impl Sell<'_> {
     pub fn handler(ctx: Context<Self>, params: SellParams) -> Result<()> {
         let market = &mut ctx.accounts.market;
         let vault = &ctx.accounts.vault;
+        let mut yes_token_supply: u64 = 0;
+        let mut no_token_supply: u64 = 0;
 
         // Check market expiration
         let current_time = Clock::get()?.unix_timestamp as u64;
@@ -102,9 +104,11 @@ impl Sell<'_> {
         if ctx.accounts.token_mint.key() == market.yes_token_mint {
             market.yes_token_supply = market.yes_token_supply.checked_sub(params.amount_token).unwrap();
             current_supply = market.yes_token_supply;
+            yes_token_supply = market.yes_token_supply;
         } else if ctx.accounts.token_mint.key() == market.no_token_mint {
             market.no_token_supply = market.no_token_supply.checked_sub(params.amount_token).unwrap();
             current_supply = market.no_token_supply;
+            no_token_supply = market.no_token_supply;
         }
 
         market.sol_liquidity_pool = market
@@ -165,6 +169,8 @@ impl Sell<'_> {
         msg!("Amount Token: {}", params.amount_token);
         msg!("SOL Returned: {}", amount_after_fee);
         msg!("Updated Price per Token: {}", updated_price_per_token);
+        msg!("Yes Token Supply: {}", yes_token_supply);
+        msg!("No Token Supply: {}", no_token_supply);
 
         Ok(())
     }

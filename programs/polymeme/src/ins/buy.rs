@@ -188,6 +188,8 @@ impl Buy<'_> {
         msg!("Amount SOL: {}", params.amount_sol);
         msg!("Tokens Minted: {}", tokens_to_mint);
         msg!("Updated Price per Token: {}", updated_price_per_token);
+        msg!("Yes Token Supply: {}", market.yes_token_supply);
+        msg!("No Token Supply: {}", market.no_token_supply);
 
         Ok(())
     }
