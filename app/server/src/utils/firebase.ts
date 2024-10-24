@@ -15,14 +15,15 @@ require("dotenv").config();
 // Your web app's Firebase configuration
 
 const firebaseConfigLocal = {
-  apiKey: "AIzaSyDlHcQXM9Y29ayOg18EHwGie4cNftd1G_8",
-  authDomain: "local-polymeme.firebaseapp.com",
-  projectId: "local-polymeme",
-  storageBucket: "local-polymeme.appspot.com",
-  messagingSenderId: "878148591687",
-  appId: "1:878148591687:web:97ef9ffc29d45b538d1162",
-  measurementId: "G-X4FWC7LPTT"
+  apiKey: "AIzaSyC2-kN8WUFVr6OlG5hTovcYhQj_1iGWHus",
+  authDomain: "polymeme-development.firebaseapp.com",
+  projectId: "polymeme-development",
+  storageBucket: "polymeme-development.appspot.com",
+  messagingSenderId: "186281270199",
+  appId: "1:186281270199:web:5b88acc35c0945ca2a2632",
+  measurementId: "G-W0GWY6CKEG"
 };
+
 const firebaseConfigDevelopment = {
   apiKey: "AIzaSyC2-kN8WUFVr6OlG5hTovcYhQj_1iGWHus",
   authDomain: "polymeme-development.firebaseapp.com",

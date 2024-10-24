@@ -311,6 +311,10 @@ export type Polymeme = {
             "type": "string"
           },
           {
+            "name": "ticker",
+            "type": "string"
+          },
+          {
             "name": "description",
             "type": "string"
           },
@@ -430,6 +434,10 @@ export type Polymeme = {
         "fields": [
           {
             "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "ticker",
             "type": "string"
           },
           {
@@ -671,6 +679,11 @@ export type Polymeme = {
           "name": "tokensMinted",
           "type": "u64",
           "index": false
+        },
+        {
+          "name": "updatedPricePerToken",
+          "type": "u64",
+          "index": false
         }
       ]
     },
@@ -699,6 +712,11 @@ export type Polymeme = {
         },
         {
           "name": "solReturned",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "updatedPricePerToken",
           "type": "u64",
           "index": false
         }
@@ -1062,6 +1080,10 @@ export const IDL: Polymeme = {
             "type": "string"
           },
           {
+            "name": "ticker",
+            "type": "string"
+          },
+          {
             "name": "description",
             "type": "string"
           },
@@ -1181,6 +1203,10 @@ export const IDL: Polymeme = {
         "fields": [
           {
             "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "ticker",
             "type": "string"
           },
           {
@@ -1422,6 +1448,11 @@ export const IDL: Polymeme = {
           "name": "tokensMinted",
           "type": "u64",
           "index": false
+        },
+        {
+          "name": "updatedPricePerToken",
+          "type": "u64",
+          "index": false
         }
       ]
     },
@@ -1450,6 +1481,11 @@ export const IDL: Polymeme = {
         },
         {
           "name": "solReturned",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "updatedPricePerToken",
           "type": "u64",
           "index": false
         }

@@ -25,6 +25,8 @@ export default function Home() {
   const { yesBalance, noBalance } = useBalance({ market });
   const isMarketCreator = market && market.creator.toString() === wallet.publicKey?.toString();
 
+  console.log("market", market)
+
   const isResolved = useMemo(() => {
     if (market) {
       if (market.winTokenMint.toString() === market.yesTokenMint.toString()) {

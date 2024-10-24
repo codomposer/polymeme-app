@@ -23,6 +23,7 @@ module.exports = function override(webpackConfig) {
   webpackConfig.resolve.fallback = {
     crypto: require.resolve("crypto-browserify"),
     stream: require.resolve("stream-browserify"),
+    vm: require.resolve("vm-browserify"),
     util: require.resolve("util"),
     assert: require.resolve("assert"),
     http: false,

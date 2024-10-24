@@ -101,7 +101,7 @@ export default function Admin() {
       description,
       "https://firebasestorage.googleapis.com/v0/b/polymeme-development.appspot.com/o/uploads%2Ffb2556337b2051d64b438ea8c3459a60.png?alt=media&token=93cbe3df-f03a-478e-8178-624a57913150",
       "https://firebasestorage.googleapis.com/v0/b/polymeme-development.appspot.com/o/uploads%2Fda85e19df0c7a1bfeae2552f3641301c.webp?alt=media&token=ff56c88e-86ba-4965-8a10-5058cc0298f3",
-      1,
+      0,
       new BN(Math.floor(expiresAt.getTime() / 1000)),
       new PublicKey(queryToken),
       query,
