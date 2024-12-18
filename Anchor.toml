@@ -5,22 +5,22 @@ resolution = true
 skip-lint = false
 
 [programs.mainnet]
-polymeme = "8gpJ3UFK39jLj6DNzr2Kkqi8s8jeHmhUYk2DSMbwUo2J"
+polymeme = "7n2p7ka2AeasRojm4xQfJttoDEeeKrJh9Ug1wo6YYb5k"
 
 [programs.devnet]
 polymeme = "SiMTyi5kaDCeXSSVKmiwvkokTtsv8yCosh4g2urfZCz"
 
 [programs.localnet]
-polymeme= "SiMTyi5kaDCeXSSVKmiwvkokTtsv8yCosh4g2urfZCz"
+polymeme= "DBtRYrFfkmNRQAdLss9CHMDmpCmE4Gs32t9PJeLkpS3m"
 
 [registry]
 url = "https://api.apr.dev"
 
 [provider]
-# cluster = "https://mainnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
-# wallet = "~/.config/solana/poly_staging_id.json"
-cluster = "https://devnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
-wallet = "~/.config/solana/id.json"
+cluster = "https://mainnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
+wallet = "~/.config/solana/poly_staging_id.json"
+# cluster = "https://devnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
+# wallet = "~/.config/solana/id.json"
 # cluster = "Localnet"
 # wallet = "~/.config/solana/id.json"
 timeout = 1200 # Increase the timeout in seconds

@@ -25,7 +25,7 @@ pub struct Market {
     pub banner_url: String,
     pub expires_at: u64,
     pub query_token_mint: Pubkey,
-    pub query: u8,
+    pub query: u8,   // 0: mcp >=, 1: mcp <=, 2: price >=, 3: price <=
     pub target: u128,
     pub yes_token_mint: Pubkey,
     pub no_token_mint: Pubkey,
@@ -58,4 +58,18 @@ pub enum CustomError {
     ParameterIsZero,
     #[msg("It has insufficient funds to complete this transaction.")]
     InsufficientFunds,
+    #[msg("The provided creator account does not match the market creator")]
+    InvalidCreator,
+    #[msg("Arithmetic operation failed due to overflow, underflow, or division by zero")]
+    ArithmeticError,
+    #[msg("This market's outcome has already been resolved")]
+    InvalidTokenAmount,
+    #[msg("Insufficient liquidity in the pool")]
+    MarketNotExpired,
+    #[msg("The market is in an invalid state")]
+    InvalidMarketState,
+    #[msg("Invalid token mint provided")]
+    InvalidTokenMint,
+    #[msg("Unauthorized to perform this action")]
+    Unauthorized,
 }

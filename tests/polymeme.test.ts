@@ -1,10 +1,17 @@
 import * as anchor from "@coral-xyz/anchor";
 import { assert, expect } from "chai";
-import { SystemProgram, Keypair, PublicKey, SYSVAR_RENT_PUBKEY } from "@solana/web3.js";
+import {
+  SystemProgram,
+  Keypair,
+  PublicKey,
+  SYSVAR_RENT_PUBKEY,
+} from "@solana/web3.js";
 import { Polymeme } from "../target/types/polymeme";
 import { createAssociatedTokenAccountInstruction } from "@solana/spl-token";
 
-const METADATA_PROGRAM_ID = new PublicKey("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s");
+const METADATA_PROGRAM_ID = new PublicKey(
+  "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+);
 
 describe("polymeme", () => {
   // Set up the provider to use the local environment
@@ -177,14 +184,22 @@ describe("polymeme", () => {
     noTokenMint = Keypair.generate();
 
     const [yesMetadataAccount] = await PublicKey.findProgramAddress(
-      [Buffer.from("metadata"), METADATA_PROGRAM_ID.toBuffer(), yesTokenMint.publicKey.toBuffer()],
+      [
+        Buffer.from("metadata"),
+        METADATA_PROGRAM_ID.toBuffer(),
+        yesTokenMint.publicKey.toBuffer(),
+      ],
       METADATA_PROGRAM_ID
-    )
+    );
 
     const [noMetadataAccount] = await PublicKey.findProgramAddress(
-      [Buffer.from("metadata"), METADATA_PROGRAM_ID.toBuffer(), noTokenMint.publicKey.toBuffer()],
+      [
+        Buffer.from("metadata"),
+        METADATA_PROGRAM_ID.toBuffer(),
+        noTokenMint.publicKey.toBuffer(),
+      ],
       METADATA_PROGRAM_ID
-    )
+    );
 
     await program.methods
       .createPrediction({
@@ -213,7 +228,7 @@ describe("polymeme", () => {
         rent: SYSVAR_RENT_PUBKEY,
         tokenProgram: anchor.utils.token.TOKEN_PROGRAM_ID,
         systemProgram: SystemProgram.programId,
-        tokenMetadataProgram: METADATA_PROGRAM_ID
+        tokenMetadataProgram: METADATA_PROGRAM_ID,
       })
       .signers([creator, yesTokenMint, noTokenMint])
       .rpc();
@@ -346,7 +361,7 @@ describe("polymeme", () => {
         curveParamB: new anchor.BN(1000000),
         iconUrl: "",
         bannerUrl: "",
-        marketType: 0
+        marketType: 0,
       })
       .accounts({
         creator: creator.publicKey,
@@ -388,7 +403,7 @@ describe("polymeme", () => {
         curveParamB: new anchor.BN(1000000),
         iconUrl: "",
         bannerUrl: "",
-        marketType: 0
+        marketType: 0,
       })
       .accounts({
         creator: creator.publicKey,
@@ -750,14 +765,16 @@ describe("polymeme", () => {
     assert.equal(balanceAfter.value.uiAmount, 0);
   });
 
-  it('Resolves the market outcome', async () => {
-    await program.methods.resolveOutcome({
-      yesOrNo: true,
-    })
+  it("Resolves the market outcome", async () => {
+    await program.methods
+      .resolveOutcome({
+        yesOrNo: true,
+      })
       .accounts({
         backend: backend.publicKey,
         vault: vault,
         market: market,
+        creator: creator.publicKey,
       })
       .signers([backend])
       .rpc();
@@ -766,10 +783,11 @@ describe("polymeme", () => {
     assert.ok(marketAccount.winTokenMint.equals(yesTokenMint.publicKey));
   });
 
-  it('Withdraws winnings', async () => {
+  it("Withdraws winnings", async () => {
     const balanceBefore = await provider.connection.getBalance(buyer.publicKey);
 
-    await program.methods.withdraw()
+    await program.methods
+      .withdraw()
       .accounts({
         winner: buyer.publicKey,
         market: market,
@@ -783,13 +801,16 @@ describe("polymeme", () => {
     const balanceAfter = await provider.connection.getBalance(buyer.publicKey);
     assert(balanceAfter > balanceBefore);
 
-    const tokenAccount = await provider.connection.getTokenAccountBalance(buyerYesAta);
+    const tokenAccount = await provider.connection.getTokenAccountBalance(
+      buyerYesAta
+    );
     assert.equal(tokenAccount.value.uiAmount, 0);
   });
 
-  it('Fails to withdraw with losing tokens', async () => {
+  it("Fails to withdraw with losing tokens", async () => {
     try {
-      await program.methods.withdraw()
+      await program.methods
+        .withdraw()
         .accounts({
           winner: buyer.publicKey,
           market: market,
@@ -799,24 +820,33 @@ describe("polymeme", () => {
         })
         .signers([buyer])
         .rpc();
-      assert.fail('Expected an error');
+      assert.fail("Expected an error");
     } catch (error: any) {
-      assert.ok(error.toString().includes('The outcome has not been resolved.'));
+      assert.ok(
+        error.toString().includes("The outcome has not been resolved.")
+      );
     }
   });
 
   // Add more test cases for error scenarios and edge cases
 
-  it('Withdraws SOL from seller & creator to provider', async () => {
+  it("Withdraws SOL from seller & creator to provider", async () => {
     // Withdraw 0.01 SOL from seller's account to provider's wallet
     await withdrawSol(seller, provider.wallet.publicKey, 0.01);
 
     // Check that seller's balance is 0 SOL
-    const balanceSeller = await provider.connection.getBalance(seller.publicKey);
-    assert.equal(balanceSeller, 0, 'Seller should have 0 SOL after withdrawal');
+    const balanceSeller = await provider.connection.getBalance(
+      seller.publicKey
+    );
+    assert.equal(balanceSeller, 0, "Seller should have 0 SOL after withdrawal");
 
     // Check that the provider's wallet received the SOL (balance may fluctuate with other transactions)
-    const balanceProvider = await provider.connection.getBalance(provider.wallet.publicKey);
-    assert(balanceProvider >= 0.01 * anchor.web3.LAMPORTS_PER_SOL, 'Provider should receive 0.01 SOL');
+    const balanceProvider = await provider.connection.getBalance(
+      provider.wallet.publicKey
+    );
+    assert(
+      balanceProvider >= 0.01 * anchor.web3.LAMPORTS_PER_SOL,
+      "Provider should receive 0.01 SOL"
+    );
   });
 });

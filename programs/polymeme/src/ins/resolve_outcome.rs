@@ -25,6 +25,12 @@ pub struct ResolveOutcome<'info> {
         bump = market.bump,
     )]
     pub market: Account<'info, Market>,
+
+    #[account(
+        mut,
+        constraint = creator.key() == market.creator @ CustomError::InvalidCreator
+    )]
+    pub creator: AccountInfo<'info>,
 }
 
 #[derive(AnchorSerialize, AnchorDeserialize)]
@@ -41,26 +47,47 @@ impl ResolveOutcome<'_> {
             return Err(CustomError::OutcomeAlreadyResolved.into());
         }
 
+        // Calculate creator's share (1% of total SOL liquidity)
+        let creator_share = market.sol_liquidity_pool
+            .checked_div(100)
+            .ok_or(CustomError::ArithmeticError)?;
+
+        // Deduct creator's share from SOL liquidity pool
+        market.sol_liquidity_pool = market
+            .sol_liquidity_pool
+            .checked_sub(creator_share)
+            .ok_or(CustomError::ArithmeticError)?;
+
+        // Transfer creator's share
+        **market
+            .to_account_info()
+            .try_borrow_mut_lamports()? -= creator_share;
+        **ctx
+            .accounts
+            .creator
+            .try_borrow_mut_lamports()? += creator_share;
+
         // Determine win token mint
         if params.yes_or_no {
             market.win_token_mint = market.yes_token_mint;
         } else {
-            market.win_token_mint = market.no_token_mint
+            market.win_token_mint = market.no_token_mint;
         }
 
         // Emit the OutcomeResolved event
         emit!(OutcomeResolved {
             market: market.key(),
             win_token_mint: market.win_token_mint,
+            creator_share,
         });
 
         Ok(())
     }
 }
 
-// Define the event struct for when the market outcome is resolved
 #[event]
 pub struct OutcomeResolved {
     pub market: Pubkey,
     pub win_token_mint: Pubkey,
+    pub creator_share: u64,
 }
