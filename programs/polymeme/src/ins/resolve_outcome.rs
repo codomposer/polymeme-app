@@ -28,9 +28,15 @@ pub struct ResolveOutcome<'info> {
 
     #[account(
         mut,
-        constraint = creator.key() == market.creator @ CustomError::InvalidCreator
+        address = market.creator @ CustomError::InvalidCreator
     )]
     pub creator: AccountInfo<'info>,
+
+    #[account(
+        mut,
+        address = vault.fee_wallet @ CustomError::InvalidFeeWallet
+    )]
+    pub fee_wallet: AccountInfo<'info>,
 }
 
 #[derive(AnchorSerialize, AnchorDeserialize)]
@@ -48,24 +54,26 @@ impl ResolveOutcome<'_> {
         }
 
         // Calculate creator's share (1% of total SOL liquidity)
-        let creator_share = market.sol_liquidity_pool
+        let total_share = market
+            .sol_liquidity_pool
             .checked_div(100)
             .ok_or(CustomError::ArithmeticError)?;
+
+        let creator_share = total_share;
+        let platform_share = total_share;
 
         // Deduct creator's share from SOL liquidity pool
         market.sol_liquidity_pool = market
             .sol_liquidity_pool
             .checked_sub(creator_share)
+            .unwrap()
+            .checked_sub(platform_share)
             .ok_or(CustomError::ArithmeticError)?;
 
         // Transfer creator's share
-        **market
-            .to_account_info()
-            .try_borrow_mut_lamports()? -= creator_share;
-        **ctx
-            .accounts
-            .creator
-            .try_borrow_mut_lamports()? += creator_share;
+        **market.to_account_info().try_borrow_mut_lamports()? -= 2 * creator_share;
+        **ctx.accounts.creator.try_borrow_mut_lamports()? += creator_share;
+        **ctx.accounts.fee_wallet.try_borrow_mut_lamports()? += platform_share;
 
         // Determine win token mint
         if params.yes_or_no {
@@ -79,6 +87,7 @@ impl ResolveOutcome<'_> {
             market: market.key(),
             win_token_mint: market.win_token_mint,
             creator_share,
+            platform_share
         });
 
         Ok(())
@@ -90,4 +99,5 @@ pub struct OutcomeResolved {
     pub market: Pubkey,
     pub win_token_mint: Pubkey,
     pub creator_share: u64,
+    pub platform_share: u64,
 }

@@ -60,6 +60,8 @@ pub enum CustomError {
     InsufficientFunds,
     #[msg("The provided creator account does not match the market creator")]
     InvalidCreator,
+    #[msg("The provided fee wallet account does not match the vaule fee wallet")]
+    InvalidFeeWallet,
     #[msg("Arithmetic operation failed due to overflow, underflow, or division by zero")]
     ArithmeticError,
     #[msg("This market's outcome has already been resolved")]

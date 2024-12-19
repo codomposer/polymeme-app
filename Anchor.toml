@@ -17,10 +17,10 @@ polymeme= "DBtRYrFfkmNRQAdLss9CHMDmpCmE4Gs32t9PJeLkpS3m"
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "https://mainnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
-wallet = "~/.config/solana/poly_staging_id.json"
-# cluster = "https://devnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
-# wallet = "~/.config/solana/id.json"
+# cluster = "https://mainnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
+# wallet = "~/.config/solana/poly_staging_id.json"
+cluster = "https://devnet.helius-rpc.com/?api-key=6cdba9b4-d306-4b8d-8ce0-87921257a4d0"
+wallet = "~/.config/solana/id.json"
 # cluster = "Localnet"
 # wallet = "~/.config/solana/id.json"
 timeout = 1200 # Increase the timeout in seconds
